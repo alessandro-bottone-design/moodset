@@ -90,6 +90,21 @@ Fatta da Claude sulle schermate del proprio lavoro: utile per trovare problemi, 
 | `github-pages/index.html` | Identico byte per byte a `moodset.html`; aperto da disco con la rete bloccata mostra la prima schermata |
 | Contenuto del pacchetto | 4 file; nessun percorso del computer né nome del gruppo; nessun localStorage o sessionStorage; solo Google Fonts come risorsa esterna |
 
+## Link pubblicato
+
+Controllato il 7 dicembre 2026 su https://moodset-kappa.vercel.app.
+
+| Controllo | Risultato |
+|---|---|
+| Apertura senza accessi | **Superato**: risposta 200 |
+| File servito | Identico byte per byte a `moodset.html` |
+| Compressione | Brotli: da 88,3 a 66,2 MB trasferiti |
+| Cosa è esposto dal sito | Documenti, riferimenti e materiale di lavoro non raggiungibili dal sito (restano nel repository pubblico) |
+| «nostalgia» nel browser | 3 direzioni con foto e anteprime entro 8 secondi, nessun errore in console |
+| Download del PNG dal link | **Non provato** |
+
+I tempi dipendono dalla rete: misurateli dal luogo della demo.
+
 ## Controlli ancora aperti
 - [ ] Lettore di schermo (VoiceOver o NVDA).
 - [ ] Safari, Firefox, Edge.
@@ -97,7 +112,7 @@ Fatta da Claude sulle schermate del proprio lavoro: utile per trovare problemi, 
 - [ ] Doppio clic sul file con il Wi-Fi spento, sul computer della demo.
 - [ ] Spaziatura del testo aumentata e modalità a contrasto elevato.
 - [ ] Conformità WCAG 2.2 AA completa: qui sono stati controllati solo i punti in tabella.
-- [ ] Link pubblicato, aperto in finestra anonima e da un altro computer ([passaggi](pubblicazione.md)).
+- [ ] Link in finestra anonima, da un altro computer e da telefono, compreso il download ([passaggi](pubblicazione.md)).
 - [ ] Condivisione del file Figma.
 - [ ] Rilettura delle 9 domande nuove del quiz.
 - [ ] Test di 5 minuti con un altro gruppo: [test-utenti.md](test-utenti.md).

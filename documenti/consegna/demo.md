@@ -14,7 +14,7 @@ Slot di 4 minuti: 3 di demo, 1 di feedback. Si mostra l'app, non le slide. I tem
 Se siete meno di quattro, qualcuno prende due ruoli.
 
 ## Prima di cominciare
-- [ ] Aprite il link **prima** del vostro turno: online le direzioni arrivano dopo diversi secondi.
+- [ ] Aprite https://moodset-kappa.vercel.app **prima** del vostro turno: online le direzioni arrivano dopo diversi secondi.
 - [ ] Ricaricate la pagina: il contatore deve tornare a 3 di 4, altrimenti lo sblocco non si vede.
 - [ ] Finestra a tutto schermo, così «Crea moodboard» resta visibile.
 - [ ] Barra dei download senza file di altre prove.

@@ -13,7 +13,7 @@ Doppio clic su [moodset.html](moodset.html). È un file solo e pesante, perché 
 | `documenti/consegna/` | [Prompt log](documenti/consegna/prompt-log.md), [registro decisioni](documenti/consegna/registro-decisioni.md), [verifica finale](documenti/consegna/verifica-finale.md), [registro dei bug](documenti/consegna/registro-bug.md), [demo](documenti/consegna/demo.md), [test con un altro gruppo](documenti/consegna/test-utenti.md), [pubblicazione](documenti/consegna/pubblicazione.md) |
 | `documenti/progetto/` | [Stato del progetto](documenti/progetto/stato-progetto.md), [flusso delle schermate](documenti/progetto/flusso-schermate.md), [ricerca UX](documenti/progetto/ricerca-ux.md) |
 | `documenti/design/` | [Design system](documenti/design/design-system.md), [audit Figma](documenti/design/audit-figma.md), [riferimenti dello stile](documenti/design/riferimenti-stile.md), [crediti delle foto](documenti/design/crediti-foto.md) |
-| `github-pages/` | Solo ciò che va pubblicato: `index.html`, README e crediti |
+| `github-pages/` | Il sito pubblicato su Vercel: `index.html`, README e crediti |
 | `stile-visivo/` | Immagini di riferimento e font. Le immagini sono solo ispirazione: i diritti non sono verificati. I nomi originali sono in `nomi-originali.txt` |
 | `lavoro/foto/` | Materiale per rifare il catalogo. Non serve per aprire il tool |
 
@@ -28,12 +28,12 @@ Da `lavoro/foto/`, con Python 3, `cwebp` e `ffmpeg`. Gli script si lanciano con 
 Per modificare il codice del tool: `script/incorpora.py --vuoto`, modifica, poi di nuovo `script/incorpora.py`. Con le foto dentro il file è troppo grande per molti editor.
 
 ## Link per il docente
-Scelta: GitHub Pages con il file completo. Non è ancora pubblicato: i passaggi sono in [pubblicazione.md](documenti/consegna/pubblicazione.md).
+**https://moodset-kappa.vercel.app** (Vercel). Repository: https://github.com/alessandro-bottone-design/moodset. Come aggiornarli: [pubblicazione.md](documenti/consegna/pubblicazione.md).
 
 ## Da fare a mano
 - Test di 5 minuti con un altro gruppo e compilazione della griglia.
 - Completare i «da completare» del registro decisioni.
 - Provare la demo di 3 minuti.
 - Rileggere le 9 domande nuove del quiz.
-- Pubblicare il link e inviarlo.
+- Provare il link in finestra anonima e inviarlo.
 - Controllare il tool con un lettore di schermo, un altro browser e un telefono.

@@ -15,8 +15,8 @@ Aggiornato al 7 dicembre 2026. Il nome di lavoro era «Generatore UI mood».
 | Test con un altro gruppo | **Da fare**: scaletta e griglia in [test-utenti.md](../consegna/test-utenti.md) |
 | Interviste con designer junior | **Non fatte** |
 | Demo da 3 minuti | Scaletta in [demo.md](../consegna/demo.md), **da provare** |
-| Cartella per GitHub Pages | Pronta in locale: [passaggi](../consegna/pubblicazione.md), **non pubblicata** |
-| Link per il docente | **Da pubblicare** con GitHub Pages |
+| Pubblicazione | Fatta il 7/12 su Vercel e GitHub: [dettagli](../consegna/pubblicazione.md) |
+| Link per il docente | https://moodset-kappa.vercel.app, **da inviare** |
 
 ## 2. Contesto del progetto
 
@@ -154,7 +154,7 @@ Il tool non li incorpora: usa Oswald e Archivo da Google Fonts, con font di sist
 
 1. Fare i 5 minuti di test con un altro gruppo e compilare la griglia.
 2. Provare la demo di 3 minuti.
-3. Pubblicare e aprire il link in una finestra anonima e da un altro computer.
+3. Aprire il link in una finestra anonima e da un altro computer, poi inviarlo.
 4. Controllare il tool con un lettore di schermo, un altro browser e un telefono.
 5. Intervistare 5 designer junior.
 
