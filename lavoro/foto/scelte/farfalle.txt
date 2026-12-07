@@ -1,0 +1,23 @@
+0|Farfalla scura su un fiore arancione
+2|Farfalla chiara su fiori bianchi
+4|Farfalla gialla e nera su un fiore giallo
+6|Farfalla con macchie verdi
+8|Farfalla su una gerbera rossa
+11|Libellula arancione su fondo sfumato
+12|Farfalla monarca in un ambiente grigio
+16|Farfalla arancione su un fiore lilla
+19|Stampa con farfalle e papaveri
+23|Libellula rossa su fondo verde
+24|Farfalla arancione su fondo scuro
+28|Farfalla arancione da vicino
+29|Farfalline su fiori rosa
+32|Farfalla su un fiore rosso sfocato
+36|Farfalla arancione tra le foglie
+37|Fiori rosa con farfalle
+39|Libellula su un ramo secco
+40|Piccola farfalla su fiorellini lilla
+44|Farfalla tra fiori viola
+48|Farfalla a strisce bianche e nere
+52|Farfalla scura su fiorellini rosa
+56|Farfallina azzurra chiara
+59|Libellula sui sassi

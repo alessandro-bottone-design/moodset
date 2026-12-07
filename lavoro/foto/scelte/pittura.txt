@@ -1,0 +1,10 @@
+0|Dipinto astratto rosso e blu
+1|Pavimento di uno studio con colori
+2|Pennellate astratte rosa e azzurre
+19|Ciotola smaltata con riflessi
+20|Piatto scuro maculato
+25|Ciotola con pennellate verdi
+29|Scarpe bianche su fondo rosso dipinto
+31|Pennellate arancio e gialle
+33|Strisce di colore rosso e oro
+32|Ciotola dipinta a fiori

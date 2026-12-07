@@ -1,0 +1,25 @@
+0|Banco di fiori in secchi
+1|Mercato coperto con frutta e merci
+2|Facciata rossa di una bottega
+3|Lecca lecca colorati su una bancarella
+4|Ombrelli colorati sospesi
+8|Corridoio fitto di merci
+9|Mercato di strada tra palazzi alti
+10|Chiosco carico di oggetti
+11|Galleria di un bazar illuminata
+14|Bancarelle di borse al coperto
+16|Peperoni gialli e rossi
+17|Cassette di dischi in un mercatino
+19|Mercato notturno tra fumo e luci
+20|Pomodori e cipolle rosse
+21|Persona che sfoglia dischi usati
+23|Piazza del mercato con archi
+27|Pile di ceste colorate
+39|Costumi rossi e turchesi appesi
+42|Palline decorate appese
+45|Lampade e luci di un bazar
+46|Chiosco con tenda gialla
+48|Distesa di peperoni rossi
+51|Insegne di carta davanti a una porta rossa
+52|Via con lanterne rosse
+58|Folla sotto lanterne accese

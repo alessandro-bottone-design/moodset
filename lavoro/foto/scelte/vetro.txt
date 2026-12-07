@@ -1,0 +1,25 @@
+0|Bolle di sapone sul prato
+4|Bolla ghiacciata nel buio
+6|Fregio cromato a sfera
+8|Bolla di ghiaccio in controluce
+10|Riflessi deformati su una facciata
+12|Bolla gelata nella luce azzurra
+14|Parete di vetro verde acqua
+16|Bolla trasparente tra i rami
+24|Sfera di brina illuminata
+26|Vecchia finestra con riflessi
+28|Bolla con cristalli di ghiaccio
+30|Vetrate geometriche
+32|Bolla ghiacciata azzurra
+33|Bolle sopra la chioma di un albero
+34|Palazzo di vetro sul canale
+36|Bolla di brina sulla neve
+39|Cristalli di ghiaccio sfocati
+40|Bolla blu sul ghiaccio
+42|Edificio di vetro scuro
+44|Sfera ghiacciata in penombra
+46|Facciata che riflette il tramonto
+48|Bolla con piccoli fiocchi
+52|Bolla gelata su un ramoscello
+54|Vetro martellato
+22|Camera con lampade a sfera

@@ -1,0 +1,25 @@
+0|Tazza smaltata con alberi disegnati
+1|Ciotola di terracotta da tè
+2|Piantagione di tè al sole
+3|Teiera beige lavorata
+5|Tè con fetta di limone
+6|Foglie di tè nero
+8|Tazza decorata in rosso
+10|Foglie di tè verde in una ciotola
+12|Pentolino smaltato sul fuoco
+15|Teiera d'argento con manico di legno
+19|Teiera d'argento panciuta
+20|Tazza con bustina vista dall'alto
+22|Miscela di tè bruno
+23|Stampa con teiera e tazze blu
+24|Tazza fumante e libro
+28|Tè versato in una tazza bianca
+29|Tazza di vetro con tè ambrato
+31|Teiera di porcellana bianca
+33|Tazza e piattino dipinti
+37|Tazza di tè chiaro
+41|Tazzina con fiori dorati
+44|Teiera nera di ghisa
+52|Mani che stringono una tazza rossa
+53|Coppetta di porcellana a fiori
+55|Teiera d'argento cesellata

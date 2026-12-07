@@ -1,0 +1,25 @@
+0|Binari al tramonto
+1|Rotaie su pietrisco
+3|Treno in stazione di notte
+4|Ponte ferroviario nella nebbia
+5|Linea ferroviaria tra il verde
+6|Tettoia di ferro e vetro
+8|Binari in bianco e nero
+10|Stazione chiara con tetto rosso
+11|Banchina di una stazione
+12|Binari sotto un sottopasso
+15|Stazione coperta con treni rossi
+16|Bicicletta sui binari
+17|Curva di binari tra le montagne
+20|Treno su un ponte di ferro
+21|Binari nella foschia scura
+22|Vagone con porta arancione
+24|Interno buio di un vagone
+28|Fascio di binari tra i grattacieli
+30|Vecchio vagone arrugginito
+33|Binari al crepuscolo
+40|Tram d'epoca in legno
+50|Viadotto ad archi sul fiume
+52|Monorotaia sopra la città
+53|Binario visto da vicino
+56|Scalo ferroviario di notte

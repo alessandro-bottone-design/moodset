@@ -1,0 +1,25 @@
+0|Mare liscio e cielo sfumato
+1|Barca a vela in una luce dorata
+2|Baia piena di barche
+3|Scafo di legno in secca
+4|Piroscafo su un lago scuro
+5|Barca a vela sotto le nuvole
+6|Porto con case rosse
+7|Barca di legno su un canale
+8|Baia turchese con una barca
+9|Legno grigio di vecchie barche
+10|Reti da pesca rosse e gialle
+11|Barca inclinata sulla spiaggia
+12|Battello in un mare turchese
+14|Reti gialle con galleggianti
+15|Canoa sulla sabbia bianca
+16|Nave tra montagne innevate
+19|Relitto antico su ghiaia
+20|Insenatura calma tra le rocce
+22|Veliero riflesso sull'acqua
+25|Barche a remi viste dall'alto
+29|Veliero a due alberi
+35|Vela bianca su mare blu
+37|Barche disposte a fiore
+44|Barca rossa ormeggiata
+50|Scafo di legno al tramonto

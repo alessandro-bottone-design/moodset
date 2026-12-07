@@ -1,0 +1,25 @@
+0|Scala a chiocciola bianca
+1|Lucernario ottagonale dorato
+2|Scala di pietra tra le piante
+3|Onda geometrica in bianco e nero
+4|Spirale di ferro in luce ambrata
+5|Chiocciola grigia vista dall'alto
+9|Spirale di gradini e corrimano
+12|Rampa elicoidale monumentale
+13|Torre di pietra con scala di ferro
+16|Rampe curve nella penombra
+17|Scalone di marmo bianco
+20|Spire di una rampa decorata
+22|Scala con balaustra chiara
+24|Gradini di pietra color miele
+25|Scalinata scura verso un portale
+28|Scale incrociate in un atrio
+31|Chiocciola con luce gialla
+37|Torre di scale arrugginite
+39|Spirale dorata con centro azzurro
+40|Gradini di pietra nel muschio
+41|Due scalinate tra foglie rosse
+42|Sentiero a gradini in un giardino
+43|Gradini consumati e luce chiara
+44|Salita lastricata tra gli alberi
+47|Spirale vista dall'alto in toni bruni

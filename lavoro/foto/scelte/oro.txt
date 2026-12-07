@@ -1,0 +1,18 @@
+1|Ornamento d'oro a forma di corna
+4|Parure con pietre verdi
+7|Vetrina di collane d'oro
+8|Statua con ghirlanda dorata
+19|Gioielli lunghi in una teca
+22|File di collane dorate
+24|Anelli d'oro disposti ad arco
+27|Campanella dorata tra i rami
+28|Anelli su velluto rosso
+30|Fregio di metallo su rosso
+33|Collana d'oro con pendenti
+36|Piccoli animali dorati
+37|Dischi d'oro antico
+39|Placca dorata incisa
+40|Parure d'oro su fondo bianco
+42|Fiore composto di perline d'oro
+43|Due dischi d'oro lavorati
+45|Placche color rame con pietre

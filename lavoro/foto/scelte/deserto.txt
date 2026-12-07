@@ -1,0 +1,25 @@
+0|Dune viola e rosa al crepuscolo
+1|Grande duna sotto il cielo blu
+2|Distesa di colline aride
+4|Dune color miele e cielo intenso
+5|Duna chiara con piccole figure
+6|Dune ondulate in bianco e nero
+7|Pianura di sabbia chiara
+10|Dune sotto nuvole bianche
+12|Deserto con cactus in controluce
+14|Persona seduta di spalle su una duna
+15|Dune arancioni con ombre lunghe
+16|Piana con arbusto e montagne azzurre
+17|Villaggio di terra cruda e palme
+18|Duna sotto un cielo con prime stelle
+21|Sole basso su una strada nel deserto
+22|Duna rosso vivo con figure in fila
+24|Arbusti verdi e montagne rocciose
+26|Cresta di duna rosa
+29|Carovana di cammelli sulla sabbia rossa
+30|Persona che cammina su una duna chiara
+31|Figura in veste azzurra sulla sabbia
+34|Pendio di sabbia arancione e nuvole
+38|Curva di una duna nell'ombra
+42|Dune grigie con increspature
+46|Sole sulla sabbia rossa con impronte

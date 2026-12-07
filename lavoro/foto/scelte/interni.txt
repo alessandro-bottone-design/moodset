@@ -1,0 +1,24 @@
+0|Soggiorno chiaro con divano blu
+1|Quadretti su un muro ruvido
+2|Salotto bianco e nero
+3|Poltrone e mobili antichi accatastati
+4|Salotto grigio con cuscini arancioni
+5|Locale con muro di mattoni
+6|Sala da pranzo luminosa
+7|Lampada di vetro colorato
+8|Studio con mobili di legno scuro
+9|Organo intarsiato in un salone
+10|Bozzetto di un soggiorno
+12|Bozzetto di una parete attrezzata
+13|Stanza d'epoca con carta a righe
+15|Nicchia di pietra con divanetto rosso
+17|Salotto sotto una volta di pietra
+18|Poltrone ricamate e tavolo antico
+19|Sala sontuosa con arredi dorati
+21|Cornice dorata con busto
+22|Grande salone con pianoforte
+24|Salotto con divani rosa antico
+25|Camino di pietra e poltrone
+27|Scrivania davanti a una finestra
+29|Sala con soffitto a cassettoni
+31|Soggiorno caldo con camino

@@ -1,0 +1,25 @@
+0|Cielo stellato viola sopra i tetti
+1|Scogliera verde e stelle riflesse in acqua
+3|Montagne innevate sotto la luna
+4|Fascia della Via Lattea in blu
+5|Orizzonte fucsia con stelle
+9|Cielo blu profondo sopra una collina
+11|Stelle tra le chiome scure
+12|Figura incappucciata di spalle davanti a un lago notturno
+13|Nubi di stelle color oro e viola
+15|Strada vuota verso un chiarore all'orizzonte
+17|Nuvole sottili e stelle sopra le luci
+19|Arco della Via Lattea sul mare
+20|Via Lattea rosa sopra le montagne
+24|Cielo stellato visto da una gola di roccia
+25|Via Lattea su fondo verde scuro
+28|Stelle tra sagome di alberi
+29|Aurora verde sopra la neve
+31|Nebulose rosse in un cielo fitto di stelle
+35|Cupola di osservatorio nel blu
+39|Via Lattea color arancio
+42|Abeti neri sotto un cielo blu stellato
+43|Via Lattea sopra colline lontane
+51|Montagne illuminate sotto le stelle
+57|Scie circolari di stelle
+58|Rocce rosse illuminate sotto la Via Lattea

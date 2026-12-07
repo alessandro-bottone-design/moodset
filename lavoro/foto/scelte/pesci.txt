@@ -1,0 +1,25 @@
+1|Fondale chiaro con coralli
+2|Medusa arancione in acqua scura
+3|Pesce pagliaccio tra le piante
+5|Medusa con lunghi filamenti
+6|Anemoni in acqua blu
+7|Fondale roccioso verde azzurro
+8|Meduse in una vasca illuminata
+9|Banco di pesci argentati
+10|Corallo su fondale turchese
+11|Meduse rosa su fondo blu elettrico
+12|Pesce pagliaccio su fondo azzurro
+13|Coralli ramificati color rame
+15|Tanti pesci pagliaccio
+16|Corallo tondo in acqua verde
+17|Meduse trasparenti in bianco e nero
+23|Medusa spiaggiata sulla riva
+26|Medusa chiara sulla sabbia
+27|Pesce pagliaccio tra rocce bianche
+29|Medusa sulla sabbia scura
+35|Medusa gialla su fondo nero
+40|Spugne marine su fondale chiaro
+49|Piccolo corallo verde tra le rocce
+52|Massa di corallo in acqua azzurra
+55|Barriera corallina e mare blu
+58|Corallo su un fondale luminoso

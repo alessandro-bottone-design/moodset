@@ -1,0 +1,25 @@
+0|Sagoma di uccello in un cielo cupo
+1|Airone in volo sull'acqua blu
+2|Uccellino tra frutti gialli
+4|Uccello azzurro in volo tra il verde
+5|Uccello in volo su cielo blu
+6|Colibrì su un ramo
+8|Uccello solitario nella nebbia
+9|Cormorano che decolla dall'acqua
+11|Stormo al tramonto arancione
+13|Cinciallegra davanti a un nido di legno
+14|Pappagallo dai colori vivaci
+15|Migliaia di oche in volo
+16|Rapace su montagne innevate
+17|Pellicano in volo sul mare
+20|Martin pescatore con le ali aperte
+21|Rondone nel cielo blu
+24|Oche in formazione su cielo bianco
+26|Uccello rosso tra grandi foglie
+28|Gabbiano nella foschia
+33|Fenicottero in volo
+36|Stormo su nuvole bianche
+40|Tre uccelli in un cielo color crema
+45|Sula con l'erba nel becco
+49|Gabbiano davanti a una roccia rossa
+56|Airone bianco su fondo scuro

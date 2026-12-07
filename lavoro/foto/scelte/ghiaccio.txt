@@ -1,0 +1,25 @@
+0|Finestra con arabeschi di brina
+2|Ghiacciaio dipinto tra montagne
+3|Foglie rosse bordate di brina
+4|Fronte di ghiacciaio azzurro in un lago
+7|Lingua di ghiaccio vista dall'alto
+10|Fiocco di neve ingrandito
+11|Superficie gelata con riflessi grigi
+13|Erba e foglie verdi brinate
+15|Spiga coperta di cristalli
+18|Foglie gialle con il gelo
+20|Rosa rossa con cristalli di ghiaccio
+22|Blocchi di ghiaccio blu intenso
+23|Foglie brune orlate di brina
+25|Aghi di pino con fiocchi
+26|Cristalli di ghiaccio bianchi su fondo nero
+27|Seracchi di un ghiacciaio
+28|Alberi brinati lungo una recinzione
+31|Foglia con nervature disegnate dal gelo
+34|Due foglie, una brinata e una verde
+37|Foglia d'acero rossa gelata
+40|Piccole foglie coperte di cristalli
+45|Iceberg azzurro in acqua scura
+52|Foglia caduta bianca di brina
+57|Parete di ghiaccio celeste
+1|Cristalli di ghiaccio scintillanti su fondo scuro

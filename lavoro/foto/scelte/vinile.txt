@@ -1,0 +1,25 @@
+0|Testina su un disco arancione
+1|Grammofono di legno in vetrina
+4|Braccio su un disco verde scuro
+5|Giradischi grigio chiaro
+6|Grammofono con tromba
+7|Grammofono con tromba dorata
+9|Console da dj con luci
+10|Disco nero nella penombra
+14|Postazione da dj con sfera a specchi
+15|Giradischi con coperchio aperto
+17|Disco con etichetta rossa
+19|Mano su una console in luce blu
+20|Piatto dentro un mobile di legno
+23|Mani su un mixer in bianco e nero
+24|Grammofono antico con due trombe
+28|Giradischi d'epoca con disco
+31|Giradischi visto dall'alto
+34|Impianto d'epoca in legno
+43|Giradischi blu e cassa
+47|Musicassetta color sabbia
+50|Giradischi color mattone
+52|Disco blu su piatto bianco
+55|Cassetta trasparente
+57|Radioregistratore nero
+37|Antico apparecchio a rullo

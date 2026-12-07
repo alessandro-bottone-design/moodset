@@ -1,0 +1,25 @@
+0|Spezie su fondo nero
+1|Sacchetti di spezie etichettati
+3|Mortaio con foglie e olio
+4|Sacchi di semi e legumi
+5|Cumuli di spezie colorate
+7|Cucchiaio di legno ed erbe
+8|Banco fitto di spezie
+10|Aglio, anice e coriandolo
+11|Scaffali di barattoli di spezie
+14|Spezie gialle e brune in una vaschetta
+16|Polveri rosse e gialle al mercato
+19|Spezie e biscotti dall'alto
+20|Ciotola di semi di coriandolo
+25|Banco di frutta secca e peperoncini
+29|Barattoli di polveri colorate
+33|Piatto piccante rosso acceso
+37|Spezie macinate con cucchiaio
+39|Capsule di spezie aperte
+43|Zuppa rossa con peperoncini
+45|Contenitori di semi e cereali
+47|Cassette di spezie ordinate
+51|Miscele secche al mercato
+52|Polveri color sabbia e bordeaux
+54|Sacchi di spezie intere
+55|Vasetti di semi con etichette

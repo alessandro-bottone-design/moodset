@@ -1,0 +1,25 @@
+3|Colazione su stoviglie blu
+4|Piatto con insalata verde
+5|Tavola con pane e verdure
+9|Cena al ristorante con calici
+10|Tavola imbandita con tovaglia bianca
+11|Piatto di carne e salse
+13|Segnaposto con una pigna
+15|Pesce e verdure grigliate
+17|Colazione luminosa con succo
+18|Tavolo rotondo apparecchiato in verde
+21|Tavola di legno vista dall'alto
+24|Caffè e dolci su piastrelle
+25|Calici in fila in una sala
+26|Tavolo all'aperto sotto gli alberi
+27|Piatto di pesce e cozze
+32|Cornetto e latte su fondo scuro
+35|Natura morta con tavola e drappo
+38|Buffet di piatti decorati
+39|Tavolo affacciato sull'acqua
+40|Pomodori e pasta sul tagliere
+45|Tavola sontuosa con argenti
+46|Pasta e pomodorini su legno scuro
+51|Coperto bianco con candele
+52|Risotto con gamberi
+55|Ingredienti della cucina italiana

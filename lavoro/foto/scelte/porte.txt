@@ -1,0 +1,25 @@
+0|Porta scura in un muro decorato
+3|Facciata blu con balcone fiorito
+4|Porta di legno con maniglia di ferro
+5|Battente su porta verde
+12|Porta chiara su muro scrostato
+13|Porta gialla in un muro di terra
+15|Facciata bianca con balconi
+19|Facciata rosa con statue
+20|Portoni consumati e porta blu
+22|Palazzo dipinto in toni caldi
+25|Cardine su legno in bianco e nero
+28|Finestre e persiane gialle
+29|Griglia di finestre colorate
+32|Alte vetrate viola
+33|Casa gialla con grate rosse
+34|Grande portone verde petrolio
+36|Balcone con piatti e fiori
+38|Bicicletta colorata sotto una finestra
+40|Porta dipinta su muro di mattoni
+43|Saracinesca sotto due luci
+44|Strada di case multicolori
+45|Balconi in ferro su facciata rossa
+49|Porta bianca aperta
+56|Piccola finestra azzurra su muro ocra
+59|Persiane verdi su muro chiaro

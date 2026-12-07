@@ -1,0 +1,25 @@
+0|Grande quadrante in controluce
+3|Clessidra su fondo turchese
+4|Orologio a vetrata in bianco e nero
+5|Quadrante illuminato nel buio
+6|Meccanismo dorato di un orologio
+8|Sveglia d'epoca
+9|Ingranaggi di un orologio di torre
+10|Cronometro d'argento
+12|Planetario dipinto sul soffitto
+13|Orologio da tasca con catena
+18|Quadranti su una parete azzurra
+19|Orologio d'oro su velluto blu
+21|Orologio su una cupola scura
+24|Sala con planetario
+25|Cassa di orologio incisa
+27|Orologio su una facciata
+28|Orologio scheletrato nel nero
+30|Cronometro nel palmo
+31|Casse dorate aperte
+34|Orologio d'oro in una teca
+35|Orologio da tasca in penombra
+36|Orologio da viaggio in cuoio
+37|Orologio d'argento su granito
+39|Orologio su stoffe pastello
+40|Orologio da tasca aperto

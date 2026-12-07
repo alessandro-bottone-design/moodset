@@ -1,0 +1,23 @@
+1|Gocce bianche su vetro scuro
+2|Pioggia su un pavimento viola
+3|Grandi gocce su una foglia verde brillante
+5|Parabrezza bagnato con fari sfocati
+7|Goccia su una foglia secca
+8|Specchietto coperto di gocce nel buio
+9|Valle vista attraverso un vetro rigato di pioggia
+11|Gocce rotonde su una foglia larga
+12|Strada bagnata dai toni blu verdi
+13|Bolle d'acqua su vetro grigio chiaro
+15|Foglia lucida di pioggia
+16|Vetro appannato con palazzo dai toni caldi
+18|Fili d'erba coperti di gocce
+20|Gocce sul vetro con luci tonde sfocate
+24|Vetro bagnato la sera con luci rosse
+28|Vetro rigato con riflessi rossi e blu
+29|Sentiero sfocato dietro un vetro bagnato
+32|Luci di città sfocate sotto la pioggia
+38|Palazzi nella pioggia visti dalla finestra
+39|Pioggia fitta davanti agli alberi
+41|Case dai toni caldi dietro un vetro bagnato
+45|Traffico visto attraverso le gocce
+49|Torre in bianco e nero dietro la pioggia

@@ -1,0 +1,15 @@
+0|Parete gialla con una figura che passa
+1|Lamiera spazzolata grigia
+2|Rosone di ferro battuto
+3|Fascio di tubi arrugginiti
+4|Lamiera bugnata
+6|Superficie zincata a scaglie
+8|Lamiera forata
+10|Rivetti su ferro verde acqua
+12|Fila di bulloni su fondo turchese
+14|Ingranaggio dipinto di verde
+16|Piastra con rilievi a elle
+20|Tubi arancioni e blu
+21|Estremità di tubi arrugginiti
+22|Tubi rossi incrociati
+23|Ponteggi smontati colorati

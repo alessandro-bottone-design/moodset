@@ -1,0 +1,25 @@
+0|Numeri delle corsie sulla pista rossa
+4|Tifosi con bandiera tra il fumo
+5|Partenza dei cento metri su pista blu
+7|Partita in uno stadio di città
+10|Atleta sui blocchi di partenza
+12|Sedili rossi numerati
+22|Facciata a rombi illuminata di rosa
+26|Stadio visto dall'alto tra il verde
+27|Linea degli ottocento metri
+30|Stadio gremito
+31|Scatto su una pista azzurra
+34|Stadio visto dal cielo
+36|Arena al tramonto
+37|Campo da baseball
+43|Stadio con tetto aperto
+45|Campo di calcio e tribune azzurre
+49|Curva piena di spettatori
+50|Pista di atletica illuminata
+51|Pista e campo sotto le nuvole
+53|Pedana del salto in lungo
+55|Tribune coperte durante la partita
+56|Campo verde e cielo azzurro
+58|Pista nella nebbia
+59|Tribune rosse sotto il sole velato
+42|Fiammate in uno stadio di notte

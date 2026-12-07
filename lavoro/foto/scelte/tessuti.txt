@@ -1,0 +1,22 @@
+1|Stampa giapponese di una tessitura
+2|Fusi con fili colorati
+5|File di rocchetti
+6|Carta a motivi verde salvia
+9|Tessuto dorato a rombi
+10|Rocchetti di filo vivace
+12|Gomitoli di lana colorata
+16|Gomitolo rosso mattone
+25|Spolette su un tessuto viola
+29|Antico telaio di legno
+31|Sala di un museo con telai
+34|Gomitolo color pesca
+35|Grande telaio in mostra
+36|Arcolai allineati
+37|Persona di spalle al telaio
+38|Tessuto verde ricamato a fiori
+40|Strumenti per filare su un tappeto
+41|Rocchetto di filo viola
+42|Stampa con filatrice
+43|Fusi e aghi ordinati
+49|Mani al lavoro su un telaio
+33|Telaio in penombra

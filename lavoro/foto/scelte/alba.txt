@@ -1,0 +1,24 @@
+0|Alba con sole basso su un prato
+3|Sole che sorge sopra la nebbia
+4|Cittadina riflessa nell'acqua al mattino
+5|Spiaggia deserta in luce tenue
+7|Fiume largo sotto un cielo chiaro del mattino
+8|Orizzonte rosa pallido sul mare nella foschia
+9|Cielo rosso acceso sopra i tetti
+10|Lago che riflette le cime all'alba
+12|Palude blu all'ora del primo chiarore
+13|Cime azzurre nella foschia rosata
+14|Montagne a strati in una luce arancione
+16|Linea rosa sopra il mare scuro
+17|Barca a vela nella nebbia dorata
+19|Monte innevato riflesso in un lago
+21|Raggi di sole in un bosco verde
+22|Mare e scogliera all'aurora
+25|Palude con vapori al mattino
+27|Profili di montagne blu su cielo pesca
+30|Sole tondo nella foschia arancione
+41|Nebbia in una valle al sorgere del sole
+50|Sole che sorge dietro un vulcano
+54|Erba con rugiada in luce lattiginosa
+57|Lago rosso arancio con monte lontano
+58|Acqua ferma che riflette il primo sole

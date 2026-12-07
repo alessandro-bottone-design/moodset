@@ -1,0 +1,15 @@
+1|Foglia rosso fucsia con venature
+2|Foglie di palma intrecciate
+4|Foglia screziata rosa e verde
+5|Palma attraversata dal sole
+7|Foglie lunghe e lucide
+10|Reticolo di venature
+13|Fitta trama di foglioline
+14|Grandi foglie parallele
+16|Foglie viola bordate di verde
+19|Foglie verdi lucide al sole
+22|Insetto su una foglia grigio verde
+38|Mucchio di foglie fresche
+17|Ramo di foglie larghe
+30|Foglie lunghe su fondo scuro
+32|Foglie parallele verde intenso

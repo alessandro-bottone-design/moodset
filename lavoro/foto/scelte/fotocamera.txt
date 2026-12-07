@@ -1,0 +1,25 @@
+0|Piccola macchina azzurra al fianco
+4|Fotocamera compatta su fondo chiaro
+6|Fotocamera nera su fondo scuro
+8|Macchina istantanea d'epoca
+12|Biottica su legno scuro
+16|Fotocamera sulle gambe in jeans
+20|Box camera e libri
+23|Cinepresa su un ripiano
+25|Obiettivo con luci sfocate
+27|Fotocamera d'epoca nella penombra
+29|Compatta argento su fondo azzurro
+31|Fotocamere e obiettivi su una mensola
+33|Fotocamera su una mappa
+35|Reflex su un tavolo di legno
+39|Reflex nera su fondo bianco
+45|Auto rossa d'epoca in strada
+46|Bolla di sapone gelata
+49|Sala scura con tavolo apparecchiato
+51|Vecchia auto azzurra tra l'edera
+55|Faro di un'auto d'epoca
+56|Auto sportiva d'epoca di fronte
+57|Berlina grigia in un campo
+58|Strada d'altri tempi
+59|Fotocamera tenuta con un guanto
+10|Fotografia seppia incorniciata

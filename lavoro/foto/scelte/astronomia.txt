@@ -1,0 +1,25 @@
+0|Via Lattea tra alberi scuri
+1|Nebulosa rossa
+2|Galassia inclinata tra le stelle
+3|Scie luminose di razzi nella notte
+4|Galassia a spirale con toni viola
+5|Via Lattea sopra un bosco
+6|Nebulosa dorata e azzurra
+7|Campo fitto di stelle e galassie
+11|Galassia tenue su fondo nero
+12|Razzo al decollo sul mare
+15|Via Lattea sopra una strada al crepuscolo
+16|Razzo atterrato su una piattaforma in mare
+19|Cielo blu stellato sopra il bosco
+23|Spirale di stelle chiare
+27|Galassia di Andromeda
+31|Disco di una galassia luminosa
+35|Galassia attraversata da polveri scure
+36|Cratere visto dall'alto su Marte
+39|Ammasso di galassie
+42|Orizzonte di un pianeta rosso
+45|Galassia a vortice
+46|Pianeta color sabbia nel nero
+48|Galassia rosata
+50|Nebulosa verde e viola
+54|Nebulosa arancione e bianca

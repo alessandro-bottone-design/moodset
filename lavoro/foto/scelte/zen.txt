@@ -1,0 +1,17 @@
+0|Giardino di ghiaia rastrellata
+1|Boschetto di bambù
+2|Servizio da tè davanti a una finestra
+3|Pietre impilate tra le montagne
+4|Struttura in legno a grate
+5|Sentiero in una foresta di bambù
+6|Foglie di bambù illuminate
+7|Teiera di vetro e due tazze
+8|Travi e pannelli di legno
+9|Sottopentola di fibra intrecciata
+11|Cestelli di cibo in tavola
+12|Bambù lungo una strada bianca
+13|Ventaglio dipinto
+14|Paravento con canne di bambù
+16|Stampa con un pesce rosso
+17|Dipinto antico con uccelli
+19|Piatto dorato a forma di fiore

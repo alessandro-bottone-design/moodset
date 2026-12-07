@@ -1,0 +1,21 @@
+0|Graffito su un muro di mattoni
+1|Legno scrostato
+2|Graffito viola tra gli sterpi
+3|Finestra rotta e foglie
+4|Chiatta dipinta davanti a una fabbrica
+5|Vernice scrostata su parete chiara
+6|Murale con forme rosse e blu
+10|Scritte rosa su mattoni
+11|Sala abbandonata color salvia
+12|Lettere colorate di un graffito
+14|Murale a campiture piatte
+15|Stanza con intonaco che si stacca
+16|Scalinata con murale
+17|Corridoio abbandonato con scala
+18|Graffito sulla fiancata di un treno
+20|Muro dipinto lungo una scala
+22|Pennellate rosse e arancio
+24|Zigzag di vernice
+26|Tondo dipinto a più colori
+28|Graffiti sopra un tavolino
+29|Strati di vernice e scritte

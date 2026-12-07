@@ -1,0 +1,22 @@
+0|Colline dorate sotto un cielo blu con nuvole
+1|Prato verde e collina piatta
+2|Campo verde scuro al crepuscolo
+4|Pianura color bronzo sotto le nuvole
+5|Colline boscose nella foschia
+6|Fosso d'acqua tra prati
+11|Strada sterrata nella prateria
+12|Strada tra colline al tramonto
+13|Campo coltivato e collinetta verde
+16|Nebbia tra colline blu
+18|Pascolo verde con staccionata
+20|Pianura sconfinata in luce tenue
+21|Colline verdi ondulate
+22|Pino in controluce su un prato
+24|Valle boscosa in una luce bassa
+26|Piccoli fiori bianchi in un prato scuro
+28|Pecora su un pendio al mattino
+34|Cavallo che bruca nell'erba
+36|Recinto di legno su un prato
+38|Campagna ampia con sentieri
+41|Pendio verde brillante con alberi
+47|Erba alta e fiori bianchi nel blu della sera

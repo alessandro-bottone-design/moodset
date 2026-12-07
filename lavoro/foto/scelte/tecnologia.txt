@@ -1,0 +1,25 @@
+1|Corridoio di una sala server
+2|Tastiera nera su legno
+4|Tasti bianchi ravvicinati
+5|Piste di rame su una scheda
+7|Scheda elettronica verde scuro
+9|Scheda con processori
+10|Tastiera di un portatile
+12|Tastiera retroilluminata
+13|Piccola scheda con cavi
+15|Scheda elettronica marrone
+21|Scheda gialla
+22|Tasti beige smontati
+23|Microchip con fili dorati
+24|Portatile aperto in penombra
+26|Tasti neri opachi
+27|Componenti saldati da vicino
+30|Dettaglio di una tastiera scura
+33|Circuito con condensatori blu
+34|Tasti illuminati di blu
+37|Chip con i piedini
+38|Circuito verde con componenti
+39|Chip quadrato su scheda verde
+42|Resistenze su circuito verde
+46|Tracce di un circuito color ocra
+51|Piste dorate

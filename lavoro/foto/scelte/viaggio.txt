@@ -1,0 +1,25 @@
+3|Lucchetto su una cerniera
+4|Bussola tenuta in mano
+5|Persona al finestrino di un aereo
+6|Valigetta antica dipinta
+8|Ala di aereo sopra le nuvole
+14|Bussola con catenella
+15|Giocattolo di latta con bagagli
+18|Bussole di ottone
+19|Bagagli caricati in aeroporto
+23|Trolley rosso in una stazione
+32|Bussola nera su carta a quadretti
+49|Vecchia valigia di tela
+54|Bussola aperta
+55|Nuvole dall'oblò di un aereo
+57|Distesa di nuvole al tramonto
+59|Costa e mare visti dall'alto
+60|Passaporti di vari colori
+63|Ala di aereo sopra la terra
+65|Nuvole chiare dal finestrino
+71|Coltre di nuvole
+74|Nuvole fitte dall'alto
+81|Piccole nuvole sopra i campi
+92|Litorale sotto le nuvole
+104|Fiume visto dal cielo
+67|Cumuli sospesi

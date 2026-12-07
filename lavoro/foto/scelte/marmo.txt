@@ -1,0 +1,25 @@
+1|Superficie di pietra chiara
+2|Statua di un toro in un museo
+8|Rilievo in marmo
+6|Maschere di pietra in un museo
+18|Scrigno nero con pietre intarsiate
+19|Basamento di marmo scolpito
+21|Pilastrini di marmo in galleria
+23|Sala con colonne di marmo
+24|Mobile con intarsi di pietra
+25|Capitelli antichi sul prato
+30|Pannelli di pietre colorate
+31|Fregio di marmo
+32|Parete scolpita a fiori
+33|Capitello contro il cielo
+35|Capitello ionico
+36|Portale decorato
+38|Mobile nero e oro con intarsio
+39|Leone di pietra
+40|Scultura di marmo bianco
+41|Base di colonna
+46|Colonne rosse in un atrio dorato
+47|Scalone di un museo con marmi
+48|Capitelli con foglie scolpite
+37|Rocco di colonna scanalata
+34|Nicchie di marmo lavorato

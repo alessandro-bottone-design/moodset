@@ -1,0 +1,25 @@
+0|Pile di libri in una vecchia libreria
+2|Corsia di biblioteca verso una finestra
+4|Scaffali pieni di volumi
+5|Dorsi di libri antichi
+7|Lungo corridoio di archivio
+9|Libreria bassa nella penombra
+13|Volumi con dorsi decorati
+17|Pila di libri rilegati in pelle
+18|Pagina con una mappa antica
+24|Carta marmorizzata bruna
+25|Libretti su un vassoio rosa
+28|Carta a fiori da legatoria
+29|Libri e lampada su un tavolo
+30|Frontespizio di una mappa colorata
+33|Libreria stracolma
+37|Libri e un fiore sul letto
+40|Carta blu a rilievo
+41|Libri e lampada nel buio
+43|Scaffali davanti al verde
+44|Carta a piccoli motivi
+49|Libri impilati con una fotocamera
+55|Sala di lettura con colonne
+56|Carta azzurra a volute
+57|Libri sul davanzale
+20|Foglio con animali stampati

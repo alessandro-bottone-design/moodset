@@ -1,0 +1,25 @@
+1|Venature di bambù chiaro
+2|Assi grigie con nodi
+3|Anelli di un tronco in bianco e nero
+4|Catasta di legna
+5|Assi scure verticali
+6|Parete di vecchie tavole
+8|Pila di tronchetti chiari
+12|Sezioni di tronchi arancioni
+13|Assi dipinte di rosso
+16|Legna spaccata a triangoli
+18|Assi con foglioline cadute
+19|Tronchi tagliati
+20|Blocchetti di testa
+22|Passerella di legno nel bosco
+24|Ceppi accatastati
+25|Listelli chiari orizzontali
+27|Anelli scuri di un ceppo
+28|Intarsio a fasce diagonali
+29|Scandole grigie
+34|Pavimento di assi rossicce
+36|Anelli color rame
+42|Venature rosate
+43|Assi azzurre scrostate
+46|Anelli color miele
+51|Vernice rossa scrostata

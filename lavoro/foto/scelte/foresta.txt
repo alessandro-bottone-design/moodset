@@ -1,0 +1,25 @@
+0|Chiome viste dal basso contro il cielo
+1|Tronchi dritti di abeti e tappeto verde
+2|Sole tra grandi tronchi
+4|Foresta di conifere vista dall'alto
+5|Faggeta con foglie secche
+6|Raggi di luce in un bosco buio
+8|Ombre lunghe tra i tronchi
+9|Abeti che sfumano nella nebbia
+10|Foglia rossa nel sottobosco
+13|Sentiero tra alberi con luce soffusa
+14|Foglie verdi illuminate nel buio
+16|Raggi di sole in un bosco innevato
+17|Bosco di querce
+20|Chiome gialle viste dall'alto
+24|Tronchi coperti di muschio
+29|Albero rosso in mezzo a un prato
+32|Abeti brinati fitti
+33|Sentiero tra pini e betulle autunnali
+37|Tronchi sottili e sentiero rosso
+40|Pini in una nebbia arancione
+45|Fusti alti e chiari
+48|Bosco di betulle verde chiaro
+49|Alberi arancioni contro il cielo blu
+56|Pecceta fitta verde grigia
+57|Radici intrecciate su un pendio

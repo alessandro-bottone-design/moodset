@@ -1,0 +1,25 @@
+1|Chioma arancione contro il cielo blu
+2|Foglie rosa su roccia
+4|Acero rosso acceso
+5|Mucchio di foglie secche e aceri
+8|Campo di zucche arancioni
+9|Foglie gialle pendenti nella luce fredda
+10|Tappeto di foglie rosse e rosa
+12|Piccole zucche ammassate
+13|Foglia gialla in un tronco cavo
+15|Spiaggia di lago con alberi colorati
+17|Foglie scure su assi di legno
+18|Foglie in scala dal viola al verde
+21|Foglie rosse su fondo giallo
+22|Foglie gialle a terra
+29|Panca di legno coperta di foglie
+30|Pendio coperto di foglie
+33|Foglie secche su un tronco in controluce
+37|Foglia gialla tra foglie brune
+39|Una foglia appesa nel buio
+40|Tre zucche intagliate illuminate
+41|Aceri rossi in controluce
+45|Foglia con gocce sull'erba
+49|Acero arancione e rosso
+53|Rami dorati sopra l'acqua
+57|Foglia secca coperta di brina

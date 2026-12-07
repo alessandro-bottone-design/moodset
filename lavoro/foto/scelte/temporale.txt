@@ -1,0 +1,24 @@
+0|Fulmine su una città illuminata
+1|Fiume sotto un cielo carico di pioggia
+4|Nuvole pesanti riflesse in una palude
+6|Nube temporalesca con il sole dietro
+8|Lago scuro sotto un cielo di piombo
+10|Fronte di nuvole grigio blu
+12|Grande cumulo illuminato di giallo
+15|Cielo scuro sopra campi al sole
+18|Nuvole grigie e bianche in movimento
+20|Cielo blu cupo sopra gli alberi
+21|Cielo coperto con squarci azzurri
+23|Notte viola prima del temporale
+26|Ponte ad arco sotto un cielo minaccioso
+27|Torri di nubi viste dall'alto
+29|Pioggia dorata tra le montagne
+33|Cumulonembo chiaro al tramonto
+35|Colonne di pioggia in un dipinto
+39|Banco di nubi rosa e grigie
+41|Nuvola a mensola sopra le case
+48|Nuvole drammatiche in bianco e nero
+50|Grande onda di nubi sopra un paese
+53|Lampo in un cielo color rame
+59|Fulmine ramificato nella notte
+42|Cielo gonfio di nuvole grigie

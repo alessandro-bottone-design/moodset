@@ -1,0 +1,25 @@
+0|Ingranaggio coperto di muschio
+1|Capannone con lastre di vetro
+3|Nastro trasportatore a curve
+5|Vecchio stabilimento
+6|Macchina circolare per maglieria
+7|Capannone di mattoni
+9|Fabbrica ai piedi di una collina
+11|Grande stabilimento sotto le nuvole
+12|Congegni in bianco e nero
+16|Vecchi distributori di bevande
+17|Serbatoio sopraelevato e officina
+19|Torre dell'acqua sotto il cielo blu
+24|Antica macchina di legno
+25|Binario industriale tra gli alberi
+30|Distributori rossi d'epoca
+31|Binario accanto a un magazzino
+33|Impianto sotto il cielo blu
+34|Macchina utensile verde
+36|Caldaia rossa con tubi
+40|Ruote di ferro in bianco e nero
+41|Impianto con silos e betoniere
+42|Mozzo di una ruota
+44|Ruote e ombre
+45|Stabilimento riflesso nel fiume
+49|Interno di officina in foto d'epoca

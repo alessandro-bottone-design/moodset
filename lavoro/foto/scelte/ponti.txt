@@ -1,0 +1,25 @@
+0|Cavi di un ponte in bianco e nero
+2|Ponte illuminato di blu
+4|Baia e ponte nella notte
+5|Arco bianco di tiranti
+6|Passerella curva sul fiume
+9|Pontile su un lago sotto la luna
+11|Ponte antico ad archi in mattoni
+12|Ponte e palazzi dorati al crepuscolo
+15|Pilone rosso nella nebbia
+16|Arcate di pietra sul torrente
+19|Ponte illuminato visto dall'alto
+23|Ponte sospeso su una gola
+24|Riflessi colorati sotto un ponte
+27|Ponte di ferro sul fiume la sera
+28|Profilo di un ponte sospeso nel cielo
+29|Ponticello in un paese illuminato
+31|Grande arco di ferro sulla città
+33|Passerella sospesa tra le rocce
+34|Ponte sotto un cielo arancione
+35|Skyline viola oltre il fiume
+37|Ponte con torri nel blu della sera
+41|Arco illuminato riflesso
+45|Ponte strallato bianco di notte
+43|Fuochi d'artificio sopra un ponte
+57|Passerella viola sul fiume

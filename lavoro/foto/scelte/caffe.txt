@@ -1,0 +1,25 @@
+0|Tazza scura con crema su legno
+1|Tazzina bianca tra i chicchi
+2|Chicchi tostati lucidi
+3|Cappuccino sul tavolo di un bar
+4|Latte versato nel caffè
+5|Cappuccino in tazza azzurra
+8|Tazza arancione che rovescia chicchi
+9|Cappuccino in tazza verde
+11|Chicchi bruni ravvicinati
+13|Tazza di caffè vista dall'alto
+15|Tre tazze in un brindisi
+16|Macchina che versa due espressi
+17|Distesa di chicchi scuri
+20|Chicchi in luce calda
+21|Tazza di caffè e libro aperto
+24|Cappuccino ambrato in un angolo chiaro
+26|Tostatura dei chicchi
+29|Mani piene di chicchi
+30|Persona che tiene una tazza all'aperto
+33|Tazza fumante in controluce
+36|Tazza su fondo chiaro
+39|Mani con guanti di lana attorno a una tazza
+42|Tazza di latte e biscotto
+52|Caffettiera a stantuffo su fondo nero
+59|Moka e chicchi su legno

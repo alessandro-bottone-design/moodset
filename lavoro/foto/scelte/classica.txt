@@ -1,0 +1,25 @@
+0|Colonne sotto un lucernario
+1|Disegno di rovine con arco
+2|Colonne in una piazza di pietra
+3|Facciata di basilica in mattoni e marmo
+6|Fila di colonne scanalate
+9|Rocchi di colonne sull'erba
+12|Basi di colonne in un prato
+13|Palazzetto bianco con tetto scuro
+14|Portico rotondo in mattoni
+15|Alte colonne tra le rovine
+21|Cornicione e capitelli dal basso
+25|Volte bianche
+28|Archi e scala in bianco e nero
+31|Scala elicoidale di pietra chiara
+34|Palazzo monumentale sotto il cielo blu
+38|Coppa antica vista dall'alto
+41|Incisione di un anfiteatro in rovina
+43|Cratere antico a figure rosse
+44|Capitello corinzio
+45|Tempio greco contro il cielo azzurro
+48|Due vasi greci
+50|Capitello scolpito
+51|Colonne dorate dal sole
+10|Case di mattoni con frontoni a gradini
+22|Edificio illuminato nel blu della sera

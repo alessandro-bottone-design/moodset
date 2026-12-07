@@ -1,0 +1,25 @@
+0|Cameretta bianca con casetta
+1|Giochi di legno su ruote
+2|Scatola di biglie
+4|Giocattoli colorati a spinta
+5|Biglie di vetro
+6|Trenino di mattoncini
+7|Binari di legno incrociati
+10|Gioco da tavolo in legno
+13|Camioncino di legno verde
+17|Sacchetto di biglie
+19|Camion di legno consumato
+20|Una biglia bianca e rossa
+25|Giochi di legno in vetrina
+26|Biglia sul palmo di una mano
+28|Zoccoletti dipinti
+31|Cavallo a dondolo chiaro
+34|Cavallo a dondolo rosso
+37|Coniglietto di legno
+40|Disegno di un cavallo di legno
+43|Locomotiva di legno gialla
+46|Fortino giocattolo
+49|Villaggio western in miniatura
+52|Camion di legno grezzo
+56|Camioncino dipinto di blu
+58|Slittino dorato in miniatura

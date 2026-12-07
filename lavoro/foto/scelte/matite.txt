@@ -1,0 +1,25 @@
+0|Bicchiere di matite colorate
+1|Matite a raggiera
+2|Vaso con pennelli visto dall'alto
+6|Acquerelli e blocco bianco
+7|Banco di colori e pastelli
+8|Matite di legno in toni caldi
+9|Pennarelli in un portapenne
+10|Mano che dipinge ad acquerello
+12|Mano che disegna su fondo nero
+13|Disegno di un cavallino
+14|Pennello sporco di vernice
+16|Fila di matite sfumata
+17|Pennelli morbidi chiari
+19|Astuccio di matite dai toni rosa
+20|Tavolo da disegno con boccette
+22|Cerchio di matite colorate
+23|Tubetti e pennelli macchiati
+26|Pennelli tra fiori secchi
+29|Mazzo di pennelli
+31|Matite sparse
+34|Tavolozza piena di colore
+36|Atelier pieno di barattoli
+44|Mano che dipinge su vetro
+56|Schizzo ad acquerello
+27|Dipinto di una costa chiara

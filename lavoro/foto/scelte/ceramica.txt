@@ -1,0 +1,25 @@
+0|Piatto quadrato decorato a fiori
+1|Grande giara chiara
+2|Vassoio arancione con un uccello
+3|Cilindri di terracotta in un cortile
+4|Due statuette di terracotta
+5|Vasetti di coccio capovolti
+6|Due figure dipinte
+7|Vaso di terracotta inciso
+8|Servizio di vasi in cotto
+10|Incensiere con manico scolpito
+13|Imboccatura di un vaso dall'alto
+14|Cammello e guida in terracotta
+15|Due vasi con smalto verde oliva
+16|Reperti in terracotta su nero
+17|Vaso antico con rilievi
+18|Piccoli cammelli ocra
+19|Vasetto rovesciato con monete
+20|Toro di terracotta
+26|Teiera rossa di argilla
+27|Ciotola verde antica
+29|Recipiente rituale di bronzo
+30|Teiera rosso mattone
+31|Barattolo di coccio scuro
+33|Grandi anfore tra le pietre
+44|Cavaliere di terracotta

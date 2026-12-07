@@ -1,0 +1,25 @@
+0|Lago scuro che riflette nuvole pesanti
+2|Lago immobile sotto un cielo di nuvole
+4|Montagne riflesse al tramonto
+6|Riva di collina con acqua increspata
+8|Lago verde tra pareti di montagna
+9|Lago blu circondato da abeti
+10|Piccolo lago tra pendii pietrosi
+14|Montagna con nebbia bassa sull'acqua
+16|Valle riflessa con nuvole rosate
+18|Lago turchese e colline brune
+20|Montagne rosse riflesse nell'acqua ferma
+22|Nuvole basse sopra un lago grigio
+24|Montagne azzurre riflesse come in uno specchio
+26|Cime scure e nuvole specchiate
+27|Canale verde tra la vegetazione
+28|Pendio colorato riflesso in acqua verde
+32|Lago turchese sotto una parete rocciosa
+36|Montagne innevate riflesse
+40|Lago calmo sotto un cielo coperto
+42|Fiordo nebbioso dai toni verde acqua
+44|Cime e nebbia riflesse al mattino
+48|Alberi spogli riflessi in acqua pallida
+54|Rive innevate e acqua scura
+57|Bosco brinato su un lago turchese
+13|Lago di montagna con abeti e cima innevata

@@ -1,0 +1,25 @@
+0|Verdure fresche su un banco
+2|Pomodori rossi
+5|Porri e carote in una cassetta
+6|Scaffale di ortaggi
+7|Pomodorini a grappolo
+9|Teglia di verdure colorate
+10|Pomodoro in primo piano
+13|Orto ordinato con edifici antichi
+14|Pomodori conditi su fondo scuro
+15|Erbe aromatiche sul tagliere
+20|Cesta di fagiolini
+21|Cipolle e carote in cesti
+22|Filari di pomodori al sole
+28|Orto cintato da un muro
+29|Olio, basilico e pomodorini
+30|Banco del mercato con pomodorini
+31|Broccoli ammassati
+34|Basilico, olio e pomodori
+35|Mucchio di cetrioli
+38|File di insalate in un orto
+39|Posate e verdure su legno
+40|Cesto di verdure
+44|Pomodori e aglio su un tagliere
+50|Pomodori costoluti gialli e verdi
+57|Orto con file di porri

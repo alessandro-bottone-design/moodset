@@ -1,0 +1,25 @@
+0|Muso di gatto con occhi verdi
+1|Gatto grigio chiaro sull'erba
+3|Gattino rosso tenuto in mano
+4|Due gatti acciambellati sul legno
+5|Gatto nero a pelo lungo
+8|Gattino che dorme a pancia in su
+9|Gatto che sbadiglia in un cesto
+10|Gatto crema con occhi azzurri
+13|Gattino che gioca con un germoglio
+14|Gatto scuro che guarda indietro
+17|Gattino tra le margherite
+18|Gatto dagli occhi blu
+19|Gatto addormentato sul selciato
+20|Gatto che sonnecchia al sole
+22|Gattino nella penombra
+25|Gattino con occhi grandi
+26|Gatto tigrato sdraiato
+29|Gatto che spunta sotto una mensola
+30|Gatto dal pelo folto in giardino
+34|Gatto che dorme su una coperta bianca
+38|Gatto grigio e bianco che riposa
+42|Gatto sereno a occhi chiusi
+46|Gatto in bianco e nero
+50|Gatto affacciato tra travi scure
+58|Gatto sdraiato che guarda in camera

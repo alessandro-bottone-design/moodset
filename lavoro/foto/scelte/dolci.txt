@@ -1,0 +1,25 @@
+0|Dessert con mirtilli
+1|Fetta di torta a strati
+2|Pagnotta su un tavolo scuro
+4|Tortine con glassa e ribes
+7|Dolci spolverati di cacao
+8|Bicchiere di dessert a strati
+11|Saccottino al cioccolato su un piatto
+12|Budino con salsa che cola
+13|Dolce a scacchi e teiera
+14|Pane dolce con coltello
+16|Gelato su ardesia
+17|Panini dorati sugli scaffali
+18|Sfoglia a spirale tenuta in mano
+19|Torta al cioccolato decorata
+20|Pagnotte rustiche
+22|Dolce con gelato rosa
+24|Dolce e cappuccino
+25|Fetta di torta con zucchero a velo
+27|Fetta di torta al cioccolato
+31|Quadrotti al cacao
+32|Pane soffice spezzato
+33|Sfoglia al cioccolato lucida
+34|Brownie con glassa a righe
+37|Torta tonda decorata
+57|Biscotto farcito al cioccolato
