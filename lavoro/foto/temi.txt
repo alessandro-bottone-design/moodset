@@ -1,0 +1,83 @@
+mare|calm sea horizon; turquoise sea water; ocean seascape|mare,oceano,acqua,marino,marina,blu mare,abisso,orizzonte,laguna,golfo,baia,navigazione
+spiaggia|sandy beach; beach umbrella; seashells sand|spiaggia,lido,costa,litorale,conchiglia,riva,vacanza,ombrellone,sabbia bagnata,isola,tropicale,abbronzatura
+onde|ocean wave; surf wave breaking; sea foam|onda,onde,surf,schiuma,mareggiata,risacca,marea,schizzo,movimento,fluido,flusso,corrente
+lago|lake reflection; calm lake mountains; river landscape|lago,fiume,riflesso,specchio,ruscello,torrente,stagno,palude,sponda,pontile,canoa,quiete
+cascata|waterfall; waterfall forest; mountain stream rocks|cascata,sorgente,fonte,gocciolare,gola,canyon d'acqua,freschezza,zampillo,rapida,impeto,purezza,idratazione
+pioggia|raindrops window; rain street; water drops leaf|pioggia,goccia,gocce,piovoso,ombrello,pozzanghera,acquazzone,umidita,rugiada,bagnato,uggioso,diluvio
+neve|snow landscape; snowy forest; winter snow field|neve,inverno,innevato,nevicata,bianco inverno,slitta,sci,valanga,fiocco,natale,freddo,gelido
+ghiaccio|ice crystals; glacier; frost leaves|ghiaccio,ghiacciaio,brina,gelo,iceberg,cristallo,polare,artico,congelato,antartide,stalattite,glaciale
+nebbia|fog landscape; misty forest; morning mist|nebbia,foschia,bruma,velato,sfumato,mattino,vaporoso,evanescente,offuscato,mistico,silenzio,ovattato
+nuvole|clouds blue sky; dramatic clouds; cumulus sky|nuvola,nuvole,cielo,azzurro,aria,volta celeste,cumulo,leggerezza,etereo,paradiso,atmosfera,vento
+tramonto|sunset sky; sunset silhouette; golden hour landscape|tramonto,crepuscolo,vespro,sera,imbrunire,ora dorata,rosso di sera,arancione cielo,fine giornata,sole calante,romantico,addio
+alba|sunrise landscape; dawn sky; sunrise mist|alba,aurora,mattina,risveglio,nascita,inizio,sorgere,primo sole,speranza,rinascita,chiarore,nuovo giorno
+stelle|starry night sky; milky way; night sky mountains|stelle,stella,notte,notturno,stellato,via lattea,costellazione,firmamento,buio,mezzanotte,infinito,cometa
+luna|full moon; moon night sky; crescent moon|luna,lunare,eclissi,chiaro di luna,plenilunio,crescente,satellite,insonnia,licantropo,sognante,marea lunare,notte chiara
+temporale|lightning storm; storm clouds; thunderstorm|temporale,tempesta,fulmine,lampo,tuono,burrasca,uragano,tornado,minaccia,tensione,rabbia,caos
+montagna|mountain peak; alpine landscape; mountain range|montagna,montagne,vetta,cima,alpi,dolomiti,altitudine,roccia alta,escursione,scalata,rifugio,imponente
+campagna|countryside hills; green meadow; rural landscape|campagna,collina,prato,pascolo,rurale,agreste,fattoria,podere,paesaggio,valle,pianura,bucolico
+foresta|forest trees; sunlight forest; pine forest|foresta,bosco,albero,alberi,selva,pineta,tronco,radice,sottobosco,giungla,quercia,faggeta
+foglie|green leaves closeup; leaf texture; tropical leaves|foglia,foglie,fogliame,vegetazione,verde,clorofilla,felce,palma,monstera,edera,botanica,linfa
+piante|houseplants; succulent plant; cactus|pianta,piante,cactus,succulenta,vaso,serra,bonsai,aloe,germoglio,vivaio,pollice verde,crescita
+fiori|wildflowers meadow; flower closeup; tulips field|fiore,fiori,floreale,bouquet,tulipano,margherita,girasole,petalo,fioritura,mazzo,orchidea,peonia
+rose|red rose; pink roses; rose petals|rosa,rose,passione,sanvalentino,corteggiamento,spina,roseto,fidanzati,matrimonio,sposa,romanticismo,seduzione
+lavanda|lavender field; lavender flowers; purple flowers|lavanda,viola,lilla,glicine,provenza,profumo,essenza,aromaterapia,malva,porpora,iris,violetta
+grano|wheat field; golden barley; hay bales|grano,frumento,spiga,raccolto,fieno,mietitura,orzo,cereale,dorato,abbondanza,contadino,agricoltura
+autunno|autumn leaves; fall foliage; pumpkins autumn|autunno,autunnale,foglie secche,zucca,castagna,vendemmia,ottobre,novembre,malinconia,fungo,ruggine,halloween
+primavera|cherry blossom; spring blossom branch; spring garden|primavera,primaverile,ciliegio,sbocciare,mandorlo,aprile,maggio,pasqua,fresco,giovinezza,polline,gemma
+deserto|desert dunes; desert landscape; sahara|deserto,duna,dune,sabbia,arido,siccita,oasi,sahara,cammello,miraggio,canyon,savana
+rocce|rock formation; cliffs; stone canyon|roccia,rocce,scogliera,scoglio,masso,rupe,grotta,caverna,geologia,vulcano,solidita,resistenza
+fuoco|campfire flames; fire closeup; bonfire|fuoco,fiamma,fiamme,falo,incendio,brace,camino,ardore,calore,caldo,bruciare,lava
+astronomia|nebula; galaxy astronomy; planet space|spazio,galassia,nebulosa,pianeta,universo,cosmo,astronomia,astronauta,razzo,marte,fantascienza,orbita
+uccelli|bird in flight; colorful bird; flock of birds|uccello,uccelli,volo,ala,piuma,pappagallo,gabbiano,colibri,rondine,aquila,fenicottero,nido
+farfalle|butterfly flower; butterfly macro; dragonfly|farfalla,farfalle,libellula,insetto,metamorfosi,delicatezza,ape,coccinella,trasformazione,effimero,bruco,alveare
+gatti|cat portrait; sleeping cat; kitten|gatto,gatti,gattino,felino,micio,fusa,pigrizia,leone,tigre,animale domestico,baffi,miagolio
+cani|dog outdoors; puppy; dog running|cane,cani,cucciolo,fedelta,amicizia animale,zampa,guinzaglio,lupo,compagnia,adozione,veterinario,scodinzolare
+cavalli|horses field; horse portrait; wild horses|cavallo,cavalli,equitazione,galoppo,criniera,puledro,scuderia,fantino,destriero,maneggio,mustang,western
+pesci|tropical fish; coral reef; jellyfish|pesce,pesci,corallo,barriera,medusa,acquario,subacqueo,immersione,fondale,balena,delfino,sommerso
+frutta|fresh fruit; berries; fruit bowl|frutta,frutto,fragola,mela,ciliegia,uva,pesca frutto,anguria,mirtillo,lampone,melograno,vitamine
+agrumi|oranges lemons; citrus slices; lemon tree|agrume,agrumi,arancia,limone,lime,pompelmo,mandarino,acidita,aspro,vitaminico,limonata,spremuta
+verdura|fresh vegetables; tomatoes; vegetable garden|verdura,ortaggi,orto,pomodoro,insalata,carota,peperone,vegetariano,vegano,biologico,dieta,salute
+dolci|cake dessert; fresh bread; pastry chocolate|dolce,dolci,torta,pane,pasticceria,cioccolato,biscotto,gelato,forno,croissant,zucchero,golosita
+caffe|coffee cup; coffee beans; cappuccino table|caffe,caffetteria,espresso,cappuccino,moka,tazza,chicco,colazione,bar,latte,pausa,aroma
+te|tea cup; tea leaves; teapot|te,tisana,infuso,teiera,matcha,cerimonia,camomilla,tazza di te,infusione,menta,merenda,porcellana
+vino|wine glass; vineyard; wine bottles cellar|vino,vigneto,vigna,calice,cantina,brindisi,spumante,champagne,sommelier,degustazione,aperitivo,botte
+tavola|table setting; italian food; breakfast table|cucina,cibo,tavola,pranzo,cena,ristorante,pasta,pizza,ricetta,chef,gusto,convivialita
+spezie|spices; spice market; herbs mortar|spezie,spezia,peperoncino,curry,zafferano,cannella,pepe,erbe,aromatico,piccante,oriente,mortaio
+mercato|street market stalls; bazaar; market colorful|mercato,bazar,bancarella,suk,fiera,commercio,bottega,artigianato,folklore,tradizione,paese,sagra
+citta|city skyline; skyscrapers; city aerial view|citta,urbano,metropoli,grattacielo,skyline,centro,periferia,new york,moderno,affari,traffico,metropolitano
+strade-notte|city street night; light trails road; night city rain|strada,notte in citta,lampione,semaforo,viale,asfalto,vita notturna,scie,velocita,incrocio,autostrada,rush
+neon|neon lights; colorful light abstract; light painting|neon,luce,luci,luminoso,fluo,elettrico,discoteca,club,cyberpunk,synthwave,laser,bagliore
+ponti|bridge architecture; bridge night; suspension bridge|ponte,ponti,collegamento,passaggio,attraversare,arcata,viadotto,legame,unione,traguardo,tragitto,struttura
+classica|classical architecture; ancient columns; renaissance church|architettura,storia,antico,colonna,tempio,rovine,roma,rinascimento,barocco,cattedrale,monumento,classico
+moderna|modern architecture; glass building facade; minimalist building|moderna,facciata,vetrata,cemento,minimalismo,geometria,design,linee,contemporaneo,razionale,struttura moderna,museo
+scale|spiral staircase; stairs architecture; geometric pattern building|scala,scale,spirale,gradino,prospettiva,simmetria,ripetizione,labirinto,ascesa,ritmo,composizione,vertigine
+porte|old door; colorful windows; balcony facade|porta,porte,finestra,finestre,balcone,persiana,portone,soglia,ingresso,vicolo,borgo,mediterraneo
+interni|living room interior; cozy interior; armchair lamp|casa,interno,salotto,arredamento,divano,poltrona,lampada,accogliente,comfort,famiglia,domestico,camera
+legno|wood texture; wooden planks; tree rings|legno,legname,tavole,falegname,assi,venature,rustico,naturale,sughero,corteccia,artigiano,parquet
+marmo|marble texture; marble sculpture; stone surface|marmo,pietra,granito,scultura,statua,levigato,quarzo,alabastro,museale,purezza marmo,minerale,ardesia
+metallo|metal texture; rusty metal; steel pipes|metallo,ferro,acciaio,ruggine,rame,alluminio,industriale,officina,saldatura,bullone,argento,ferramenta
+industria|gears machinery; factory industrial; old machine|industria,fabbrica,ingranaggio,macchina,meccanica,motore,lavoro,produzione,cantiere,ingegneria,vapore,steampunk
+tessuti|colorful fabric; textile weaving; yarn threads|tessuto,stoffa,filo,lana,cotone,seta,velluto,cucito,maglia,sartoria,moda,tappeto
+libri|old books; library shelves; open book paper|libro,libri,biblioteca,lettura,carta,pagina,studio,scuola,letteratura,poesia,scrittura,sapere
+strumenti|musical instruments; piano keys; violin guitar|musica,strumento,pianoforte,violino,chitarra,tromba,concerto,orchestra,jazz,melodia,suono,armonia
+vinile|vinyl record player; turntable; cassette tape|vinile,disco,giradischi,musicassetta,radio,anni settanta,anni ottanta,retro,mangianastri,colonna sonora,rock,grammofono
+fotocamera|vintage camera; film photography; old photographs|fotografia,fotocamera,pellicola,polaroid,vintage,vecchio,ricordo,memoria,passato,album,epoca,nostalgico
+giocattoli|wooden toys; marbles; toy blocks|giocattolo,gioco,giochi,infanzia,bambino,biglia,trenino,peluche,bambola,asilo,cameretta,divertimento
+matite|colored pencils; paint brushes; art supplies|matita,matite,pastelli,pennello,cancelleria,creativita,disegno,creare,illustrazione,bozzetto,atelier,laboratorio
+pittura|abstract painting; paint strokes colorful; paint splash|arte,pittura,quadro,tela,colore,colori,astratto,pigmento,vernice,espressione,artista,tempera
+festa|balloons; confetti party; carnival decoration|festa,palloncino,coriandoli,compleanno,carnevale,celebrazione,allegria,party,giostra,luna park,circo,evento
+fuochi|fireworks; sparkler; festival lights night|fuochi d'artificio,petardo,capodanno,scintilla,esplosione,vittoria,spettacolo,successo,brillare,euforia,festival,gioia
+sport|running track; stadium; sport equipment|sport,corsa,atleta,stadio,pista,allenamento,gara,palestra,calcio,tennis,competizione,sfida
+bicicletta|bicycle street; vintage bicycle; cycling road|bicicletta,bici,ciclismo,pedalare,ruota,passeggiata,mobilita,sostenibile,monopattino,gita,pedale,velocipede
+auto|vintage car; classic car detail; car headlight|auto,automobile,macchina d'epoca,guida,motori,garage,corsa auto,cromato,volante,fanale,strada aperta,on the road
+treni|railway tracks; old train; train station|treno,ferrovia,binario,stazione,partenza,locomotiva,vagone,metropolitana,pendolare,distanza,attesa,destino
+barche|sailing boat; fishing boats harbor; wooden boat|barca,barche,vela,veliero,porto,nave,pescatore,nautica,ancora,faro,marinaio,crociera
+viaggio|suitcase travel; old map compass; airplane wing sky|viaggio,viaggiare,valigia,mappa,bussola,aereo,passaporto,esplorazione,avventura,turismo,mondo,nomade
+tecnologia|circuit board; server cables; computer keyboard|tecnologia,digitale,circuito,computer,dati,elettronica,informatica,robot,futuro,innovazione,codice,internet
+oro|gold ornament; jewelry; golden texture|oro,gioiello,gioielli,lusso,prezioso,diamante,anello,perla,ricchezza,sfarzo,corona,eleganza
+orologi|clock face; pocket watch; hourglass|orologio,tempo,clessidra,ora,minuti,puntualita,lancette,sveglia,eternita,attimo,scadenza,pazienza
+candele|candles light; candle dark; lanterns|candela,candele,lanterna,lume,intimita,preghiera,spirito,rituale,penombra,veglia,fiammella,lucerna
+ceramica|pottery ceramic; terracotta pots; handmade bowls|ceramica,terracotta,argilla,vasi,ciotola,tornio,piastrelle,mosaico,maiolica,fatto a mano,terra,coccio
+zen|zen stones; bamboo; sand garden zen|zen,meditazione,yoga,benessere,equilibrio,spa,massaggio,bambu,giappone,respiro,armonia interiore,consapevolezza
+vetro|soap bubbles; glass reflections; crystal prism|vetro,bolla,bolle,trasparenza,prisma,arcobaleno,iridescente,lente,fragilita,riflessi,bicchiere,caleidoscopio
+muri|painted wall texture; graffiti colorful wall; peeling paint|muro,parete,graffiti,street art,intonaco,scrostato,texture,grunge,ribellione,urban art,mattoni,superficie

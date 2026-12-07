@@ -1,0 +1,120 @@
+calma|Nebbia|Grigi e azzurri tenui, aria del mattino.|nebbia:3,lago:24,mare:0,nebbia:34,alba:8
+calma|Salvia|Verdi morbidi e acqua ferma.|piante:15,foglie:22,lago:42,piante:0,nebbia:10
+calma|Duna|Sabbia e rosa chiaro, luce lenta.|deserto:26,deserto:0,spiaggia:19,spiaggia:15,nuvole:1
+mare|Largo|Blu e turchese, orizzonte aperto.|mare:9,mare:26,onde:52,mare:12,nuvole:45
+mare|Burrasca|Verdi cupi e schiuma bianca.|onde:26,onde:48,mare:31,mare:21,onde:4
+mare|Bagnasciuga|Sabbia, conchiglie e luce chiara.|spiaggia:11,spiaggia:23,onde:24,spiaggia:43,spiaggia:16
+montagna|Vetta|Neve, roccia e cielo limpido.|montagna:24,montagna:29,montagna:49,montagna:41,lago:36
+montagna|Alpeggio|Verdi di prato e boschi.|montagna:4,montagna:0,montagna:10,lago:8,montagna:1
+montagna|Crepuscolo|Cime blu e rosa al calare del sole.|montagna:9,montagna:3,alba:27,montagna:57,alba:14
+foresta|Sottobosco|Verdi profondi e muschio.|foresta:24,foresta:14,foresta:1,foresta:56,cascata:25
+foresta|Radura|Luce che filtra tra i tronchi.|foresta:2,foresta:48,alba:21,foresta:45,foresta:0
+foresta|Bruma|Tronchi nella nebbia, grigi e verde acqua.|foresta:9,nebbia:13,foresta:37,nebbia:16,nebbia:43
+notte|Via Lattea|Blu profondi e polvere di stelle.|stelle:4,astronomia:0,astronomia:5,stelle:42,stelle:19
+notte|Chiaro di luna|Neri, argento e riflessi sull'acqua.|luna:1,luna:49,luna:15,luna:33,luna:2
+notte|Metropoli|Buio acceso dalle luci della città.|citta:1,citta:24,citta:29,citta:45,citta:49
+estate|Riva|Turchese, bianco e ombrelloni.|spiaggia:2,mare:26,spiaggia:18,mare:20,spiaggia:52
+estate|Raccolto|Oro del grano e cielo blu.|grano:35,grano:57,grano:22,fiori:0,grano:3
+estate|Mercato|Frutta matura, rossi e arancio.|frutta:15,agrumi:19,frutta:0,agrumi:25,frutta:10
+inverno|Candore|Bianco su bianco, luce fredda.|neve:16,neve:0,neve:12,neve:17,neve:38
+inverno|Brina|Cristalli azzurri e dettagli gelati.|ghiaccio:10,ghiaccio:22,ghiaccio:57,ghiaccio:0,ghiaccio:26
+inverno|Bosco bianco|Abeti scuri e sentieri innevati.|neve:2,neve:6,neve:26,neve:4,neve:19
+autunno|Acero|Rossi e arancio accesi.|autunno:4,autunno:1,autunno:49,autunno:10,foresta:49
+autunno|Foglie secche|Bruni caldi e ocra.|autunno:5,autunno:37,autunno:30,autunno:17,autunno:29
+autunno|Zucca|Arancio pieno della raccolta.|autunno:8,autunno:12,autunno:40,autunno:22,autunno:53
+primavera|Ciliegio|Rosa chiaro e cielo azzurro.|primavera:10,primavera:18,primavera:4,primavera:16,primavera:1
+primavera|Fioritura bianca|Petali bianchi e verdi nuovi.|primavera:26,primavera:36,primavera:2,primavera:48,primavera:46
+primavera|Tulipani|Rossi, gialli e verde brillante.|fiori:6,fiori:39,fiori:42,fiori:24,fiori:51
+citta|Skyline|Torri e cielo al calare del sole.|citta:2,citta:17,citta:40,citta:19,citta:11
+citta|Luci|Notte, neon e riflessi.|citta:1,citta:29,citta:45,citta:25,citta:42
+citta|Cemento|Grigi, vetro e linee verticali.|citta:9,citta:20,citta:44,citta:26,citta:50
+natura|Verde vivo|Foglie e prati da vicino.|foglie:2,foglie:14,campagna:41,foresta:1,foglie:10
+natura|Acqua|Cascate e laghi tra il verde.|cascata:14,lago:9,cascata:32,lago:13,cascata:45
+natura|Terra|Roccia, sabbia e orizzonti ampi.|rocce:0,rocce:28,campagna:0,deserto:2,rocce:24
+caffe|Tostatura|Bruni scuri dei chicchi.|caffe:2,caffe:17,caffe:26,caffe:59,caffe:20
+caffe|Schiuma|Crema, latte e toni chiari.|caffe:4,caffe:5,caffe:24,caffe:36,caffe:13
+caffe|Bar|Tazze colorate sul legno.|caffe:9,caffe:15,caffe:3,caffe:16,caffe:0
+silenzio|Neve|Distese bianche senza suoni.|neve:17,neve:12,neve:16,neve:44,neve:18
+silenzio|Specchio|Acqua immobile e cieli grigi.|lago:2,lago:48,mare:11,lago:40,mare:13
+silenzio|Deserto|Dune vuote e ombre lunghe.|deserto:38,deserto:6,deserto:42,deserto:15,deserto:1
+deserto|Dune|Arancio caldo e cielo blu.|deserto:4,deserto:15,deserto:1,deserto:22,deserto:34
+deserto|Cipria|Rosa e sabbia, luce morbida.|deserto:26,deserto:0,deserto:30,deserto:5,deserto:10
+deserto|Pietra|Rocce rosse e terra arida.|rocce:47,rocce:30,rocce:43,deserto:17,rocce:55
+pioggia|Gocce|Verde lucido di foglie bagnate.|pioggia:3,pioggia:11,pioggia:15,pioggia:18,pioggia:7
+pioggia|Finestra|Luci sfocate dietro il vetro.|pioggia:20,pioggia:32,pioggia:28,pioggia:24,pioggia:16
+pioggia|Cielo di piombo|Grigi pesanti prima dello scroscio.|temporale:8,temporale:10,pioggia:39,temporale:1,pioggia:49
+sole|Alba|Rosa e arancio del primo mattino.|alba:0,alba:30,alba:3,alba:50,alba:57
+sole|Mezzogiorno|Giallo pieno e cielo limpido.|fiori:0,fiori:5,grano:25,deserto:4,agrumi:15
+sole|Tramonto|Fuoco e sagome scure.|tramonto:0,tramonto:2,tramonto:39,tramonto:14,tramonto:57
+fiori|Prato|Colori semplici tra l'erba.|fiori:19,fiori:2,fiori:0,fiori:8,fiori:11
+fiori|Giardino di rose|Rossi vellutati e rosa antico.|rose:5,rose:0,rose:25,rose:37,rose:15
+fiori|Lavanda|Viola e verde grigio.|lavanda:33,lavanda:6,lavanda:25,lavanda:29,lavanda:56
+cucina|Orto|Verdure fresche e verdi vivi.|verdura:0,verdura:35,verdura:20,verdura:15,verdura:38
+cucina|Spezieria|Rossi, ocra e bruni.|spezie:5,spezie:16,spezie:29,spezie:11,spezie:47
+cucina|Tavola|Piatti pronti e luce calda.|tavola:21,tavola:46,tavola:15,tavola:9,tavola:3
+energia|Scossa|Colori saturi, scatti e contrasto netto.|sport:31,neon:7,fuochi:40,sport:27,neon:39
+energia|Agrume|Arancio, limone e lime.|agrumi:19,agrumi:20,agrumi:37,agrumi:2,agrumi:33
+energia|Neon|Luci accese sul buio, energia notturna.|neon:15,neon:2,neon:16,neon:34,neon:4
+nostalgia|Pellicola|Fotocamere e vecchie auto, toni sbiaditi.|fotocamera:8,fotocamera:10,auto:34,fotocamera:51,auto:12
+nostalgia|Lato B|Dischi, cassette e giradischi.|vinile:28,vinile:47,vinile:50,vinile:34,vinile:6
+nostalgia|Cameretta|Giochi di legno e biglie, l'infanzia vista da vicino.|giocattoli:31,giocattoli:5,giocattoli:43,giocattoli:1,giocattoli:37
+lusso|Ottone|Nero caldo e oro.|oro:28,oro:42,oro:7,orologi:19,vinile:7
+lusso|Velluto|Bordeaux, calici e interni sontuosi.|vino:0,interni:19,rose:32,tavola:45,interni:24
+lusso|Marmo|Pietra, intarsi e colonne.|marmo:23,marmo:18,marmo:40,marmo:46,marmo:1
+amore|Rosso|Rose e petali, la passione dichiarata.|rose:32,rose:8,rose:10,rose:0,rose:36
+amore|Tenero|Rosa chiari e luce gentile.|rose:12,rose:3,fiori:23,rose:25,festa:33
+amore|Lume|Candele e sera, intimità.|candele:10,candele:8,tavola:51,candele:5,tramonto:25
+felicita|Coriandoli|Colori mescolati, aria di festa.|festa:21,festa:40,festa:0,festa:15,festa:33
+felicita|Prato|Fiori gialli e cielo aperto.|fiori:0,fiori:5,fiori:15,farfalle:4,festa:5
+felicita|Succo|Frutta fresca e colori pieni.|frutta:0,agrumi:19,frutta:15,agrumi:8,frutta:10
+viaggio|Partenza|Binari, valigie e stazioni.|treni:0,viaggio:23,treni:6,viaggio:49,treni:15
+viaggio|In volo|Nuvole e ali dal finestrino.|viaggio:8,viaggio:55,viaggio:5,viaggio:57,viaggio:59
+viaggio|Rotta|Bussole, vele e strade lente.|viaggio:4,viaggio:18,barche:5,bicicletta:39,barche:8
+musica|Vinile|Dischi e giradischi, il suono caldo.|vinile:0,vinile:4,vinile:17,vinile:28,vinile:10
+musica|Corde|Chitarre e pianoforti da vicino.|strumenti:3,strumenti:2,strumenti:7,strumenti:6,strumenti:27
+musica|Palco|Luci notturne e mani sul mixer.|vinile:19,vinile:14,strumenti:29,vinile:9,neon:6
+infanzia|Legno|Trenini e cavallini, giochi di una volta.|giocattoli:1,giocattoli:31,giocattoli:43,giocattoli:7,giocattoli:56
+infanzia|Colori|Matite, biglie e pennarelli.|matite:22,giocattoli:2,matite:16,giocattoli:4,matite:9
+infanzia|Palloncino|Leggerezza e cielo.|festa:0,festa:6,festa:15,giocattoli:34,festa:59
+eleganza|Bianco|Linee chiare e spazi pieni di luce.|scale:0,moderna:20,marmo:40,fiori:51,scale:17
+eleganza|Sera|Calici, pianoforte e toni scuri.|vino:18,strumenti:2,vino:29,orologi:13,rose:39
+eleganza|Seta|Porcellane e dettagli composti.|te:31,orologi:39,te:41,interni:24,pittura:32
+liberta|Ali|Stormi e cieli senza confini.|uccelli:15,uccelli:36,uccelli:17,uccelli:40,uccelli:21
+liberta|Al largo|Vele e mare aperto.|barche:35,barche:5,barche:29,barche:0,onde:52
+liberta|Criniera|Cavalli in corsa nella prateria.|cavalli:0,cavalli:11,cavalli:20,cavalli:31,cavalli:56
+mistero|Foschia|Boschi che spariscono nella nebbia.|nebbia:22,nebbia:13,nebbia:16,nebbia:25,nebbia:1
+mistero|Eclissi|Lune scure e cieli notturni.|luna:14,luna:10,stelle:12,luna:59,astronomia:1
+mistero|Segreto|Candele, porte chiuse e libri antichi.|candele:2,porte:4,libri:5,candele:4,porte:0
+tecnologia|Circuito|Schede, chip e piste dorate.|tecnologia:39,tecnologia:23,tecnologia:46,tecnologia:7,tecnologia:33
+tecnologia|Tastiera|Tasti e schermi in penombra.|tecnologia:34,tecnologia:12,tecnologia:24,tecnologia:1,tecnologia:4
+tecnologia|Vetro|Facciate fredde e geometrie.|moderna:14,vetro:10,moderna:23,vetro:30,moderna:11
+festa|Coriandoli|Carta colorata ovunque.|festa:6,festa:14,festa:27,festa:33,festa:15
+festa|Fuochi|La notte che esplode di luce.|fuochi:40,fuochi:13,fuochi:44,fuochi:14,fuochi:0
+festa|Mongolfiere|Palloni e cielo, festa all'aperto.|festa:40,festa:37,festa:12,festa:52,festa:5
+vintage|Cromature|Auto d'epoca e fari tondi.|auto:4,auto:10,auto:14,auto:24,auto:26
+vintage|Soffitta|Grammofoni, valigie e orologi.|vinile:24,viaggio:49,orologi:8,fotocamera:12,libri:17
+vintage|Bottega|Legno consumato e porte di una volta.|porte:20,bicicletta:2,te:15,fotocamera:20,interni:3
+sport|Pista|Corsie, blocchi e partenze.|sport:0,sport:5,sport:10,sport:27,sport:53
+sport|Stadio|Spalti, tifo e campo.|sport:30,sport:4,sport:34,sport:45,sport:36
+sport|All'aria|Pedali, sentieri e fiato.|bicicletta:36,bicicletta:46,bicicletta:44,bicicletta:39,bicicletta:14
+arte|Tavolozza|Colori, pennelli e studio.|matite:34,pittura:1,matite:29,matite:23,matite:36
+arte|Muro|Graffiti e campiture di strada.|muri:14,muri:12,muri:6,muri:22,muri:24
+arte|Museo|Marmi, vasi e sale antiche.|marmo:40,classica:43,marmo:47,ceramica:2,marmo:8
+futuro|Orbita|Galassie, razzi e pianeti.|astronomia:4,astronomia:12,astronomia:42,astronomia:6,astronomia:16
+futuro|Bianco|Architetture curve e leggere.|moderna:20,moderna:58,moderna:38,moderna:26,moderna:48
+futuro|Impulso|Scie di luce e circuiti.|neon:4,tecnologia:34,neon:12,neon:2,tecnologia:23
+tradizione|Tavola|Pane, pasta e vino di casa.|tavola:5,dolci:20,tavola:46,tavola:55,vino:0
+tradizione|Telaio|Fili e lavoro delle mani.|tessuti:29,tessuti:49,tessuti:10,tessuti:5,tessuti:12
+tradizione|Terracotta|Vasi, argilla e paese.|ceramica:7,ceramica:5,porte:13,ceramica:30,ceramica:33
+benessere|Tè|Tazze calde e gesti lenti.|zen:7,te:10,te:29,zen:2,te:2
+benessere|Giardino|Pietre, bambù e silenzio.|zen:0,zen:5,zen:6,zen:3,piante:11
+benessere|Spa|Candele, fiori chiari e acqua.|candele:8,fiori:8,onde:13,candele:5,spiaggia:11
+sogno|Nuvole|Cieli rosa e leggeri.|nuvole:1,nuvole:41,nuvole:37,nuvole:28,nuvole:5
+sogno|Bolle|Sfere sospese e riflessi.|vetro:12,vetro:8,vetro:16,vetro:32,vetro:40
+sogno|Cosmo|Nebulose e Via Lattea.|stelle:20,astronomia:50,stelle:13,astronomia:48,stelle:5
+forza|Roccia|Pareti, guglie e pietra.|rocce:25,rocce:30,rocce:34,rocce:35,rocce:42
+forza|Mareggiata|Onde che si infrangono.|onde:4,onde:26,onde:44,onde:14,onde:20
+forza|Ferro|Ingranaggi, tubi e metallo.|metallo:14,industria:40,metallo:21,industria:36,metallo:4
+semplicita|Linea|Bianco, ombre e geometrie.|moderna:3,moderna:26,scale:5,moderna:8,spiaggia:15
+semplicita|Materia|Legno chiaro e ceramica.|legno:1,ceramica:1,legno:25,te:31,piante:36
+semplicita|Orizzonte|Cielo, mare e quasi niente.|barche:0,nuvole:45,nuvole:29,grano:20,nuvole:57
