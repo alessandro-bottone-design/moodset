@@ -105,6 +105,28 @@ Controllato il 7 dicembre 2026 su https://moodset-kappa.vercel.app.
 
 I tempi dipendono dalla rete: misurateli dal luogo della demo.
 
+## Versione essenziale (10 dicembre 2026)
+
+**Ambiente:** macOS, Google Chrome senza finestra, profilo temporaneo, rete bloccata, `moodset.html` da disco (88.262.382 byte). Prove automatiche di Claude, non un test con persone. **Non è ancora online:** il sito pubblicato è la versione del 7 dicembre, finché non fate un nuovo push.
+
+| Controllo | Risultato |
+|---|---|
+| Versione completa dopo la modifica | **Superato**: pattern visibili, animazioni attive, nuovo pulsante accanto a «Ferma animazioni» |
+| `?essenziale` | **Superato**: nessun pattern, 0 animazioni attive in schermata 1, 2 e 3, «Ferma» nascosto, interruttore premuto |
+| «Crea moodboard» a 1440×900 | **Superato**: visibile senza scorrere (bordo inferiore a 851 px) |
+| Timbro, lama, schegge e taglio | **Superato**: nessuno compare con Approva, Cambia e allo sblocco (3 → 4 di 4); lo sblocco funziona |
+| Percorso in essenziale | **Superato**: «nostalgia» e «zorbo» (con avviso), Altre 3, Approva, Cambia, download, quiz completo |
+| PNG | **Superato**: stesso file (stesso hash) scaricato in essenziale, in completa e di nuovo in essenziale; 1920×1080 |
+| Interruttore da tastiera | **Superato**: Tab lo raggiunge subito dopo «Vai al contenuto»; Invio e Spazio lo attivano e disattivano; il focus resta sul pulsante |
+| «Riduci movimento» | **Superato**: «Ferma» resta nascosto come prima, l'interruttore funziona |
+| 320, 768, 1920 px, completa ed essenziale | **Superato**: nessuno scorrimento orizzontale; i pulsanti non coprono il titolo. A 320 px i due pulsanti vanno su due righe e il primo copre un po' il pattern (versione completa) |
+| Nessun salvataggio | **Superato**: localStorage, sessionStorage e cookie vuoti |
+| Console | Nessun errore |
+
+**Modifica rispetto al piano:** il margine in alto resta di 70 px (110 px sotto i 480 px) anche con «riduci movimento», perché l'interruttore è sempre visibile. Prima in quel caso era di 40 px.
+
+**Non provato:** lettore di schermo (come cambia l'annuncio dello stato dell'interruttore), altri browser, telefono vero, aggiornamento dell'indirizzo con `history.replaceState` da disco (se il browser lo rifiuta la pagina funziona lo stesso, ma `?essenziale` non resta nella barra).
+
 ## Controlli ancora aperti
 - [ ] Lettore di schermo (VoiceOver o NVDA).
 - [ ] Safari, Firefox, Edge.

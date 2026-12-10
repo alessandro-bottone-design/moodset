@@ -30,6 +30,7 @@ Solo decisioni effettivamente prese. Dove il motivo non è stato scritto, lo seg
 | 7/12 | Non chiediamo al docente come si contano i «30-40 contenuti» né se valgono revisione incrociata e carta imprevisto | Da completare | Inviare la domanda al docente |
 | 7/12 | Le foto con marchi visibili per ora restano | Da completare | Sostituirle |
 | 7/12 | Pubblicare tutta la cartella su un repository GitHub pubblico e l'app su Vercel | Da completare | Solo l'app; app e documenti; GitHub Pages |
+| 10/12 | Versione essenziale nello stesso file: senza pattern né animazioni, con un pulsante «Versione essenziale» o l'indirizzo `?essenziale`; quiz, sblocchi, anteprime e colori restano | Da completare | Secondo file HTML; sostituire la versione completa; togliere anche gamification, anteprime e identità visiva |
 
 ## Cosa ha proposto o fatto Claude, e cosa è stato scartato o corretto
 

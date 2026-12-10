@@ -98,6 +98,7 @@ In Figma l'interlinea è AUTO. Nel codice il testo più piccolo con informazioni
 | Anteprima palette **(codice)** | 5 righe sotto ogni direzione: campione 34×22, codice HEX e nome, 16 px | Stesso ordine anche per le tecnologie assistive |
 | Anteprima di interfaccia **(codice)** | in ogni direzione, sopra i campioni: titolo 20 px, testo 16 px, finto pulsante; bordo 2 px nero | Colori presi dalla palette, vedi sotto. Non entra nel PNG |
 | Pulsante animazioni **(codice)** | secondario medio, in alto a destra | "Ferma animazioni" / "Riavvia animazioni" |
+| Interruttore versione **(codice)** | secondario medio, a sinistra di «Ferma animazioni»; attivo: nero con testo carta | "Versione essenziale" (sempre uguale, `aria-pressed`) |
 | Barra di avanzamento | punti 40 px, linea 10 px | 1 Parola, 2 Direzione, 3 Moodboard, "· sei qui" |
 | Moodboard | 16:9 (800×450 a schermo), bordo 8 px | PNG 1920×1080 |
 | Badge | largo 246, padding 20, bordo 8–13 px | 4 punti, "N di 4 moodboard", Sfida del giorno |
@@ -256,3 +257,18 @@ Dopo ogni risposta: "Giusto." oppure "Non proprio.", seguito dalla spiegazione.
 - Il movimento continuo si ferma con "Ferma animazioni" (WCAG 2.2.2).
 - Con "riduci movimento" attivo nel sistema non si muove nulla e il pulsante non compare.
 - Gli effetti sono decorativi, nascosti agli screen reader, senza lampeggi; non cambiano il PNG.
+
+## 14. Versione essenziale (codice)
+
+Stessa pagina, senza decorazioni. Si attiva col pulsante «Versione essenziale» (in alto a destra, vicino a «Ferma animazioni») o aprendo l'indirizzo con `?essenziale`. Nessun salvataggio: ricaricando senza `?essenziale` si torna alla versione completa.
+
+| Cosa | Versione completa | Versione essenziale |
+|---|---|---|
+| Pattern costruttivisti (schermate 1 e 2) | Sì | **Tolti**; contenuto su una colonna, larghezza massima 1100 px, centrato |
+| Animazioni, taglio tra schermate, timbro, lama, schegge | Sì | **Tolti** (nessuna animazione attiva) |
+| «Ferma animazioni» | Sì | Nascosto: non c'è più movimento da fermare |
+| Barra del download | A strisce che scorrono | Rossa, ferma; il testo di stato resta |
+| Colori, font, anteprime di interfaccia, sblocchi, quiz, download | Sì | **Invariati** |
+| PNG scaricato | | **Identico** alla versione completa (stessi pixel nella prova) |
+
+Il pulsante è un interruttore (`aria-pressed`): ha sempre la stessa etichetta e, se attivo, è nero con testo carta. Resta visibile anche con «riduci movimento» attivo nel sistema.

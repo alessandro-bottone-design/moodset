@@ -5,6 +5,8 @@ Da una parola o un'emozione a una moodboard: 3 direzioni, 5 immagini, 5 colori, 
 ## Aprire il tool
 Doppio clic su [moodset.html](moodset.html). È un file solo e pesante, perché contiene tutte le foto: dategli qualche secondo. Il tool è stato provato in un browser basato su Chrome. Senza rete funziona con i font di sistema.
 
+**Versione essenziale:** stesso file, senza pattern né animazioni. Si attiva col pulsante «Versione essenziale» in alto a destra, oppure aprendo `moodset.html?essenziale` (online: `…vercel.app/?essenziale`). Non si salva nulla: ricaricando si torna alla versione completa.
+
 ## Cosa c'è in questa cartella
 
 | Percorso | Contenuto |

@@ -130,7 +130,8 @@ legend{padding:0;margin-bottom:var(--s1);font-weight:700}
 .avviso{border:4px solid var(--nero);padding:var(--s1) var(--s2);font-size:1rem;max-width:800px}
 
 /* animazioni */
-.ferma{position:absolute;right:var(--s1);top:var(--s1);z-index:2}
+.comandi{position:absolute;right:var(--s1);top:var(--s1);z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s1);max-width:calc(100% - var(--s2))}
+#modo[aria-pressed="true"]{background:var(--nero);color:var(--carta)}
 .contenuto{padding-top:70px;overflow-x:clip}
 .direzione{animation:sale .45s cubic-bezier(.2,.8,.2,1) calc(var(--i)*90ms) both}
 .contenuto h1{animation:titolo .5s cubic-bezier(.2,.8,.2,1) both}
@@ -169,8 +170,14 @@ html.fermo *,html.fermo *::before,html.fermo *::after{animation:none!important;t
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .ferma{display:none}
-  .contenuto{padding-top:var(--s4)}
 }
+
+/* versione essenziale: niente pattern, niente movimento, una sola colonna */
+html.essenziale *,html.essenziale *::before,html.essenziale *::after{animation:none!important;transition:none!important}
+html.essenziale .pattern,html.essenziale #taglio,html.essenziale .ferma{display:none}
+html.essenziale #s1,html.essenziale #s2{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+html.essenziale #s1 .contenuto,html.essenziale #s2 .contenuto{width:100%;max-width:1100px;margin:0 auto}
+html.essenziale #barra{background:var(--rosso)}
 
 @media (max-width:1000px){ .lavoro{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:900px){
@@ -190,6 +197,7 @@ html.fermo *,html.fermo *::before,html.fermo *::after{animation:none!important;t
 }
 @media (max-width:480px){
   body{font-size:1.125rem}
+  .contenuto{padding-top:110px}
   .passi li{font-size:.875rem}
   .passi li[aria-current] .qui{display:block}
 }
@@ -201,7 +209,10 @@ html.fermo *,html.fermo *::before,html.fermo *::after{animation:none!important;t
 </head>
 <body>
 <a class="salta" href="#principale">Vai al contenuto</a>
-<button type="button" class="btn btn-sec btn-medio ferma" id="ferma">Ferma animazioni</button>
+<div class="comandi">
+  <button type="button" class="btn btn-sec btn-medio" id="modo" aria-pressed="false">Versione essenziale</button>
+  <button type="button" class="btn btn-sec btn-medio ferma" id="ferma">Ferma animazioni</button>
+</div>
 <div id="taglio" aria-hidden="true"></div>
 <main id="principale">
 
@@ -552,11 +563,26 @@ document.querySelectorAll("[data-pattern]").forEach(el=>{
 
 /* ---------- movimento: si ferma col pulsante o con "riduci movimento" ---------- */
 const CALMO = matchMedia("(prefers-reduced-motion: reduce)");
-const siMuove = () => !CALMO.matches && !document.documentElement.classList.contains("fermo");
+const CLASSI = document.documentElement.classList;
+const siMuove = () => !CALMO.matches && !CLASSI.contains("fermo") && !CLASSI.contains("essenziale");
 $("#ferma").addEventListener("click",()=>{
-  const fermo = document.documentElement.classList.toggle("fermo");
+  const fermo = CLASSI.toggle("fermo");
   $("#ferma").textContent = fermo ? "Riavvia animazioni" : "Ferma animazioni";
 });
+
+/* ---------- versione essenziale: senza pattern né movimento, stesso percorso ---------- */
+// Si sceglie col pulsante o con ?essenziale nell'indirizzo. Nessun salvataggio.
+function essenziale(si){
+  CLASSI.toggle("essenziale", si);
+  $("#modo").setAttribute("aria-pressed", String(si));
+  try{
+    const u = new URL(location.href);
+    if(si) u.searchParams.set("essenziale",""); else u.searchParams.delete("essenziale");
+    history.replaceState(null, "", u.href);
+  }catch(e){} // da disco alcuni browser lo rifiutano: la pagina funziona lo stesso
+}
+$("#modo").addEventListener("click",()=>essenziale(!CLASSI.contains("essenziale")));
+essenziale(new URLSearchParams(location.search).has("essenziale"));
 function taglio(){
   if(!siMuove()) return;
   $("#taglio").animate([
