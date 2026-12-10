@@ -4,8 +4,10 @@ Pubblicato il 7 dicembre 2026, su richiesta del gruppo.
 
 | Cosa | Indirizzo | Visibilità |
 |---|---|---|
-| **App** | https://moodset-kappa.vercel.app | Pubblica |
+| **App** | https://moodset-prototipo.vercel.app | Pubblica |
 | Repository | https://github.com/alessandro-bottone-design/moodset | Pubblico |
+
+**Nome del link:** il 10 dicembre 2026 il gruppo ha chiesto `moodset.vercel.app`, ma era già assegnato a un altro progetto Vercel. Si è scelto `moodset-prototipo.vercel.app`. Il vecchio indirizzo `moodset-kappa.vercel.app` è rimasto attivo sullo stesso progetto: se non vi serve più, si toglie dalle impostazioni del progetto su Vercel (Domains). Usate solo il nuovo nei documenti e nei messaggi.
 
 **L'invio al docente spetta a voi.**
 

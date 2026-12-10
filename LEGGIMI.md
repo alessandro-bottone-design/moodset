@@ -30,7 +30,7 @@ Da `lavoro/foto/`, con Python 3, `cwebp` e `ffmpeg`. Gli script si lanciano con 
 Per modificare il codice del tool: `script/incorpora.py --vuoto`, modifica, poi di nuovo `script/incorpora.py`. Con le foto dentro il file è troppo grande per molti editor.
 
 ## Link per il docente
-**https://moodset-kappa.vercel.app** (Vercel). Repository: https://github.com/alessandro-bottone-design/moodset. Come aggiornarli: [pubblicazione.md](documenti/consegna/pubblicazione.md).
+**https://moodset-prototipo.vercel.app** (Vercel). Repository: https://github.com/alessandro-bottone-design/moodset. Come aggiornarli: [pubblicazione.md](documenti/consegna/pubblicazione.md).
 
 ## Da fare a mano
 - Test di 5 minuti con un altro gruppo e compilazione della griglia.

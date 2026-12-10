@@ -2,7 +2,7 @@
 
 Da una parola o un'emozione a una moodboard: 3 direzioni, 5 immagini, 5 colori, un PNG 1920×1080. Progetto universitario di UI/UX, percorso Creative utility.
 
-**App online:** https://moodset-kappa.vercel.app · versione senza decorazioni: aggiungete `?essenziale` all'indirizzo o usate il pulsante «Versione essenziale»
+**App online:** https://moodset-prototipo.vercel.app · versione senza decorazioni: aggiungete `?essenziale` all'indirizzo o usate il pulsante «Versione essenziale»
 
 ## Da dove partire
 

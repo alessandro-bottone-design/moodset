@@ -16,7 +16,7 @@ Aggiornato al 7 dicembre 2026. Il nome di lavoro era «Generatore UI mood».
 | Interviste con designer junior | **Non fatte** |
 | Demo da 3 minuti | Scaletta in [demo.md](../consegna/demo.md), **da provare** |
 | Pubblicazione | Fatta il 7/12 su Vercel e GitHub: [dettagli](../consegna/pubblicazione.md) |
-| Link per il docente | https://moodset-kappa.vercel.app, **da inviare** |
+| Link per il docente | https://moodset-prototipo.vercel.app, **da inviare** |
 
 ## 2. Contesto del progetto
 

@@ -3,7 +3,7 @@
 **Da compilare:** questo file contiene solo la scaletta. I risultati non esistono ancora.
 
 ## Prima di iniziare
-- Aprite https://moodset-kappa.vercel.app (o `moodset.html`) in Chrome e aspettate che si carichi.
+- Aprite https://moodset-prototipo.vercel.app (o `moodset.html`) in Chrome e aspettate che si carichi.
 - Una persona conduce, una prende appunti. Non suggerite dove cliccare.
 - Dite: «Stiamo provando il tool, non voi. Pensate ad alta voce.»
 - Non registrate nomi o dati personali: scrivete P1, P2.
