@@ -1,5 +1,14 @@
 .DS_Store
+node_modules
+dist
+dist-ssr
+.vercel
 __pycache__/
 *.pyc
 *.tmp
-.vercel/
+*.local
+test-results
+playwright-report
+
+# immagini di esempio della skill taste (37 MB), si riscaricano dal repo della skill
+.claude/skills/design-taste-frontend/assets/
