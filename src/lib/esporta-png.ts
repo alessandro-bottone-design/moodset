@@ -3,7 +3,7 @@ import { caricaFont, famiglia, type FontTitolo } from "./font"
 import { caricaFoto, copri } from "./foto"
 import { disegna } from "./illustrazioni"
 import { normalizza } from "./ricerca"
-import { COL, IMG, tinte, type Tavola } from "./tavola"
+import { ALTEZZA_CAMPIONE, COL, IMG, tinte, type Tavola } from "./tavola"
 import { TOKEN } from "./token"
 
 export const nomeFilePNG = (parola: string) =>
@@ -45,10 +45,10 @@ export async function creaPNG(cat: Catalogo, t: Tavola, font: FontTitolo): Promi
   })
   COL.forEach(([px, py, w, h], i) => {
     x.fillStyle = t.colori[i].hex
-    x.fillRect(px, py, w, h - 60)
+    x.fillRect(px, py, w, ALTEZZA_CAMPIONE)
     x.fillStyle = TOKEN.nero
     x.font = `400 30px ${famiglia("Archivo")}`
-    x.fillText(`${t.colori[i].hex} ${t.colori[i].nome}`, px, py + h - 28, w)
+    x.fillText(`${t.colori[i].hex} ${t.colori[i].nome}`, px, py + ALTEZZA_CAMPIONE + (h - ALTEZZA_CAMPIONE) / 2, w)
   })
   return new Promise((ok, ko) =>
     c.toBlob((b) => (b ? ok(b) : ko(new Error("PNG vuoto"))), "image/png"),

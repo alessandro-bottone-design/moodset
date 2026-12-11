@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Check, CircleAlert, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,6 +17,9 @@ export function Sfida() {
   const [aperto, setAperto] = useState(false)
   const [scelta, setScelta] = useState("")
   const [avviso, setAvviso] = useState("")
+  // il dialog non ha un DialogTrigger: alla chiusura il focus lo restituiamo noi
+  const apertura = useRef<HTMLButtonElement>(null)
+  const esitoRef = useRef<HTMLHeadingElement>(null)
 
   const imposta = (f: (x: typeof q) => typeof q) => modifica((s) => ({ ...s, quiz: f(s.quiz) }))
   const d = domande[Math.min(q.n, DOMANDE_PER_SERIE - 1)]
@@ -54,20 +57,29 @@ export function Sfida() {
     <div className="flex flex-col items-start gap-2 border-t-2 border-nero pt-2">
       {finita && !aperto ? (
         <>
-          <h2 className="text-2xl leading-tight">Sfida completata</h2>
+          <h2 ref={esitoRef} tabIndex={-1} className="text-2xl leading-tight outline-none focus-visible:outline-2 focus-visible:outline-offset-2">
+            Sfida completata
+          </h2>
           <p>{esito(q.giuste)}</p>
         </>
       ) : (
         <>
           <h2 className="text-2xl leading-tight">Sfida del giorno</h2>
           <p>3 domande, senza tempo né penalità.</p>
-          <Button type="button" onClick={apri}>
+          <Button ref={apertura} type="button" variant="secondary" onClick={apri}>
             {q.n ? "Riprendi la sfida" : "Inizia la sfida"}
           </Button>
         </>
       )}
       <Dialog open={aperto} onOpenChange={cambiaStato}>
-        <DialogContent>
+        <DialogContent
+          onCloseAutoFocus={(e) => {
+            e.preventDefault()
+            // a sfida finita il pulsante non c'è più: il focus va al titolo dell'esito
+            const meta = apertura.current ?? esitoRef.current
+            meta?.focus()
+          }}
+        >
           {finita ? (
             <>
               <DialogHeader>

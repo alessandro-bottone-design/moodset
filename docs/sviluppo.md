@@ -17,9 +17,9 @@ Per lavorare sul codice. Come è fatta l'app: [architettura](architettura.md). C
 | `npm run preview` | Serve `dist/` |
 | `npm run lint` | `oxlint src scripts` (regole in `.oxlintrc.json`: hook di React e solo componenti nei file dei componenti) |
 | `npm run check:slop` | Le regole di stile qui sotto |
-| `npx playwright test` | Test del flusso e di accessibilità (`@playwright/test` e `@axe-core/playwright` sono nelle dipendenze di sviluppo). Un comando `npm test` non c'è: da verificare |
+| `npm test` | Test end-to-end Playwright in `tests/` (82 prove: flusso, parole difficili, download e quiz, rotte, `?essenziale`, tastiera, axe WCAG 2.2 AA, stile). Costruisce l'app e la serve con `vite preview` sulla porta 4317; due formati, 1440×900 e 375×812. Con `ALTRI_BROWSER=1 npm test` si aggiungono Firefox e WebKit (`npx playwright install firefox webkit`). Il rapporto è in `playwright-report/` |
 
-Prima di consegnare: `npm run build && npm run check:slop && npm run lint`.
+Prima di consegnare: `npm run build && npm run check:slop && npm run lint && npm test`.
 
 ## Regole di stile e `check:slop`
 

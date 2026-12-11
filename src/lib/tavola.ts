@@ -9,7 +9,9 @@ export const IMG: [number, number, number, number][] = [
   [60, 180, 760, 600], [840, 180, 500, 290], [1360, 180, 500, 290],
   [840, 490, 500, 290], [1360, 490, 500, 290],
 ]
-export const COL: [number, number, number, number][] = [0, 1, 2, 3, 4].map((i) => [60 + i * 364, 810, 344, 230])
+/** Ogni colore: campione alto `ALTEZZA_CAMPIONE`, poi codice e nome nello spazio che resta. */
+export const ALTEZZA_CAMPIONE = 170
+export const COL: [number, number, number, number][] = [0, 1, 2, 3, 4].map((i) => [60 + i * 364, 800, 344, 250])
 
 export interface ColoreTavola extends Colore {
   ok: boolean

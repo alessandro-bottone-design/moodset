@@ -111,8 +111,8 @@ export function Tavola({
             onClick={() => onSeleziona({ tipo: "colore", i })}
             {...entra(i + 5)}
           >
-            <span className="flex-1" style={{ background: c.hex }} />
-            <span className="min-h-8 px-1 [overflow-wrap:anywhere]" style={{ fontSize: "max(1rem, 1.55cqw)", lineHeight: 1.25 }}>
+            <span className="tinta" style={{ background: c.hex }} />
+            <span className="codice">
               {c.hex} {c.nome}
             </span>
             {scelto("colore", i) && <Selezionato />}

@@ -130,6 +130,19 @@
     width: var(--w);
     height: var(--h);
   }
+  /* campione e testo con le stesse proporzioni del PNG: 170 su 250, il resto al testo */
+  .pezzo.colore .tinta {
+    flex: 0 0 68%;
+  }
+  .pezzo.colore .codice {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-inline: var(--spacing);
+    font-size: max(0.875rem, 1.5625cqw);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
   @media (max-width: 40rem) {
     .tavola {
       aspect-ratio: auto;
@@ -159,6 +172,16 @@
     }
     .pezzo.colore {
       min-height: calc(var(--spacing) * 12);
+    }
+    .pezzo.colore .tinta {
+      flex: 1;
+      min-height: calc(var(--spacing) * 8);
+    }
+    .pezzo.colore .codice {
+      flex: none;
+      min-height: calc(var(--spacing) * 6);
+      padding-block: calc(var(--spacing) / 2);
+      font-size: 1rem;
     }
   }
 }

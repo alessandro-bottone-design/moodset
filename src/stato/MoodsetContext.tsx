@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react"
-import { useNavigate, useSearchParams } from "react-router"
+import { useLocation, useNavigate, useSearchParams } from "react-router"
 import { caricaCatalogo, type Catalogo } from "@/lib/catalogo"
 import { QUIZ_INIZIALE } from "@/lib/quiz"
 import { riconosci } from "@/lib/ricerca"
@@ -22,7 +22,8 @@ export function MoodsetProvider({ children }: { children: ReactNode }) {
   const [stato, setStato] = useState<Stato>(INIZIALE)
   const [cat, setCat] = useState<Catalogo | null>(null)
   const [fermo, setFermo] = useState(false)
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
+  const location = useLocation()
   const navigate = useNavigate()
   const essenziale = params.has("essenziale")
   const cerca = essenziale ? "?essenziale" : ""
@@ -49,16 +50,9 @@ export function MoodsetProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const alternaEssenziale = useCallback(() => {
-    setParams(
-      (p) => {
-        const n = new URLSearchParams(p)
-        if (n.has("essenziale")) n.delete("essenziale")
-        else n.set("essenziale", "")
-        return n
-      },
-      { replace: true },
-    )
-  }, [setParams])
+    // indirizzo pulito: «?essenziale» e non «?essenziale=»
+    navigate({ pathname: location.pathname, search: essenziale ? "" : "?essenziale" }, { replace: true, state: location.state })
+  }, [navigate, location.pathname, location.state, essenziale])
 
   const vai = useCallback(
     (percorso: string, state?: unknown) => navigate({ pathname: percorso, search: cerca }, { state }),

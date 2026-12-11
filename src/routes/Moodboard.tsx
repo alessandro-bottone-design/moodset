@@ -109,11 +109,11 @@ export default function Moodboard() {
             </p>
           )}
         </div>
-        <div className="grid items-start gap-4 lg:grid-cols-3">
-          <div className="flex min-w-0 flex-col gap-2 lg:col-span-2">
+        <div className="grid items-start gap-4 lg:grid-cols-4">
+          <div className="flex min-w-0 flex-col gap-2 lg:col-span-3">
             <Tavola cat={cat} tavola={tavola} sel={sel} font={font} onSeleziona={seleziona} />
             <div className="flex flex-wrap gap-2">
-              <Button type="button" aria-disabled={inCorso} onClick={() => void scarica()}>
+              <Button id="scarica" type="button" aria-disabled={inCorso} onClick={() => void scarica()}>
                 <Download className="size-3" strokeWidth={1.5} aria-hidden="true" />
                 Scarica PNG
               </Button>

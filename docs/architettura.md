@@ -12,7 +12,7 @@ L'app ha tre schermate, una per rotta, dentro un'unica cornice (`components/Impi
 | `/direzione` | `routes/Direzione.tsx` | Tre direzioni, «Altre 3», «Indietro», «Crea moodboard». Senza scelta mostra un errore |
 | `/moodboard` | `routes/Moodboard.tsx` | La tavola, Approva e Cambia, Scarica PNG, sblocchi e Sfida del giorno |
 
-Una rotta sconosciuta mostra la prima schermata. Aprire `/direzione` o `/moodboard` direttamente (senza aver fatto il percorso) rimanda a `/` con `<Navigate replace>`, perché lo stato non c'è. Il cambio di rotta conserva `?essenziale` (funzione `vai` del contesto). A ogni cambio di schermata `useSchermata` aggiorna il titolo della pagina («Moodset · Direzione»), riporta lo scorrimento in alto e sposta il focus sull'`h1`; al primo caricamento il focus resta dov'è.
+Una rotta sconosciuta mostra la prima schermata. Aprire `/direzione` o `/moodboard` direttamente (senza aver fatto il percorso) rimanda a `/` con `<Navigate replace>`, perché lo stato non c'è. Il cambio di rotta conserva `?essenziale` (funzione `vai` del contesto). A ogni cambio di schermata `useSchermata` aggiorna il titolo della pagina («Moodset: Direzione»), riporta lo scorrimento in alto e sposta il focus sull'`h1`; al primo caricamento il focus resta dov'è.
 
 Per far funzionare gli indirizzi diretti su Vercel serve il rewrite in `vercel.json`: vedi [deploy](deploy.md).
 
@@ -108,7 +108,7 @@ Colori usati su canvas: `lib/token.ts` ripete carta, nero e accento, perché le 
 | Archivo 400 e 700 | Nel CSS dell'app |
 | Oswald, Playfair, Space Mono | Solo quando si scelgono (`lib/font.ts`). Se non arrivano entro 2 secondi si usa il font di riserva |
 
-Misure del peso del bundle e dei tempi della v2: **da verificare** (la v1 pesava 88 MB in un file).
+Misure dell'11/12/2026 (bundle iniziale 169 KB gzip, catalogo 101 KB gzip, 7 richieste e 294 KB al primo caricamento): vedi [verifica-finale](consegna/verifica-finale.md#misure-v2-11-dicembre-2026). La v1 pesava 88 MB in un file.
 
 ## Accessibilità
 

@@ -16,19 +16,19 @@ Ricavato dal [registro delle decisioni](registro-decisioni.md), dalla [verifica 
 | 8 | Le anteprime delle 3 schede non erano allineate | Claude, guardando le schermate | Spazio fisso per la descrizione | Schermate |
 | 9 | I campioni avevano altezze diverse quando il nome andava a capo | Claude, guardando le schermate | Spazio fisso per codice e nome | Schermate |
 | 10 | Una fonte della ricerca non si apriva (errore di certificato) | Claude, nel ricontrollo | Fonte tolta | Link ricontrollati |
-| 11 | **v1.** Parole come «constructor», «toString» o «__proto__» leggevano dal prototipo dell'oggetto del catalogo invece che dal catalogo | Porting a React (11/12) | Nel codice v2 la ricerca usa `Object.hasOwn` sia per le parole sia per le direzioni scritte a mano | **Da provare** con quelle parole: nessun esito ancora registrato |
+| 11 | **v1.** Parole come «constructor», «toString» o «__proto__» leggevano dal prototipo dell'oggetto del catalogo invece che dal catalogo | Porting a React (11/12) | Nel codice v2 la ricerca usa `Object.hasOwn` sia per le parole sia per le direzioni scritte a mano | 11/12/2026, test Playwright su v2: «constructor», «__proto__», «toString» e «hasOwnProperty» portano a 3 direzioni illustrate con l'avviso «non è nel catalogo» e alla tavola con 5 colori, senza errori in console. **Risolto** |
 
 ## Aperti
 
 La tabella è quella della v1. Con la migrazione sono cambiate queste voci, **da riverificare sulla v2**: «Online le direzioni arrivano dopo diversi secondi» (le foto non sono più in un unico file), la fascia geometrica coperta da «Ferma animazioni» (i pattern non ci sono più), le altezze minime per vedere «Crea moodboard» e lo scorrimento a 320 px (layout nuovo). Dovrebbero restare invariati (da verificare) i marchi nelle foto, la casella dell'errore simulato, il testo uguale dell'anteprima di interfaccia e le anteprime curate con fondo chiaro.
 
-| Gravità | Problema | Decisione |
-|---|---|---|
-| Alta | Marchi leggibili nelle foto di «nostalgia»; le altre foto non ricontrollate | Il 7/12 il gruppo ha deciso di tenerle **per ora** |
-| Media | Online le direzioni arrivano dopo diversi secondi | Aprire il link prima della demo |
-| Media | Con finestre alte meno di circa 840 px «Crea moodboard» resta sotto la parte visibile | Non corretto |
-| Media | A 320 px si scorre molto prima di «Crea moodboard» | Non corretto |
-| Bassa | La casella che simula un errore di download è visibile a chi prova il tool | Non corretto |
-| Bassa | L'anteprima di interfaccia ha lo stesso testo nelle 3 schede | Non corretto |
-| Bassa | 116 anteprime curate su 120 hanno fondo chiaro | Non corretto |
-| Bassa | A 320 px «Ferma animazioni» copre parte della fascia geometrica | Non corretto |
+| Gravità | Problema | Decisione | Esito sulla v2 (11/12/2026) |
+|---|---|---|---|
+| Alta | Marchi leggibili nelle foto di «nostalgia»; le altre foto non ricontrollate | Il 7/12 il gruppo ha deciso di tenerle **per ora** |  |
+| Media | Online le direzioni arrivano dopo diversi secondi | Aprire il link prima della demo | **Risolto in locale**: con rete simulata a 50 e 20 Mbit/s le 3 foto compaiono in circa 0,15 s (nella v1: 14,8 e 36,1 s). Online non misurato |
+| Media | Con finestre alte meno di circa 840 px «Crea moodboard» resta sotto la parte visibile | Non corretto | **Ancora presente**: a 1440×900 «Crea moodboard» finisce a 961 px, a 1280×640 pure; serve scorrere |
+| Media | A 320 px si scorre molto prima di «Crea moodboard» | Non corretto | **Ancora presente**: a 320×568 il pulsante sta a 2237 px dall'alto, a 375×812 a 2347 px |
+| Bassa | La casella che simula un errore di download è visibile a chi prova il tool | Non corretto | **Ancora presente**: la casella è visibile nella schermata Moodboard |
+| Bassa | L'anteprima di interfaccia ha lo stesso testo nelle 3 schede | Non corretto | **Ancora presente**: il testo («Il tuo titolo», «Un testo di esempio.») è fisso nel codice |
+| Bassa | 116 anteprime curate su 120 hanno fondo chiaro | Non corretto |  |
+| Bassa | A 320 px «Ferma animazioni» copre parte della fascia geometrica | Non corretto | **Non più applicabile**: la fascia geometrica non esiste più e a 320 px il pulsante sta nell'intestazione, sopra il titolo, senza coprire nulla |
