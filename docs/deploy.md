@@ -2,7 +2,7 @@
 
 Come l'app va online e come si controlla. Il vecchio documento `pubblicazione.md` ora rimanda qui: la parte sulla v1 è nella [cronologia git](https://github.com/alessandro-bottone-design/moodset) e nel [registro delle decisioni](consegna/registro-decisioni.md).
 
-**Ultima pubblicazione: da compilare** (data, ramo, commit, URL di produzione).
+**Ultima pubblicazione:** 11 dicembre 2026, ramo `main` (merge di `v2-react`), commit `905d325`, https://moodset-prototipo.vercel.app. Controllato dopo la pubblicazione: `/`, `/moodboard` (rewrite SPA) e una foto rispondono 200. Prova in finestra anonima: da fare.
 
 | Cosa | Indirizzo |
 |---|---|
