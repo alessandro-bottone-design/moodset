@@ -7,11 +7,14 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "oxlint",
+    "lint": "oxlint src scripts",
     "check:slop": "node scripts/check-slop.mjs"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
