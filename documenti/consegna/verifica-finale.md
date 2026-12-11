@@ -127,6 +127,27 @@ I tempi dipendono dalla rete: misurateli dal luogo della demo.
 
 **Non provato:** lettore di schermo (come cambia l'annuncio dello stato dell'interruttore), altri browser, telefono vero, aggiornamento dell'indirizzo con `history.replaceState` da disco (se il browser lo rifiuta la pagina funziona lo stesso, ma `?essenziale` non resta nella barra).
 
+## Pattern a moduli interi (10 dicembre 2026)
+
+**Ambiente:** come sopra (Chrome senza finestra, rete bloccata, `moodset.html` da disco). Prove automatiche di Claude. **Non è ancora online** finché non fate un nuovo push.
+
+| Controllo | Risultato |
+|---|---|
+| Nessun modulo tagliato, schermate 1 e 2, a 1920×1080, 1440×900, 1280×720, 1024×768, 901×800, 768×1024 e 390×844 | **Superato**: ogni modulo sta dentro il pattern (±1 px), è quadrato, il numero di moduli è righe × colonne e non avanza spazio a destra né in fondo |
+| Lato del modulo | 180 px a 900, 1080 e 720 di altezza; 192 px a 768; a 390 px 78 e 125 px (striscia) |
+| Stabilità | **Superato**: due misure a 1,5 s uguali; ridimensionando da 1440 a 1100 e ritorno il risultato torna uguale |
+| Testo mai sotto 360 px (sopra 900 px) | **Superato**: il minimo trovato è 448 px a 1024 |
+| Dalla versione essenziale alla completa | **Superato**: il pattern si ridisegna a moduli interi |
+| «Riduci movimento» e console | **Superato**: nessun errore |
+| Versione essenziale | **Superato**: la prova della sezione precedente ripetuta, tutto invariato |
+| Controllo a occhio a 1440×900 e 390×844 | Moduli interi ai bordi |
+
+**Prima versione scartata:** con l'altezza della sezione che decideva il lato del modulo, a 1280×720 nella schermata 2 la pagina oscillava tra due larghezze. Ora il lato dipende solo dall'altezza dello schermo.
+
+**Resta così:** a 1024×768 la schermata 2 ha una sola colonna di moduli (192 px); sotto 900 px i due pulsanti in alto coprono una parte della striscia (era già così).
+
+**Non provato:** altri browser, telefono vero, monitor con zoom.
+
 ## Controlli ancora aperti
 - [ ] Lettore di schermo (VoiceOver o NVDA).
 - [ ] Safari, Firefox, Edge.

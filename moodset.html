@@ -48,8 +48,8 @@ p{margin:0}
 
 /* impaginazione */
 .schermata{min-height:100vh;display:grid}
-#s1{grid-template-columns:47fr 53fr}
-#s2{grid-template-columns:28fr 72fr}
+#s1{grid-template-columns:var(--larg,47vw) minmax(0,1fr)}
+#s2{grid-template-columns:var(--larg,28vw) minmax(0,1fr)}
 .pattern{position:relative;min-height:100%;background:var(--nero)}
 .pattern svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .contenuto{display:flex;flex-direction:column;justify-content:center;gap:var(--s3);padding:var(--s4) clamp(var(--s2),4vw,var(--s6));min-width:0}
@@ -183,8 +183,8 @@ html.essenziale #barra{background:var(--rosso)}
 @media (max-width:900px){
   #s1,#s2{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
   .pattern{min-height:0}
-  #s1 .pattern{height:20vw}
-  #s2 .pattern{height:min(33.4vw,180px)}
+  #s1 .pattern{height:var(--alt,20vw)}
+  #s2 .pattern{height:var(--alt,min(33.4vw,180px))}
   .contenuto{justify-content:flex-start}
 }
 @media (max-width:700px){
@@ -551,15 +551,55 @@ function modulo(tipo,x,y,ritardo){
   for(let i=0;i<36;i++) s+=`<path d="M90 90L90 4L97 4.3Z" fill="${i%2?NERO:ROSSO}" transform="rotate(${i*10} 90 90)"/>`;
   return g(q(CARTA)+`<g class="gira">${s}</g>`+c(90,90,24,CARTA));
 }
+// Ogni riga alterna due moduli; le righe si ripetono. Il pattern è fatto solo di moduli interi:
+// Il lato del modulo dipende solo dall'altezza dello schermo (così una schermata contiene righe intere);
+// la colonna è larga un numero intero di moduli; se il contenuto è più alto dello schermo,
+// la sezione cresce fino alla riga intera successiva. Niente dipende dall'altezza del contenuto
+// per la larghezza: non ci sono oscillazioni.
 const GRIGLIE = {
-  home:["DSDSD","PCPCP","TRTRT","RURUR","EPEPE"],
-  scelta:["PPP","RUR","DCD","CSC","TRT","PPP"]
+  home:["DS","PC","TR","RU","EP"],
+  scelta:["PP","RU","DC","CS","TR","PP"]
 };
-document.querySelectorAll("[data-pattern]").forEach(el=>{
-  const g = GRIGLIE[el.dataset.pattern];
-  const corpo = g.map((riga,r)=>[...riga].map((t,k)=>modulo(t,k*180,r*180,(r+k)*45)).join("")).join("");
-  el.innerHTML = `<svg viewBox="0 0 ${g[0].length*180} ${g.length*180}" preserveAspectRatio="xMinYMin slice" focusable="false">${corpo}</svg>`;
-});
+const QUOTA = {home:.47, scelta:.28};   // larghezza di partenza della colonna (frazione dello schermo)
+const MINIMO = {home:5, scelta:3};      // moduli della striscia su schermi stretti
+const STRETTO = matchMedia("(max-width:900px)");
+function adattaPattern(el){
+  const sez = el.parentElement, nome = el.dataset.pattern;
+  const W = sez.clientWidth;
+  if(!W) return;
+  let r, c, s;
+  if(STRETTO.matches){            // striscia in alto: una riga
+    r = 1; c = Math.max(MINIMO[nome], Math.round(W/180)); s = W/c;
+    sez.style.setProperty("--alt", s+"px"); sez.style.removeProperty("--larg"); sez.style.minHeight = "";
+  }else{                          // colonna a sinistra: righe intere, colonne intere
+    const rv = Math.max(1, Math.round(innerHeight/180)); s = innerHeight/rv;   // righe in uno schermo
+    c = Math.max(1, Math.round(QUOTA[nome]*W/s));
+    while(c > 1 && W - c*s < 400) c--;   // il testo non resta mai sotto i 400 px
+    sez.style.setProperty("--larg", c*s+"px"); sez.style.removeProperty("--alt");
+    sez.style.minHeight = "0px";                  // altezza naturale del contenuto
+    r = Math.max(rv, Math.ceil(sez.offsetHeight/s - .01));
+    sez.style.minHeight = r*s+"px";
+  }
+  const chiave = r+"x"+c;
+  if(el.dataset.chiave === chiave) return;   // stesso numero di moduli: basta il CSS, niente da ridisegnare
+  el.dataset.chiave = chiave;
+  const coppie = GRIGLIE[nome];
+  let corpo = "";
+  for(let i=0;i<r;i++) for(let j=0;j<c;j++) corpo += modulo(coppie[i%coppie.length][j%2], j*180, i*180, (i+j)*45);
+  el.innerHTML = `<svg viewBox="0 0 ${c*180} ${r*180}" focusable="false">${corpo}</svg>`;
+}
+let attesaPattern;
+function adattaTutti(){
+  if(CLASSI.contains("essenziale")){   // senza pattern la sezione torna alle misure normali
+    document.querySelectorAll("[data-pattern]").forEach(el=>{ el.parentElement.style.minHeight = ""; });
+    return;
+  }
+  document.querySelectorAll("[data-pattern]").forEach(adattaPattern);
+}
+const riadatta = ()=>{ clearTimeout(attesaPattern); attesaPattern = setTimeout(adattaTutti,120); };
+const osservaPattern = new ResizeObserver(riadatta);
+document.querySelectorAll("[data-pattern]").forEach(el=>osservaPattern.observe(el.parentElement));
+addEventListener("resize", riadatta);
 
 /* ---------- movimento: si ferma col pulsante o con "riduci movimento" ---------- */
 const CALMO = matchMedia("(prefers-reduced-motion: reduce)");
@@ -580,6 +620,7 @@ function essenziale(si){
     if(si) u.searchParams.set("essenziale",""); else u.searchParams.delete("essenziale");
     history.replaceState(null, "", u.href);
   }catch(e){} // da disco alcuni browser lo rifiutano: la pagina funziona lo stesso
+  adattaTutti();
 }
 $("#modo").addEventListener("click",()=>essenziale(!CLASSI.contains("essenziale")));
 essenziale(new URLSearchParams(location.search).has("essenziale"));

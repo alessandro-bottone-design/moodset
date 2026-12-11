@@ -31,6 +31,7 @@ Solo decisioni effettivamente prese. Dove il motivo non è stato scritto, lo seg
 | 7/12 | Le foto con marchi visibili per ora restano | Da completare | Sostituirle |
 | 7/12 | Pubblicare tutta la cartella su un repository GitHub pubblico e l'app su Vercel | Da completare | Solo l'app; app e documenti; GitHub Pages |
 | 10/12 | Versione essenziale nello stesso file: senza pattern né animazioni, con un pulsante «Versione essenziale» o l'indirizzo `?essenziale`; quiz, sblocchi, anteprime e colori restano | Da completare | Secondo file HTML; sostituire la versione completa; togliere anche gamification, anteprime e identità visiva |
+| 10/12 | Il pattern non si taglia mai: solo moduli interi; la colonna si adatta ai moduli (a gradini di un modulo) e il lato del modulo segue l'altezza dello schermo | Da completare | Colonna fissa con moduli che cambiano misura; moduli tagliati dal bordo come prima |
 
 ## Cosa ha proposto o fatto Claude, e cosa è stato scartato o corretto
 

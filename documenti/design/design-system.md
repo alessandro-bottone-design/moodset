@@ -120,19 +120,28 @@ Con finestre alte fino a 1000 px (e larghe oltre 900) le cornici della schermata
 
 Cinque moduli 180×180: `griglia-punti` (9 punti, angoli rossi), `raggiera` (raggi alternati rossi e neri su carta), `freccia` (rossa su nero), `cerchi` (cerchio nero su rosso con anello carta decentrato), `triangoli` (due metà rossa e nera separate da una diagonale carta).
 
-| Schermata | Griglia | Righe dall'alto |
-|---|---|---|
-| 1 | 5×5 (900×900) | frecce alternate · punti e cerchi · triangoli e raggiere · raggiere e triangoli · cerchi e punti |
-| 2 | 3×6 (540×1080) | punti · raggiere e triangolo · frecce e cerchio · cerchi e freccia · triangoli e raggiera · punti |
-| 3 | nessuno | |
+**Regola (codice): solo moduli interi.** Un modulo non si taglia mai. Ogni riga alterna due moduli e le righe si ripetono nello stesso ordine:
+
+| Schermata | Righe (due moduli che si alternano) |
+|---|---|
+| 1 | frecce (destra e sinistra) · punti e cerchi · triangoli e raggiere · raggiere e triangoli · cerchi e punti · poi da capo |
+| 2 | punti · raggiere e triangolo · frecce e cerchio · cerchi e freccia · triangoli e raggiera · punti · poi da capo |
+| 3 | nessun pattern |
+
+- **Lato del modulo:** dipende solo dall'altezza dello schermo, così una schermata contiene righe intere: 180 px se l'altezza è un multiplo di 180 (900, 1080), altrimenti poco di più o di meno (192 px a 768).
+- **Larghezza della colonna:** un numero intero di moduli, il più vicino al 47% (schermata 1) o al 28% (schermata 2); il testo resta largo almeno 400 px.
+- **Altezza:** la schermata 1 occupa lo schermo; se la 2 ha più contenuto dello schermo, la sezione cresce fino alla riga intera successiva (fino a 179 px di margine in fondo).
+- **Sotto 900 px:** una sola riga, 5 moduli nella 1 e almeno 3 nella 2.
+- Esempi: 1920×1080: 5×6 e 3×7 · 1440×900: 4×5 e 2×6 · 1280×720: 3×4 e 2×6 · 1024×768: 3×4 e 1×9 (colonna e righe × moduli).
+- Si ridisegna solo se cambia il numero di righe o colonne.
 
 Sono decorativi: nascosti agli screen reader.
 
 ## 9. Impaginazione
 
 - Base 1920×1080.
-- Schermata 1: pattern a sinistra (47%), contenuto a destra centrato in verticale.
-- Schermata 2: pattern a sinistra (28%), titolo, 3 cornici affiancate, pulsanti, barra.
+- Schermata 1: pattern a sinistra (circa 47%, a gradini di un modulo), contenuto a destra centrato in verticale.
+- Schermata 2: pattern a sinistra (circa 28%, a gradini di un modulo), titolo, 3 cornici affiancate, pulsanti, barra.
 - Schermata 3: senza pattern; moodboard e badge affiancati, pulsanti, riga di stato, barra. Larghezza massima 1180 px.
 - **(codice)** Sotto 900 px: una colonna, il pattern diventa una fascia in alto, le cornici si impilano. Nessuno scorrimento orizzontale a 320 px.
 
