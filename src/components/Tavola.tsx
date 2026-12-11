@@ -19,15 +19,14 @@ const stilePezzo = ([x, y, w, h]: Riquadro): CSSProperties =>
   }) as CSSProperties
 
 const PEZZO =
-  "pezzo cursor-pointer overflow-hidden border-0 bg-carta p-0 text-left text-nero focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-4"
+  "pezzo cursor-pointer overflow-hidden border-0 bg-carta p-0 text-left text-nero focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2"
 
 /** Segno della selezione dentro il pezzo, così non copre il contorno del focus. */
 function Selezionato() {
   return (
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-10 border-2 border-accento outline-2 -outline-offset-4 outline-accento"
-    />
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 border-2 border-accento">
+      <span className="absolute inset-0 border-2 border-accento" />
+    </span>
   )
 }
 
@@ -64,7 +63,7 @@ export function Tavola({
     <div className="tavola-wrap border-2 border-nero">
       <div className="tavola bg-carta" role="group" aria-label="Moodboard: 5 immagini e 5 colori">
         <div className="tavola-titolo font-bold" style={{ fontFamily: famiglia(font) }}>
-          {tavola.parola} · {tavola.dir}
+          {tavola.parola}, {tavola.dir}
         </div>
         {tavola.immagini.map((m, i) => (
           <motion.button
@@ -113,7 +112,7 @@ export function Tavola({
             {...entra(i + 5)}
           >
             <span className="flex-1" style={{ background: c.hex }} />
-            <span className="min-h-8 [overflow-wrap:anywhere]" style={{ fontSize: "max(1rem, 1.55cqw)", lineHeight: 1.25 }}>
+            <span className="min-h-8 px-1 [overflow-wrap:anywhere]" style={{ fontSize: "max(1rem, 1.55cqw)", lineHeight: 1.25 }}>
               {c.hex} {c.nome}
             </span>
             {scelto("colore", i) && <Selezionato />}

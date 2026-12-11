@@ -4,18 +4,77 @@ Da dare a Claude per costruire l'app. Fonte: file Figma `moodset` (https://www.f
 
 Dove scrivo **(codice)**, il valore non è in Figma: è una scelta fatta per lo sviluppo.
 
+> **v2, 11 dicembre 2026.** Con la migrazione a React il sistema è stato semplificato. **Per il codice attuale valgono la sezione «0. Token della v2» e, per i valori, `src/styles/index.css`.** Le sezioni da 3 a 8, 13 e 14 sotto descrivono la v1 (Costruttivismo con rosso, Oswald, pattern e animazioni) e restano come storia del progetto: dove sono superate lo dice una nota. Le sezioni 10-12 (testi, comportamento, parole) valgono ancora, salvo i dettagli segnalati.
+
+## 0. Token della v2
+
+Una sola palette neutra e un solo accento. Niente gradienti, ombre, glow. Le regole sono controllate da `npm run check:slop` ([sviluppo](../sviluppo.md)).
+
+### Colori (`@theme` in `src/styles/index.css`)
+
+| Token | HEX | Uso |
+|---|---|---|
+| `carta` | **#E8DFCB** | Sfondo, testo sul pulsante rosso |
+| `carta-2` | #DDD2BA | Fondi secondari, campi spenti |
+| `grigio-1` | #B5A98F | Bordi non attivi, linee dei passi |
+| `grigio-2` | #5F574C | Testo secondario («sei qui») |
+| `grigio-3` | #3F3830 | Riserva per testi e bordi scuri |
+| `nero` | **#1A1714** | Testo, bordi, contorno del focus |
+| `accento` | **#BE2419** | Solo l'azione principale e lo stato selezionato |
+
+Il tema shadcn è riscritto sui token: `--primary` è l'accento, `--background` la carta, `--foreground` il nero, `--border`, `--input` e `--ring` sono nero, `--destructive` è nero (gli errori si segnalano con icona e grassetto, non con un altro colore), `--radius` è 0. I colori delle palette proposte all'utente sono contenuto, non interfaccia. Contrasti: nero su carta 13,47:1; accento su carta e carta su accento 4,59:1 (valori della v1, stessi colori). Nero su accento resta vietato per il testo (2,94:1).
+
+### Spaziature
+
+`--spacing` è 8 px e si usano solo i passi della scala fissa:
+
+| Passo Tailwind | 0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|---|---|
+| Pixel | 0 | 8 | 16 | 24 | 32 | 48 | 64 | 96 |
+
+Niente valori frazionari né arbitrari. Eccezione: bordi e contorni da 1 e 2 px (`border-2`, `outline-2`). La scala sostituisce la base 10 della v1 (sezione 6).
+
+### Tipografia
+
+Un solo font d'interfaccia: **Archivo**, nei pesi 400 e 700 (pacchetto `@fontsource/archivo`, serviti dal sito). Nessun maiuscolo, nessun `text-transform`. Titoli in 700, testo in 400. Corpo del testo 20 px (`text-xl`); testo piccolo 16 px (`text-base`, anche per i codici colore); titoli di schermata 48 px (`text-5xl`), titolo della prima schermata 60 px (`text-6xl`), titoli di riquadro 24 px (`text-2xl`). Il testo con informazioni non scende sotto 16 px.
+
+Il titolo della tavola (e del PNG) è contenuto di chi usa il tool, non interfaccia. Di default è Archivo 700; alla 4ª moodboard si sbloccano **Oswald**, **Playfair Display** e **Space Mono**, un peso ciascuno (700), caricati solo quando servono.
+
+### Icone
+
+Solo `lucide-react`, `strokeWidth={1.5}`, dimensione `size-3` (24 px), decorative con `aria-hidden`. Sostituiscono le emoji e i simboli testuali della bozza (`✓`, `!`, frecce). Usate: ArrowRight, ArrowLeft, Check, Download, Info, CircleAlert, Pause, Play, RefreshCw, Replace, RotateCcw, Undo2, Rows3.
+
+### Forma e componenti
+
+- Raggio 0, bordi pieni da 2 px, nessuna ombra.
+- **Pulsante** (shadcn): riempito di accento per l'azione principale, `secondary` (carta con bordo nero) per le altre, `link` per «Cambia direzione» e «Nuova parola». Una sola azione piena per schermata.
+- **Direzione scelta**: bordo e contorno in accento, più il segno «Scelta» con icona Check (il colore non è l'unico segnale).
+- **Pezzo della tavola selezionato**: bordo in accento; approvato: spunta Check in un riquadro. La tavola è 16:9 con le stesse coordinate del PNG.
+- **Barra dei passi** (`Passi`): tre voci con linea superiore, quella attuale in nero, grassetto e «sei qui».
+- **Sblocchi**: quattro quadrati da 24 px, pieni di accento quando fatti.
+- **Quiz**: `Dialog` shadcn.
+- **Focus**: contorno di 2 px, distanziato di 2 px (4 sul titolo e sui pezzi della tavola).
+- **Movimento**: solo dissolvenza e piccolo spostamento di 16 px in entrata (Motion, 0,3 s); spento con «riduci movimento», con «Ferma animazioni» e nella versione essenziale. La barra del download è una barra nera che scorre (ferma e piena senza movimento).
+
+### Cosa è stato tolto rispetto alla v1
+
+Pattern geometrici SVG (cinque moduli, righe, calcolo del lato), taglio diagonale tra schermate, timbro «APPROVATO», lama rossa del «Cambia», schegge dello sblocco, titoli in maiuscolo e in Oswald, rosso come colore dei titoli, scala a base 10. Restano la griglia rigida, il raggio 0, l'accento rosso, il PNG identico tra versione completa ed essenziale.
+
 ## 1. Prodotto
 
 - **Nome:** MOODSET
 - **Cosa fa:** da una parola o un'emozione propone 3 direzioni visive; si rifinisce la moodboard e si scarica un PNG 1920×1080 con massimo 5 colori e 5 immagini.
 - **Per chi:** graphic e brand designer junior all'inizio di un progetto.
-- **Stile:** Costruttivismo Russo. Forme geometriche piene, rosso, nero e tono carta, angoli vivi. Non mescolare altri stili. Opere e fonti: [riferimenti dello stile](riferimenti-stile.md).
+- **Stile:** v1: Costruttivismo Russo (forme geometriche piene, rosso, nero e tono carta, angoli vivi). **v2: direzione neutra**, con la griglia rigida e il raggio 0 del Costruttivismo. Opere e fonti: [riferimenti dello stile](riferimenti-stile.md).
 
 ## 2. Vincoli
 
-Un solo file HTML con CSS e JavaScript inline; nessuna libreria o risorsa esterna, tranne font web con fallback di sistema; nessun backend; nessun localStorage o sessionStorage; dati finti; massimo 3 schermate; testi in italiano; WCAG 2.2 livello AA.
+Vincoli della traccia per la v1: un solo file HTML con CSS e JavaScript inline; nessuna libreria o risorsa esterna, tranne font web con fallback di sistema. **Nella v2 questi due sono superati per scelta del gruppo** (React, Vite, pacchetti npm, foto come file). Restano: nessun backend; nessun localStorage o sessionStorage; dati finti; massimo 3 schermate; testi in italiano; WCAG 2.2 livello AA.
 
 ## 3. Colori
+
+> v1: sostituita dalla sezione 0 (palette neutra e un solo accento; i token `--rosso` e `--carta` diventano `accento` e `carta`).
+
 
 ### Primitivi
 | Variabile Figma | CSS (codice) | HEX | Uso |
@@ -50,6 +109,9 @@ I colori delle palette proposte all'utente sono contenuto, non colori dell'inter
 
 ## 4. Font
 
+> v1: nella v2 c'è un solo font d'interfaccia, Archivo 400 e 700, senza maiuscolo. Oswald resta solo come font sbloccabile del titolo della tavola.
+
+
 | Ruolo | Famiglia | Pesi | Fallback di sistema (codice) |
 |---|---|---|---|
 | Titoli, pulsanti, passo attuale | **Oswald** | 700 (400 solo per didascalie) | `"Arial Narrow", Impact, sans-serif` |
@@ -58,6 +120,9 @@ I colori delle palette proposte all'utente sono contenuto, non colori dell'inter
 Origine: Google Fonts. Spaziatura tra lettere: 0. Titoli e pulsanti in maiuscolo. Nessun testo informativo ruotato.
 
 ## 5. Dimensioni del testo
+
+> v1: le misure della v2 sono nella sezione 0.
+
 
 | Stile | Desktop | Sotto 900 px (codice) | Interlinea (codice) | Uso |
 |---|---|---|---|---|
@@ -71,6 +136,9 @@ Origine: Google Fonts. Spaziatura tra lettere: 0. Titoli e pulsanti in maiuscolo
 In Figma l'interlinea è AUTO. Nel codice il testo più piccolo con informazioni è 16 px.
 
 ## 6. Spaziature, bordi, forme
+
+> v1: nella v2 la scala è 8, 16, 24, 32, 48, 64, 96 px (sezione 0). Bordi da 2 px e raggio 0.
+
 
 **Scala a base 10 (codice)**, dai valori più usati in Figma:
 
@@ -87,6 +155,9 @@ In Figma l'interlinea è AUTO. Nel codice il testo più piccolo con informazioni
 - **Ombre:** nessuna.
 
 ## 7. Componenti
+
+> v1: i componenti sono ora quelli shadcn riscritti sui token (sezione 0). Le misure in pixel qui sotto non valgono più.
+
 
 | Componente | Misure | Note |
 |---|---|---|
@@ -118,6 +189,9 @@ Con finestre alte fino a 1000 px (e larghe oltre 900) le cornici della schermata
 
 ## 8. Pattern geometrici
 
+> **Tolti nella v2.** Descrizione conservata come storia del progetto.
+
+
 Cinque moduli 180×180: `griglia-punti` (9 punti, angoli rossi), `raggiera` (raggi alternati rossi e neri su carta), `freccia` (rossa su nero), `cerchi` (cerchio nero su rosso con anello carta decentrato), `triangoli` (due metà rossa e nera separate da una diagonale carta).
 
 **Regola (codice): solo moduli interi.** Un modulo non si taglia mai. Ogni riga alterna due moduli e le righe si ripetono nello stesso ordine:
@@ -139,6 +213,8 @@ Sono decorativi: nascosti agli screen reader.
 
 ## 9. Impaginazione
 
+> v2: niente pattern; ogni schermata ha una colonna centrata (larghezza massima 64 rem la prima, 80 rem le altre due). La tavola 16:9 è sotto i 40 rem una griglia a due colonne. Il resto della sezione descrive la v1.
+
 - Base 1920×1080.
 - Schermata 1: pattern a sinistra (circa 47%, a gradini di un modulo), contenuto a destra centrato in verticale.
 - Schermata 2: pattern a sinistra (circa 28%, a gradini di un modulo), titolo, 3 cornici affiancate, pulsanti, barra.
@@ -150,7 +226,7 @@ Sono decorativi: nascosti agli screen reader.
 Nuovi testi da controllare.
 
 ### Schermata 1: Parola
-- Titolo: **MOODSET**
+- Titolo: **Moodset** (v1: MOODSET in maiuscolo)
 - Primo utilizzo: "Prima volta qui? Scrivi una parola o scegli un esempio. Ti propongo 3 direzioni."
 - Dopo: "Scrivi una parola o un'emozione. Ti propongo 3 direzioni."
 - Etichetta: "Parola o emozione" · segnaposto "Es.: nostalgia" · pulsante **Cerca**
@@ -245,13 +321,16 @@ Dopo ogni risposta: "Giusto." oppure "Non proprio.", seguito dalla spiegazione.
 | Qualsiasi altra | illustrazioni disegnate dal codice, con avviso | 3 composizioni |
 
 - **40 principali:** calma, mare, montagna, foresta, notte, estate, inverno, autunno, primavera, città, natura, caffè, silenzio, deserto, pioggia, sole, fiori, cucina, energia, nostalgia, lusso, amore, felicità, viaggio, musica, infanzia, eleganza, libertà, mistero, tecnologia, festa, vintage, sport, arte, futuro, tradizione, benessere, sogno, forza, semplicità.
-- **Foto:** di pubblico dominio o CC0 da Wikimedia Commons, ritagliate 4:3 a 760×570 WebP e incorporate in fondo a `moodset.html`. Provenienza in `crediti-foto.md`.
+- **Foto:** di pubblico dominio o CC0 da Wikimedia Commons, ritagliate 4:3 a 760×570 WebP e salvate come file `public/foto/<id>.webp` (v1: incorporate in fondo a `moodset.html`, ora in `archivio/v1-file-singolo/`). Provenienza in [crediti-foto.md](crediti-foto.md).
 - **Riconoscimento:** ignora maiuscole e accenti, prova singolare e plurale, legge le parole di una frase.
 - **Colori:** ricavati dalle foto scelte, con nomi italiani.
 - **Testo alternativo:** ogni foto ha una descrizione in italiano.
 - **Limite:** nelle foto ingrandite nel PNG (fino a 760×600) può vedersi un po' di compressione.
 
 ## 13. Animazioni (codice)
+
+> **v1, in gran parte tolte nella v2** (vedi sezione 0, «Movimento»). Restano solo l'entrata in dissolvenza e la barra del download.
+
 
 | Dove | Cosa | Durata |
 |---|---|---|
@@ -268,6 +347,9 @@ Dopo ogni risposta: "Giusto." oppure "Non proprio.", seguito dalla spiegazione.
 - Gli effetti sono decorativi, nascosti agli screen reader, senza lampeggi; non cambiano il PNG.
 
 ## 14. Versione essenziale (codice)
+
+> v2: la versione essenziale esiste ancora (`?essenziale` o il pulsante) ma toglie solo le animazioni, perché i pattern non ci sono più. Il PNG resta identico.
+
 
 Stessa pagina, senza decorazioni. Si attiva col pulsante «Versione essenziale» (in alto a destra, vicino a «Ferma animazioni») o aprendo l'indirizzo con `?essenziale`. Nessun salvataggio: ricaricando senza `?essenziale` si torna alla versione completa.
 

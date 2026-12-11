@@ -11,7 +11,7 @@ function Checkbox({
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "flex size-3 shrink-0 cursor-pointer items-center justify-center border-2 border-nero bg-carta disabled:cursor-not-allowed disabled:opacity-60",
+        "flex size-3 shrink-0 cursor-pointer items-center justify-center border-2 border-nero bg-carta disabled:cursor-not-allowed disabled:border-grigio-1 disabled:text-grigio-2",
         className
       )}
       {...props}

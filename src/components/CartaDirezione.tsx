@@ -31,7 +31,7 @@ export function CartaDirezione({
     (dir.tipo === "foto" ? ` Prima foto: ${altFoto(cat, dir.foto[0])}.` : "")
   return (
     <motion.label
-      className="group/dir flex cursor-pointer flex-col gap-1 has-focus-visible:outline-2 has-focus-visible:outline-offset-4"
+      className="group/dir flex cursor-pointer flex-col gap-1 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
       initial={mov ? { opacity: 0, y: 16 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: "easeOut", delay: mov ? indice * 0.08 : 0 }}

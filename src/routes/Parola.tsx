@@ -52,7 +52,7 @@ export default function Parola() {
   }
 
   return (
-    <section aria-labelledby="t1" className="mx-auto w-full max-w-5xl px-2 pt-8 pb-12 md:px-6">
+    <section aria-labelledby="t1" className="mx-auto w-full max-w-7xl px-2 pt-8 pb-12 md:px-6">
       <Entra className="flex max-w-2xl flex-col gap-4">
         <h1 id="t1" ref={h1} tabIndex={-1} className="text-6xl leading-none">
           Moodset

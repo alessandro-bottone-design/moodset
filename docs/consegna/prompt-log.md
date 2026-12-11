@@ -1,6 +1,6 @@
 # MOODSET: prompt log
 
-Cinque richieste fatte a Claude, copiate dalle conversazioni del progetto (refusi compresi). `[…]` indica una parte tagliata. La numero 5 è il tentativo fallito.
+Sei richieste fatte a Claude, copiate dalle conversazioni del progetto (refusi compresi). `[…]` indica una parte tagliata. La numero 5 è il tentativo fallito; la 6 è dell'11 dicembre e non è copiata parola per parola.
 
 Prima di consegnare: rileggete la colonna dei fatti e aggiungete, se volete, cosa avete controllato voi.
 
@@ -22,7 +22,7 @@ Prima di consegnare: rileggete la colonna dei fatti e aggiungete, se volete, cos
 
 ## 3. Tre interpretazioni dello stile (3 dicembre 2026)
 
-> Ok adesso abbiamo sorteggiato la carta stile "Costruttivismo Russo" ([…tratti, tipografia, colore, rischi…]). Proponi 3 interpretazioni per la nostra app: una fedele ai riferimenti storici, una adattata alle esigenze del nostro utente, una spinta all'estremo. Per ciascuna: 3 aggettivi, tipografia con font di sistema o fallback, uso del colore, tono dei testi, un riferimento reale verificabile (designer, opera o prodotto, con anno) e un rischio di accessibilità. Non mescolare la carta con altri stili. Abbiamo raccolto reference sullo stile nella cartella:"stile-visivo".
+> Ok adesso abbiamo sorteggiato la carta stile "Costruttivismo Russo" ([…tratti, tipografia, colore, rischi…]). Proponi 3 interpretazioni per la nostra app: una fedele ai riferimenti storici, una adattata alle esigenze del nostro utente, una spinta all'estremo. Per ciascuna: 3 aggettivi, tipografia con font di sistema o fallback, uso del colore, tono dei testi, un riferimento reale verificabile (designer, opera o prodotto, con anno) e un rischio di accessibilità. Non mescolare la carta con altri stili. Abbiamo raccolto reference sullo stile nella cartella:"stile-visivo" (oggi `archivio/riferimenti-stile/`).
 
 - **Risultato:** tre interpretazioni, poi disegnate in Figma.
 - **Scelta nostra:** la prima interfaccia, con più pattern geometrici.
@@ -32,7 +32,7 @@ Prima di consegnare: rileggete la colonna dei fatti e aggiungete, se volete, cos
 
 > Ciao, abbiamo realizzato il Design System e le 3 schermate chiave del tool: […link Figma…] raccogli in design-system.md i colori con i codici HEX, i font, le dimensioni e le spaziature da dare a Claude per costruire l’app. Abbiamo scelto il nome del tool che si chiama:"MOODSET". e ti chiedo di fare un audit dettagliato del file Figma e di iniziare a creare il prototipo con queste regole:"Vincoli: […]". Fammi domande prima di iniziare. /plan
 
-- **Risultato:** [design system](../design/design-system.md), [audit Figma](../design/audit-figma.md) e primo `moodset.html`.
+- **Risultato:** [design system](../design/design-system.md), [audit Figma](../design/audit-figma.md) e primo `moodset.html` (ora in `archivio/v1-file-singolo/`).
 - **Cosa ha funzionato:** chiedere le domande prima di iniziare e ripetere i vincoli.
 - **Limite:** il primo prototipo riconosceva solo poche parole di esempio.
 
@@ -49,3 +49,14 @@ Prima di consegnare: rileggete la colonna dei fatti e aggiungete, se volete, cos
 **Come l'abbiamo corretto:** un catalogo di foto di pubblico dominio dentro l'unico file, direzioni scritte a mano per 40 parole e, per le parole fuori catalogo, disegni con un avviso che lo dichiara.
 
 **Cosa abbiamo imparato:** «funzionante al 100%» va tradotto in casi verificabili (quali parole, quali immagini, cosa succede quando una parola non c'è), e un risultato parziale va provato con le parole che si vogliono mostrare.
+
+## 6. Migrazione a React, regole anti-slop, team di agenti (11 dicembre 2026)
+
+Richiesta di sintesi: il testo originale non è copiato qui, da incollare se serve al docente.
+
+> Migrare il tool da file unico a React + Vite + TypeScript; applicare regole anti AI-slop; fare debug; riordinare le cartelle; riscrivere la documentazione; pubblicare su GitHub e poi su Vercel.
+
+- **Come è andata:** prima un piano con domande (migrazione completa, palette neutra più un solo accento, solo le librerie utili, tutto in repository), poi lavoro a fasi con agenti diversi: struttura e riordino con `git mv`, porting della logica, design anti-slop con controllo `npm run check:slop`, documentazione, debug e QA, deploy. Le fasi in parallelo toccavano file diversi.
+- **Regole date a Claude:** spaziature in multipli di 8 da una scala fissa; una palette neutra e un solo accento; niente gradienti, ombre, glow; icone solo lucide-react; un solo font in due pesi; niente maiuscolo. Le regole sono diventate uno script, così non dipendono dalla memoria di chi guarda.
+- **Cosa ha funzionato:** trasformare le regole di gusto in controlli verificabili; motivare per scritto le librerie scartate ([registro delle decisioni](registro-decisioni.md)).
+- **Limite:** nessun esito di test o deploy della v2 è ancora registrato; vanno compilati a mano in [verifica-finale](verifica-finale.md) e [deploy](../deploy.md).

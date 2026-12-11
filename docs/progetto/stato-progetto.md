@@ -1,6 +1,6 @@
 # MOODSET: stato del progetto
 
-Aggiornato al 7 dicembre 2026. Il nome di lavoro era «Generatore UI mood».
+Aggiornato all'11 dicembre 2026, dopo la migrazione a React (v2). Il nome di lavoro era «Generatore UI mood». I contenuti di ricerca e di progetto sotto sono quelli del 7 dicembre; dove è cambiato qualcosa, c'è una nota «v2».
 
 ## 1. A che punto siamo
 
@@ -9,13 +9,13 @@ Aggiornato al 7 dicembre 2026. Il nome di lavoro era «Generatore UI mood».
 | Ricerca su servizi esistenti | Fatta, fonti ricontrollate il 7/12: vedi [ricerca-ux.md](ricerca-ux.md) |
 | Utente, bisogno, interazione centrale | Definiti |
 | Meccaniche di gamification | Scelte; nel tool ci sono il quiz e il primo sblocco |
-| Carta stile | Scelta, riferimenti raccolti in [stile-visivo](../../stile-visivo/) |
+| Carta stile | Scelta (Costruttivismo russo), poi **allentata nella v2**: vedi sotto. Riferimenti in [archivio/riferimenti-stile](../../archivio/riferimenti-stile/) |
 | Design system | Scritto: [design-system.md](../design/design-system.md) |
-| Prototipo HTML | Fatto: [moodset.html](../../moodset.html) |
+| Prototipo | v1: file unico, ora in [archivio/v1-file-singolo](../../archivio/v1-file-singolo/moodset.html). **v2: app React, codice in `src/`** ([architettura](../architettura.md)) |
 | Test con un altro gruppo | **Da fare**: scaletta e griglia in [test-utenti.md](../consegna/test-utenti.md) |
 | Interviste con designer junior | **Non fatte** |
 | Demo da 3 minuti | Scaletta in [demo.md](../consegna/demo.md), **da provare** |
-| Pubblicazione | Fatta il 7/12 su Vercel e GitHub: [dettagli](../consegna/pubblicazione.md) |
+| Pubblicazione | v1 pubblicata il 7/12. Per la v2: [deploy](../deploy.md), **da fare** |
 | Link per il docente | https://moodset-prototipo.vercel.app, **da inviare** |
 
 ## 2. Contesto del progetto
@@ -49,7 +49,11 @@ Aggiornato al 7 dicembre 2026. Il nome di lavoro era «Generatore UI mood».
 
 Costruttivismo Russo. Lo stile veste l'interfaccia del tool; palette e immagini generate seguono invece il mood scelto da chi usa il tool.
 
+**v2 (11 dicembre 2026):** il gruppo ha scelto una direzione neutra. Restano del Costruttivismo la griglia rigida e gli angoli vivi (raggio 0); sono stati tolti il rosso dominante, il maiuscolo, i pattern animati, il taglio tra schermate, il timbro «APPROVATO» e le schegge. Il rosso c'è ancora, ma solo come accento. Motivi nel [registro delle decisioni](../consegna/registro-decisioni.md).
+
 ### Vincoli
+
+Vincoli della traccia, validi per la v1:
 
 - Un solo file HTML con CSS e JavaScript inline.
 - Nessuna libreria o risorsa esterna, tranne font web con fallback di sistema.
@@ -60,6 +64,8 @@ Costruttivismo Russo. Lo stile veste l'interfaccia del tool; palette e immagini 
 - Testi in italiano.
 - Accessibilità WCAG 2.2 livello AA.
 
+**v2:** il gruppo ha scelto di superare i primi due vincoli (un solo file, nessuna libreria): ora l'app è Vite + React 19 + TypeScript + Tailwind v4 + shadcn/ui, con pacchetti e foto come file separati. Gli altri vincoli restano: nessun backend, nessun localStorage o sessionStorage, dati finti, massimo 3 schermate (ora tre rotte), testi in italiano, WCAG 2.2 AA come obiettivo. Che l'esame accetti questa scelta **non è stato verificato**: va tenuto presente nella consegna.
+
 ## 3. Il prototipo
 
 | Schermata | Contenuto |
@@ -68,9 +74,11 @@ Costruttivismo Russo. Lo stile veste l'interfaccia del tool; palette e immagini 
 | 2. Direzione | 3 direzioni, ognuna con immagine, nome, frase, esempio di interfaccia e 5 colori con codice e nome |
 | 3. Moodboard | Approva e Cambia su colori e immagini, download PNG, sblocco e Sfida del giorno |
 
+Nella v2 le schermate sono le rotte `/`, `/direzione` e `/moodboard` ([flusso](flusso-schermate.md)).
+
 ### Parole e immagini
 
-- 1982 foto di pubblico dominio o CC0, incorporate nel file: [crediti](../design/crediti-foto.md).
+- 1982 foto di pubblico dominio o CC0, nel catalogo (v1: incorporate nel file; v2: file `public/foto/<id>.webp` caricati quando servono): [crediti](../design/crediti-foto.md). In `public/foto/` i file sono 1990, otto non sono usati.
 - 40 parole principali con 3 direzioni scritte a mano.
 - 1354 parole riconosciute in tutto (principali comprese); per le altre del catalogo le direzioni sono Chiara, Scura e Vivace.
 - Una parola fuori catalogo mostra illustrazioni disegnate dal codice, con un avviso.
@@ -86,7 +94,7 @@ Risultati, critica di design e controlli ancora aperti sono in [verifica-finale.
 
 ### Limiti noti
 
-- Il file pesa 88 MB: online le direzioni arrivano dopo diversi secondi.
+- v1: il file pesava 88 MB e online le direzioni arrivavano dopo diversi secondi. v2: le foto arrivano solo quando servono; peso e tempi della v2 **da misurare**.
 - I progressi durano solo finché la pagina resta aperta.
 - Alcuni temi hanno poche foto (pittura, metallo, foglie, zen, oro, fuoco): «Cambia» si ripete prima.
 - Volti e marchi sono stati controllati a vista, in modo insufficiente: nelle direzioni di «nostalgia» si leggono dei marchi.
@@ -136,14 +144,14 @@ Sono proposte da valutare:
 
 ## 7. Materiali di stile
 
-La cartella [stile-visivo](../../stile-visivo/) contiene immagini di riferimento sul Costruttivismo e questi font:
+La cartella [archivio/riferimenti-stile](../../archivio/riferimenti-stile/) contiene immagini di riferimento sul Costruttivismo e questi font:
 
 | Font | Licenza |
 |---|---|
-| ST Kosmolet (Construtivism, Futurism, Modernism) | Gratuita, anche per web e app; vietato venderlo o modificarlo ([readme](../../stile-visivo/st_kosmolet/readme.txt)) |
+| ST Kosmolet (Construtivism, Futurism, Modernism) | Gratuita, anche per web e app; vietato venderlo o modificarlo ([readme](../../archivio/riferimenti-stile/st_kosmolet/readme.txt)) |
 | Rodchenko | **Da verificare**: non ho trovato un file di licenza nella cartella |
 
-Il tool non li incorpora: usa Oswald e Archivo da Google Fonts, con font di sistema di riserva. Le immagini di riferimento sono solo ispirazione: i diritti non sono stati verificati.
+Il tool non li usa. v1: Oswald e Archivo da Google Fonts. v2: Archivo per l'interfaccia, Oswald, Playfair Display e Space Mono (solo per il titolo della tavola, sbloccabili) dai pacchetti `@fontsource`, quindi serviti dal sito. Le immagini di riferimento sono solo ispirazione: i diritti non sono stati verificati.
 
 ## 8. Domande aperte
 
@@ -154,7 +162,7 @@ Il tool non li incorpora: usa Oswald e Archivo da Google Fonts, con font di sist
 
 1. Fare i 5 minuti di test con un altro gruppo e compilare la griglia.
 2. Provare la demo di 3 minuti.
-3. Aprire il link in una finestra anonima e da un altro computer, poi inviarlo.
+3. Pubblicare la v2, aprire il link in una finestra anonima e da un altro computer, poi inviarlo ([deploy](../deploy.md)).
 4. Controllare il tool con un lettore di schermo, un altro browser e un telefono.
 5. Intervistare 5 designer junior.
 

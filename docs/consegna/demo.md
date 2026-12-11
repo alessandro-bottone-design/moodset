@@ -18,7 +18,7 @@ Se siete meno di quattro, qualcuno prende due ruoli.
 - [ ] Ricaricate la pagina: il contatore deve tornare a 3 di 4, altrimenti lo sblocco non si vede.
 - [ ] Finestra a tutto schermo, così «Crea moodboard» resta visibile.
 - [ ] Barra dei download senza file di altre prove.
-- [ ] Tenete aperti anche `moodset.html` dal computer e un PNG già scaricato.
+- [ ] Tenete pronti un PNG già scaricato e l'app in locale (`npm run dev`, oppure `npm run build && npm run preview`) come riserva se il link non va. La v1 `archivio/v1-file-singolo/moodset.html` si apre anche senza rete, ma è la versione vecchia.
 
 ## Scaletta
 
@@ -47,6 +47,8 @@ Poi i 30 secondi richiesti dalla traccia (*perché aiuta il nostro utente, e com
 > «La Sfida del giorno aiuta chi è junior a motivare le scelte: tre domande, ognuna con la spiegazione. Gli sblocchi invogliano a provare più direzioni. Per non farne una trappola: il quiz è facoltativo, non ci sono serie da mantenere, tempo o penalità, e si sblocca solo un font. Colori, immagini e download sono disponibili da subito. Da Duolingo abbiamo preso l'appuntamento breve, non la serie.»
 
 ### 2:20–2:40 · Visual: direzione e token
+*Nota v2: questo passaggio descrive la v1 e va **riscritto**. Ora la palette è carta, nero e grigi caldi con un solo accento rosso, c'è un solo font (Archivo) e restano gli angoli vivi.*
+
 *Sullo schermo: la moodboard.*
 
 > «La carta stile era il Costruttivismo russo. Tre colori di interfaccia: rosso, nero, carta. Oswald per i titoli, Archivo per i testi, angoli vivi. Nero su rosso non si usa mai per il testo: il contrasto è 2,94 a 1. Abbiamo scelto questa interpretazione perché ______.»
@@ -72,13 +74,13 @@ Elenco completo: [registro dei bug](registro-bug.md).
 | È accessibile? | «Abbiamo controllato tastiera, focus, contrasto, 320 px e riduzione delle animazioni. Non l'abbiamo provato con un lettore di schermo: non dichiariamo la conformità completa.» |
 | Le foto da dove vengono? | Wikimedia Commons, CC0 o pubblico dominio: crediti allegati |
 | Si vedono dei marchi? | «Sì, in alcune foto: il controllo non li ha fermati e per ora le abbiamo lasciate.» |
-| Perché 88 MB? | Tutto in un file, senza backend né richieste esterne oltre ai font |
+| Perché 88 MB? | Era la v1: tutto in un file. Nella v2 le foto sono file separati caricati quando servono (pesi da misurare) |
 
 ## Se qualcosa si rompe
 
 | Problema | Cosa fate |
 |---|---|
-| Il link non si carica | Aprite `moodset.html` dal computer: funziona senza rete, con i font di sistema |
+| Il link non si carica | Avviate l'app in locale (`npm run dev`) o mostrate il PNG già scaricato. In extremis, `archivio/v1-file-singolo/moodset.html` funziona senza rete, ma è la v1 con un altro stile |
 | Il download non parte | «Riprova»; poi mostrate il PNG già scaricato |
 | Lo sblocco non compare | Ricaricate: serve una moodboard non ancora scaricata |
 

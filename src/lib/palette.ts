@@ -18,7 +18,6 @@ export const hex = (c: RGB) =>
   [0, 1, 2]
     .map((i) => Math.round(c[i]).toString(16).padStart(2, "0"))
     .join("")
-    .toUpperCase()
 export const rgbDaHex = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 
 export function nomeColore([r, g, b]: RGB): string {
@@ -55,13 +54,16 @@ const rapporto = (a: string, b: string) => {
   const [x, y] = [luminanza(a), luminanza(b)].sort((p, q) => q - p)
   return (x + 0.05) / (y + 0.05)
 }
-// Prima la palette, poi i colori dell'interfaccia; nero o bianco puri garantiscono sempre almeno 4,5:1.
+// Prima la palette, poi i colori dell'interfaccia; nero e carta dei token sono il ripiego.
 function leggibile(fondo: string, palette: string[]): string {
-  for (const gruppo of [palette, [TOKEN.nero, TOKEN.carta], ["#000000", "#FFFFFF"]]) {
+  for (const gruppo of [palette, [TOKEN.nero, TOKEN.carta]]) {
     const migliore = [...gruppo].sort((a, b) => rapporto(b, fondo) - rapporto(a, fondo))[0]
     if (rapporto(migliore, fondo) >= 4.5) return migliore
   }
-  return "#000000"
+  // Su fondi di tono medio nero e carta dei token possono scendere a 3,7:1: nero e bianco puri garantiscono sempre almeno 4,58:1.
+  const nero = "#000000" // slop-ok: ripiego di contrasto sui colori generati (dati, non interfaccia)
+  const bianco = "#FFFFFF" // slop-ok: ripiego di contrasto sui colori generati (dati, non interfaccia)
+  return rapporto(nero, fondo) >= rapporto(bianco, fondo) ? nero : bianco
 }
 
 export interface ColoriAnteprima {

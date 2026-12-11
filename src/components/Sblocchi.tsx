@@ -30,7 +30,7 @@ export function Sblocchi({
         {Array.from({ length: TOTALE }, (_, i) => (
           <span
             key={i}
-            className={cn("size-3 border-2 border-nero", i < completate && "punto-fatto border-accento bg-accento")}
+            className={cn("size-3 border-2 border-nero", i < completate && "punto-fatto bg-nero")}
           />
         ))}
       </div>

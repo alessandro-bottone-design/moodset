@@ -14,7 +14,7 @@ export const nomeFilePNG = (parola: string) =>
  * Legge solo ciò che riceve: la tavola sullo schermo può cambiare mentre lavora.
  */
 export async function creaPNG(cat: Catalogo, t: Tavola, font: FontTitolo): Promise<Blob> {
-  const titolo = `${t.parola} · ${t.dir}`
+  const titolo = `${t.parola}, ${t.dir}`
   // i font vanno pronti prima di disegnare, altrimenti il canvas usa il fallback
   await Promise.all([
     caricaFont(font, 700, titolo),

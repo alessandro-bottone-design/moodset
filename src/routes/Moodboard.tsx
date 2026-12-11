@@ -99,7 +99,7 @@ export default function Moodboard() {
           La tua moodboard
         </h1>
         <p id="testo3">
-          «{parola}» · {tavola.dir}. Seleziona un colore o un'immagine.
+          «{parola}», {tavola.dir}. Seleziona un colore o un'immagine.
         </p>
         <div id="avviso3" className="max-w-3xl empty:hidden">
           {libera && (
@@ -140,7 +140,7 @@ export default function Moodboard() {
               </div>
             )}
             <p role="status">
-              Selezionato: {nomeSel} {sel.i + 1} · {quantiApprovati(tavola)} di 10 approvati
+              Selezionato: {nomeSel} {sel.i + 1}, {quantiApprovati(tavola)} di 10 approvati
             </p>
             <Stato testo={esito} />
             {erroreDownload && (

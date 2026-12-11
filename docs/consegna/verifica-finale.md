@@ -1,5 +1,7 @@
 # MOODSET: verifica finale
 
+> **Questa pagina ha due parti.** Quanto sotto, fino a «Controlli ancora aperti», riguarda la **v1** (file unico `moodset.html`, ora in `archivio/v1-file-singolo/`). In fondo c'è la sezione [Verifiche v2](#verifiche-v2-da-fare): **nessun esito è ancora registrato**.
+
 **Data:** 7 dicembre 2026 · **Chi:** Claude, con prove automatiche. Non è un test con persone.
 
 **Ambiente:** macOS 27.2.1, Google Chrome 158 senza finestra, profilo temporaneo. File provato: `moodset.html` (88.260.791 byte). Salvo dove indicato, aperto da disco con la rete bloccata.
@@ -87,7 +89,7 @@ Fatta da Claude sulle schermate del proprio lavoro: utile per trovare problemi, 
 | Fonti esterne della ricerca e documentazione GitHub | **Rispondono tutte**. Controllata l'apertura, non è stato riletto il contenuto di ogni pagina |
 | File Figma | L'indirizzo risponde, ma **la condivisione va controllata in finestra anonima** |
 | Pagine Wikimedia delle foto | **Superato**: 1982 su 1982 esistono, stessa licenza e stesso indirizzo |
-| `github-pages/index.html` | Identico byte per byte a `moodset.html`; aperto da disco con la rete bloccata mostra la prima schermata |
+| `index.html` della cartella pubblicata | Identico byte per byte a `moodset.html` (v1; la cartella `github-pages/` non esiste più) |
 | Contenuto del pacchetto | 4 file; nessun percorso del computer né nome del gruppo; nessun localStorage o sessionStorage; solo Google Fonts come risorsa esterna |
 
 ## Link pubblicato
@@ -155,8 +157,39 @@ I tempi dipendono dalla rete: misurateli dal luogo della demo.
 - [ ] Doppio clic sul file con il Wi-Fi spento, sul computer della demo.
 - [ ] Spaziatura del testo aumentata e modalità a contrasto elevato.
 - [ ] Conformità WCAG 2.2 AA completa: qui sono stati controllati solo i punti in tabella.
-- [ ] Link in finestra anonima, da un altro computer e da telefono, compreso il download ([passaggi](pubblicazione.md)).
+- [ ] Link in finestra anonima, da un altro computer e da telefono, compreso il download ([passaggi](../deploy.md)).
 - [ ] Condivisione del file Figma.
 - [ ] Rilettura delle 9 domande nuove del quiz.
 - [ ] Test di 5 minuti con un altro gruppo: [test-utenti.md](test-utenti.md).
 - [ ] Demo cronometrata: [demo.md](demo.md).
+
+## Verifiche v2 (da fare)
+
+Dopo la migrazione a React. **Nessuna di queste prove è stata ancora eseguita o registrata**: compilate la colonna «Esito» solo con ciò che avete controllato davvero, con data e ambiente.
+
+**Ambiente:** da compilare (sistema, browser e versione, indirizzo provato).
+
+| Controllo | Cosa fare | Esito |
+|---|---|---|
+| Build e tipi | `npm run build` | |
+| Lint | `npm run lint` | |
+| Regole di stile | `npm run check:slop`: nessuna violazione, eccezioni `slop-ok` contate e giustificate | |
+| Test automatici | `npx playwright test`: flusso con «nostalgia», parola fuori catalogo, PNG scaricato 1920×1080, quiz, sblocco alla 4ª, errore simulato | |
+| Accessibilità automatica | Test con axe per WCAG 2.2 AA sulle tre rotte | |
+| Peso e tempi | Dimensione del bundle iniziale; tempo per vedere le direzioni da rete veloce e lenta (v1: 14,8 s a 50 Mbit/s con il file da 88 MB) | |
+| Rotte | `/direzione` e `/moodboard` aperti direttamente rimandano a `/`; ricaricare una rotta non dà 404 (anche online) | |
+| `?essenziale` | Resta nell'indirizzo cambiando schermata; niente animazioni; il PNG è identico a quello della versione completa | |
+| Parole difficili | «constructor», «toString», «__proto__», una frase con più parole, parola con accento, plurale, parola fuori catalogo | |
+| Catalogo | Ricontrollo su tutte le parole: sempre 5 foto e 5 colori, nessun doppione, nessuna foto senza descrizione, nessun `id` senza file in `public/foto/` | |
+| Download | PNG con nome corretto; cambio di moodboard durante un download lento; errore simulato e «Riprova» | |
+| Sblocco font | Quarta moodboard: Oswald, Playfair Display e Space Mono compaiono sul titolo, anche nel PNG | |
+| Quiz | Le 4 serie, cambio di data, chiusura a metà con Esc, ripresa | |
+| Nessun salvataggio | localStorage, sessionStorage e cookie vuoti; ricaricando si riparte da capo | |
+| Tastiera e focus | Percorso completo solo da tastiera; focus sul titolo al cambio rotta; contorno sempre visibile | |
+| Riduci movimento | 0 animazioni; il pulsante «Ferma animazioni» non compare | |
+| Schermi | 320, 375, 768, 1440, 1920 px: nessuno scorrimento orizzontale; tavola leggibile sotto 40 rem | |
+| Contrasto | Testi e bordi sui token nuovi (carta, grigi, accento); testi sui grigi in particolare | |
+| Lettore di schermo | VoiceOver o NVDA: direzioni (radio), tavola (pulsanti con stato), annunci di errori e conferme | |
+| Altri browser e telefono | Safari, Firefox, Edge; telefono vero con il tocco | |
+| Produzione | La checklist in finestra anonima di [deploy](../deploy.md) | |
+| Marchi nelle foto | Aperto dalla v1: le altre foto non sono state ricontrollate | |

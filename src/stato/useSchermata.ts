@@ -11,7 +11,7 @@ let primaSchermata = true
 export function useSchermata(titolo: string) {
   const h1 = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    document.title = `Moodset · ${titolo}`
+    document.title = `Moodset: ${titolo}`
     const prima = primaSchermata
     queueMicrotask(() => {
       primaSchermata = false

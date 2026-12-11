@@ -1,6 +1,6 @@
 # MOODSET: registro dei bug e delle correzioni
 
-Ricavato dal [registro delle decisioni](registro-decisioni.md), dalla [verifica finale](verifica-finale.md) e dalle conversazioni del progetto. Tutti gli interventi sono del 7 dicembre 2026.
+Ricavato dal [registro delle decisioni](registro-decisioni.md), dalla [verifica finale](verifica-finale.md) e dalle conversazioni del progetto. Gli interventi numerati da 1 a 10 sono del 7 dicembre 2026; l'11 è dell'11 dicembre 2026 (v2). Nella v2 alcuni bug aperti sono cambiati: vedi la nota sotto «Aperti».
 
 ## Corretti
 
@@ -16,8 +16,11 @@ Ricavato dal [registro delle decisioni](registro-decisioni.md), dalla [verifica 
 | 8 | Le anteprime delle 3 schede non erano allineate | Claude, guardando le schermate | Spazio fisso per la descrizione | Schermate |
 | 9 | I campioni avevano altezze diverse quando il nome andava a capo | Claude, guardando le schermate | Spazio fisso per codice e nome | Schermate |
 | 10 | Una fonte della ricerca non si apriva (errore di certificato) | Claude, nel ricontrollo | Fonte tolta | Link ricontrollati |
+| 11 | **v1.** Parole come «constructor», «toString» o «__proto__» leggevano dal prototipo dell'oggetto del catalogo invece che dal catalogo | Porting a React (11/12) | Nel codice v2 la ricerca usa `Object.hasOwn` sia per le parole sia per le direzioni scritte a mano | **Da provare** con quelle parole: nessun esito ancora registrato |
 
 ## Aperti
+
+La tabella è quella della v1. Con la migrazione sono cambiate queste voci, **da riverificare sulla v2**: «Online le direzioni arrivano dopo diversi secondi» (le foto non sono più in un unico file), la fascia geometrica coperta da «Ferma animazioni» (i pattern non ci sono più), le altezze minime per vedere «Crea moodboard» e lo scorrimento a 320 px (layout nuovo). Dovrebbero restare invariati (da verificare) i marchi nelle foto, la casella dell'errore simulato, il testo uguale dell'anteprima di interfaccia e le anteprime curate con fondo chiaro.
 
 | Gravità | Problema | Decisione |
 |---|---|---|

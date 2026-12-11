@@ -13,7 +13,7 @@ Solo decisioni effettivamente prese. Dove il motivo non è stato scritto, lo seg
 | 7/12 | Nome: MOODSET | Da completare | Generatore UI mood (nome di lavoro) |
 | 7/12 | Nero su rosso mai per testo o per distinguere stati | Contrasto 2,94:1, sotto il minimo WCAG | Combinazione presente nelle prime bozze Figma |
 | 7/12 | Foto incorporate nel file, solo CC0 o pubblico dominio | I vincoli vietano risorse esterne | Ricerca di foto online; foto di librerie con licenze più strette |
-| 7/12 | Un unico file, `moodset.html` | Vincolo del progetto | Piano con 4 file HTML, rifiutato |
+| 7/12 | Un unico file, `moodset.html` (superata l'11/12) | Vincolo del progetto | Piano con 4 file HTML, rifiutato |
 | 7/12 | Catalogo di circa 2000 foto, anche se il file diventa pesante | Poter scrivere molte parole diverse | Catalogo di 120 foto |
 | 7/12 | 40 parole con 3 direzioni scritte a mano; le altre riconosciute per colore | Scrivere a mano ogni parola possibile non è realistico | Testi generati per ogni parola |
 | 7/12 | Parola fuori catalogo: disegni del codice con avviso visibile | Non fingere di capire il significato | Mostrare un errore; mostrare foto a caso |
@@ -32,6 +32,25 @@ Solo decisioni effettivamente prese. Dove il motivo non è stato scritto, lo seg
 | 7/12 | Pubblicare tutta la cartella su un repository GitHub pubblico e l'app su Vercel | Da completare | Solo l'app; app e documenti; GitHub Pages |
 | 10/12 | Versione essenziale nello stesso file: senza pattern né animazioni, con un pulsante «Versione essenziale» o l'indirizzo `?essenziale`; quiz, sblocchi, anteprime e colori restano | Da completare | Secondo file HTML; sostituire la versione completa; togliere anche gamification, anteprime e identità visiva |
 | 10/12 | Il pattern non si taglia mai: solo moduli interi; la colonna si adatta ai moduli (a gradini di un modulo) e il lato del modulo segue l'altezza dello schermo | Da completare | Colonna fissa con moduli che cambiano misura; moduli tagliati dal bordo come prima |
+| 11/12 | Migrazione completa dal file unico a React + Vite + TypeScript + Tailwind v4 + shadcn/ui. I vincoli d'esame «un solo file HTML» e «nessuna libreria» sono superati per scelta del gruppo | Il file da 88 MB era difficile da modificare, da aprire e da pubblicare; i componenti Radix di shadcn sono accessibili. **Che il docente accetti il cambio: non verificato** | Restare sul file unico e ripulirlo |
+| 11/12 | La v1 resta: `archivio/v1-file-singolo/` e tag git `v1-file-singolo` | Poter tornare indietro e mostrare il percorso | Cancellarla |
+| 11/12 | Regole anti-slop controllate da `npm run check:slop`: spaziature solo multipli di 8 da una scala fissa (8, 16, 24, 32, 48, 64, 96); una sola palette neutra (carta #E8DFCB, nero #1A1714, grigi caldi) e un solo accento rosso #BE2419, per l'azione principale e lo stato selezionato; niente gradienti, ombre, glow; icone a linea solo da lucide-react al posto di emoji e simboli; un solo font d'interfaccia (Archivo) in due pesi (400, 700); niente maiuscolo | Evitare un'interfaccia che somigli a un template generato; avere regole verificabili da uno script e non solo dal giudizio | Regole solo scritte nel design system; tenere i pattern e il maiuscolo |
+| 11/12 | Carta stile: dal Costruttivismo Russo (rosso, maiuscolo, pattern animati) a una direzione neutra. Del Costruttivismo restano la griglia rigida e il raggio 0. Tolti i pattern SVG, il taglio tra schermate, il timbro «APPROVATO» e le schegge | Meno rumore visivo; rosso solo dove serve; il movimento diventa un'entrata sobria | Tenere la v1 grafica |
+| 11/12 | Font del titolo della tavola: Archivo 700 di default; alla 4ª moodboard si sbloccano Oswald, Playfair Display e Space Mono, un peso ciascuno | Lo sblocco resta un extra stilistico; un solo peso tiene leggero il caricamento | Un font in più per l'interfaccia |
+| 11/12 | Skill di revisione impeccable e taste-skill installate nel progetto (`.claude/skills/`), non come dipendenze dell'app. Le immagini d'esempio di taste-skill sono in `.gitignore` | Strumenti per le revisioni (audit, critica, controllo dei testi) | Installarle a livello utente |
+| 11/12 | Repository: tutto resta versionato, riordinato con `git mv`; nessuna riscrittura della cronologia | Si conserva la storia dei file e del lavoro | Pulire la cronologia |
+
+### Librerie scartate (11/12)
+
+| Libreria | Perché no |
+|---|---|
+| GSAP | Fa lo stesso lavoro di Motion, che c'è già |
+| Lenis | Le schermate quasi non scorrono; per lo scorrimento morbido peggiora tastiera e lettori di schermo |
+| React Three Fiber / Three.js | Nessuna funzione nel flusso; aggiunge peso e rischio di slop |
+
+Librerie scelte: React 19, Vite, TypeScript, Tailwind v4, shadcn/ui (Radix), lucide-react (unica libreria di icone), Motion (entrata dei blocchi), React Router 7 (tre rotte, link condivisibili).
+
+Le righe del 7 e 10 dicembre sopra sono decisioni della v1: quelle sul file unico, sulle foto incorporate, sulle animazioni costruttiviste e sui pattern sono state superate dalle righe dell'11/12.
 
 ## Cosa ha proposto o fatto Claude, e cosa è stato scartato o corretto
 
