@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from "react"
 import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router"
-import { ApriTavola } from "@/components/ApriTavola"
+import { ApriTavola } from "@/components/tavola/ApriTavola"
 import { Editor } from "@/components/editor/Editor"
-import { leggiCronologia, leggiLinkTavola } from "@/lib/condividi"
+import { leggiCronologia, leggiLinkTavola } from "@/lib/salvataggio/condividi"
 import { useMoodset } from "@/stato/contesto"
 
 export default function Moodboard() {

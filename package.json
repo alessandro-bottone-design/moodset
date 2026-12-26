@@ -1,14 +1,14 @@
 {
   "name": "moodset",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "oxlint src scripts",
-    "check:slop": "node scripts/check-slop.mjs",
+    "lint": "oxlint src api strumenti/check-slop.mjs",
+    "check:slop": "node strumenti/check-slop.mjs",
     "test": "playwright test"
   },
   "dependencies": {

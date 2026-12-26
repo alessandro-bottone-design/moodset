@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import type { BrowserContext, Locator, Page } from "@playwright/test"
-import type { FotoUnsplash } from "../src/lib/tipi-api"
+import type { FotoUnsplash } from "../src/lib/direzioni/tipi-api"
 import { API, cerca, creaMoodboard, expect, finoAllaTavola, scarica, scegliDirezione, test } from "./aiuti"
 
 const scheda = (page: Page, nome: "Pezzo" | "Composizione" | "Esporta") => page.getByRole("tab", { name: nome }).click()

@@ -6,7 +6,7 @@ import type {
   FotoUnsplash,
   RichiestaMoodboard,
   RispostaMoodboard,
-} from '../../src/lib/tipi-api.js'
+} from '../../src/lib/direzioni/tipi-api.js'
 
 export const FONT: FontDirezione[] = ['Archivo', 'Oswald', 'Playfair Display', 'Space Mono']
 const MODELLO_PREDEFINITO = 'gemini-3.5-flash-lite'
@@ -245,7 +245,7 @@ function https(v: unknown, ...host: string[]): boolean {
   }
 }
 
-// Le stesse regole del client (lib/ai.ts): una foto strana si scarta, non rovina tutta la risposta.
+// Le stesse regole del client (lib/direzioni/ai.ts): una foto strana si scarta, non rovina tutta la risposta.
 function fotoUsabile(f: FotoGrezza): boolean {
   const immagini = ['images.unsplash.com', 'plus.unsplash.com']
   const pagine = ['unsplash.com', 'www.unsplash.com']

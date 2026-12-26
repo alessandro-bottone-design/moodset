@@ -3,7 +3,7 @@ import json, os, re, time, unicodedata, urllib.request, urllib.parse, urllib.err
 
 FOTO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # strumenti/catalogo: temi, scelte, catalogo.json
 PROGETTO = os.path.dirname(os.path.dirname(FOTO))  # radice del progetto
-LAVORO = os.path.join(PROGETTO, "archivio", "foto-lavoro")  # originali, anteprime, candidati
+LAVORO = os.path.join(PROGETTO, "archivio", "foto-catalogo")  # originali, anteprime, candidati
 WEBP = os.path.join(PROGETTO, "public", "foto")  # webp servite dal sito
 UA = {"User-Agent": "moodset-prototype/0.1"}
 

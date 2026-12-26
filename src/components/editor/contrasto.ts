@@ -1,4 +1,4 @@
-import { rgbDaHex } from "@/lib/palette"
+import { rgbDaHex } from "@/lib/direzioni/palette"
 
 const luminanza = (hex: string) =>
   rgbDaHex(hex)

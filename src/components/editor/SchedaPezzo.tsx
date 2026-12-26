@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { elementoDi, type Selezione, type Tavola } from "@/lib/tavola"
+import { elementoDi, type Selezione, type Tavola } from "@/lib/tavola/tavola"
 import type { Avvisa } from "./avvisi"
 import { PezzoColore } from "./PezzoColore"
 import { PezzoImmagine } from "./PezzoImmagine"

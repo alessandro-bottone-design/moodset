@@ -5,12 +5,13 @@ Scrive src/data/catalogo.json: l'indice originale (temi, parole, principali, fot
 più "ids", dove ids[n] è l'id (= nome del file in public/foto) della foto che la v1
 teneva in <script id="fN">. La mappa si ricava confrontando l'hash di ogni base64 con
 i file di public/foto; poi si controlla che coincida con l'ordine usato da incorpora.py.
-Le foto si caricano da /foto/<id>.webp."""
+Le foto si caricano da /foto/<id>.webp.
+Rilanciandolo si conservano le direzioni pronte ("principali") già in catalogo.json."""
 import base64, hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comune import *
 
-HTML = os.path.join(PROGETTO, "archivio", "v1-file-singolo", "moodset.html")
+HTML = os.path.join(PROGETTO, "archivio", "v1", "moodset.html")
 USCITA = os.path.join(PROGETTO, "src", "data", "catalogo.json")
 
 def main():
@@ -52,6 +53,10 @@ def main():
         print("foto senza file univoco:", errori[:10], "totale", len(errori), file=sys.stderr)
         sys.exit(1)
     indice["ids"] = risolti
+    # le foto delle direzioni pronte sono state ritoccate a mano dopo la v1: se ci sono già, restano
+    prima = leggi(USCITA, {})
+    if prima.get("ids") == risolti:
+        indice["principali"] = prima["principali"]
     os.makedirs(os.path.dirname(USCITA), exist_ok=True)
     with open(USCITA, "w", encoding="utf-8") as f:
         json.dump(indice, f, ensure_ascii=False, separators=(",", ":"))

@@ -12,5 +12,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["./**/*.ts", "../src/lib/tipi-api.ts"]
+  "include": ["./**/*.ts", "../src/lib/direzioni/tipi-api.ts"]
 }

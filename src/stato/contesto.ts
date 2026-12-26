@@ -1,12 +1,12 @@
 import { createContext, useContext } from "react"
-import type { Catalogo } from "@/lib/catalogo"
-import type { DirezioneUnsplash } from "@/lib/direzioni"
-import type { StatoQuiz } from "@/lib/quiz"
-import type { Riconoscimento } from "@/lib/ricerca"
-import type { Storia } from "@/lib/storia"
-import type { Selezione, Tavola } from "@/lib/tavola"
+import type { Catalogo } from "@/lib/direzioni/catalogo"
+import type { DirezioneUnsplash } from "@/lib/direzioni/direzioni"
+import type { StatoQuiz } from "@/lib/tavola/quiz"
+import type { Riconoscimento } from "@/lib/direzioni/ricerca"
+import type { Storia } from "@/lib/salvataggio/storia"
+import type { Selezione, Tavola } from "@/lib/tavola/tavola"
 
-/** Il lavoro in corso. Passato e futuro restano in memoria, il resto si salva con lib/sessione. */
+/** Il lavoro in corso. Passato e futuro restano in memoria, il resto si salva con lib/salvataggio/sessione. */
 export interface Stato extends Storia {
   parola: string
   ric: Riconoscimento | null

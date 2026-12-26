@@ -1,7 +1,7 @@
 /** Un test per ogni difetto corretto dopo il debug della v3. */
 import { readdirSync } from "node:fs"
 import { test as base, type BrowserContext, type Page, type Route } from "@playwright/test"
-import type { DirezioneAI, FotoUnsplash, RichiestaMoodboard } from "../src/lib/tipi-api"
+import type { DirezioneAI, FotoUnsplash, RichiestaMoodboard } from "../src/lib/direzioni/tipi-api"
 import {
   test, expect, API, cerca, CHIAVE_SESSIONE, creaBtn, creaMoodboard, finoAllaTavola, pezzo, scarica, scaricaBtn,
   scegliDirezione, scheda, sessione,

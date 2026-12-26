@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { Forma } from "@/components/Forma"
+import { Forma } from "@/components/comuni/Forma"
 import { CopiaLink } from "./CopiaLink"
 import { Lettera } from "./Lettere"
 

@@ -1,6 +1,6 @@
 import { Lock, LockOpen, Replace } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { cambiaPezzo, conBlocco, elementoDi, type Selezione, type Tavola } from "@/lib/tavola"
+import { cambiaPezzo, conBlocco, elementoDi, type Selezione, type Tavola } from "@/lib/tavola/tavola"
 import { useMoodset } from "@/stato/contesto"
 import type { Avvisa } from "./avvisi"
 import { useRic } from "./useRic"

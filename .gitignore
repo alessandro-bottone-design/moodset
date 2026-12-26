@@ -12,5 +12,5 @@ __pycache__/
 test-results
 playwright-report
 
-# immagini di esempio della skill taste (37 MB), si riscaricano dal repo della skill
-.claude/skills/design-taste-frontend/assets/
+# skill di Claude Code: restano sul computer, si reinstallano dai loro repository
+.claude/skills/

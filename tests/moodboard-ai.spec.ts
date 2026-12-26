@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs"
 import AxeBuilder from "@axe-core/playwright"
 import { test as base, type BrowserContext, type Page } from "@playwright/test"
-import type { DirezioneAI, FotoUnsplash, RichiestaMoodboard } from "../src/lib/tipi-api"
+import type { DirezioneAI, FotoUnsplash, RichiestaMoodboard } from "../src/lib/direzioni/tipi-api"
 import { API, cerca, creaMoodboard, dimensioniPNG, expect, fotoCaricate, parolaInput, scarica, scegliDirezione, test } from "./aiuti"
 
 const FILE = readdirSync("public/foto").filter((f) => f.endsWith(".webp")).sort().slice(0, 40)

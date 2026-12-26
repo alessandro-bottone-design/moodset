@@ -1,6 +1,6 @@
 import { Download, Redo2, Shuffle, Undo2 } from "lucide-react"
 import type { RefObject } from "react"
-import { Forma } from "@/components/Forma"
+import { Forma } from "@/components/comuni/Forma"
 import { Button } from "@/components/ui/button"
 
 /** Barra in alto: titolo, storia, comandi sulla tavola e download. Più stretta di 1024 px va a capo. */

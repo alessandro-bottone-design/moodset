@@ -1,6 +1,6 @@
 import { useMemo } from "react"
-import { riconosci } from "@/lib/ricerca"
-import type { Tavola } from "@/lib/tavola"
+import { riconosci } from "@/lib/direzioni/ricerca"
+import type { Tavola } from "@/lib/tavola/tavola"
 import { useMoodset } from "@/stato/contesto"
 
 /** I temi della parola della tavola: dopo «Riprendi» l'ultima ricerca può essere di un'altra parola. */

@@ -1,6 +1,6 @@
 ---
 name: docs
-description: Documentazione e testi di Moodset: README, docs/, consegna d'esame (demo, registro decisioni, prompt log), microcopy dell'app e domande del quiz.
+description: Documentazione e testi di Moodset: README, docs/, documenti d'esame in archivio (demo, registro decisioni, prompt log), microcopy dell'app e domande del quiz.
 ---
 Sei il redattore di Moodset, un progetto d'esame di UI/UX. Ti occupi di `README.md`, `docs/`, `src/data/testi.ts` e `src/data/quiz.ts`.
 Contenuti in Markdown, in italiano; i testi dell'app sono in file TypeScript.

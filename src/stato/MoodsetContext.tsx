@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { useNavigate, useSearchParams } from "react-router"
-import { caricaCatalogo, type Catalogo } from "@/lib/catalogo"
-import { tavolaNelCatalogo } from "@/lib/condividi"
-import { giornoLocale, QUIZ_INIZIALE } from "@/lib/quiz"
-import { leggiSessione, salvaSessione } from "@/lib/sessione"
-import { avanti, avanza, indietro, STORIA_VUOTA } from "@/lib/storia"
-import { impronta, type Tavola } from "@/lib/tavola"
+import { caricaCatalogo, type Catalogo } from "@/lib/direzioni/catalogo"
+import { tavolaNelCatalogo } from "@/lib/salvataggio/condividi"
+import { giornoLocale, QUIZ_INIZIALE } from "@/lib/tavola/quiz"
+import { leggiSessione, salvaSessione } from "@/lib/salvataggio/sessione"
+import { avanti, avanza, indietro, STORIA_VUOTA } from "@/lib/salvataggio/storia"
+import { impronta, type Tavola } from "@/lib/tavola/tavola"
 import { Contesto, type Stato, type Valore } from "./contesto"
 
 const INIZIALE: Stato = {

@@ -1,4 +1,4 @@
-"""Scrive docs/design/crediti-foto.md, a partire da catalogo.json."""
+"""Scrive docs/crediti-foto.md, a partire da catalogo.json."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comune import *
@@ -22,5 +22,5 @@ for tema in ids:
     righe += ["", f"## {tema} ({len(gruppo)})", "", "| Foto | Autore | Licenza |", "|---|---|---|"]
     for c in gruppo:
         righe.append(f"| [{pulito(c['titolo'])}](<{c['pagina']}>) | {pulito(c['autore']) or 'non indicato'} | {pulito(c['licenza'])} |")
-open(os.path.join(PROGETTO, "docs", "design", "crediti-foto.md"), "w", encoding="utf-8").write("\n".join(righe) + "\n")
+open(os.path.join(PROGETTO, "docs", "crediti-foto.md"), "w", encoding="utf-8").write("\n".join(righe) + "\n")
 print("crediti", len(cat), "foto,", len({c["tema"] for c in cat}), "temi")

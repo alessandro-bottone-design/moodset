@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import type { Page } from "@playwright/test"
-import type { IdComposizione } from "../src/lib/composizioni"
-import type { FontTitolo } from "../src/lib/font"
-import type { ImmagineTavola, Tavola } from "../src/lib/tavola"
+import type { IdComposizione } from "../src/lib/tavola/composizioni"
+import type { FontTitolo } from "../src/lib/tavola/font"
+import type { ImmagineTavola, Tavola } from "../src/lib/tavola/tavola"
 import { expect, finoAllaTavola, impronta, scarica, test } from "./aiuti"
 
 const COMPOSIZIONI: [IdComposizione, string][] = [

@@ -1,4 +1,4 @@
-import { FONDO, RIEMPI, type Tinta } from "@/components/Forma"
+import { FONDO, RIEMPI, type Tinta } from "@/components/comuni/Forma"
 import { cn } from "@/lib/utils"
 
 /** Una lettera di MOODSET stirata sul suo blocco, come nel manifesto della home. Solo decorazione. */

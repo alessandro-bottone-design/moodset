@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
-import { NOMI_COMPOSIZIONI, ORDINE_COMPOSIZIONI, type IdComposizione } from "@/lib/composizioni"
-import { creaPNG, nomeFilePNG, scaricaBlob, tracciaDownload } from "@/lib/esporta-png"
-import { impronta, type Tavola } from "@/lib/tavola"
+import { NOMI_COMPOSIZIONI, ORDINE_COMPOSIZIONI, type IdComposizione } from "@/lib/tavola/composizioni"
+import { creaPNG, nomeFilePNG, scaricaBlob, tracciaDownload } from "@/lib/esporta/esporta-png"
+import { impronta, type Tavola } from "@/lib/tavola/tavola"
 import { useMoodset } from "@/stato/contesto"
 import type { Avvisa } from "./avvisi"
 
