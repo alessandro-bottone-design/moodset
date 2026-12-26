@@ -12,8 +12,11 @@ Il progetto Vercel `moodset` è collegato al repository: **un push su `main` pub
 
 | Versione | Data | Tag |
 |---|---|---|
+| **v3** | 26 dicembre 2026 | `v3.0.0` |
 | v2 | 11 dicembre 2026 | `v2` |
 | v1, file unico | 7 dicembre 2026 | `v1-file-singolo` |
+
+Controllato sull'anteprima della v3, con l'AI vera: ricerca (4,3 s), stessa parola dalla cache (0,3 s), «Altre 3», «Affina», PNG 1920×1080, link aperto in WebKit e su un telefono emulato, ricarica, limite per visitatore con passaggio al catalogo. Nessun errore nella console.
 
 ## Impostazioni
 
@@ -55,7 +58,7 @@ Per superare le 50 richieste l'ora si chiede a Unsplash la modalità Production 
 ## Pubblicare una versione nuova
 
 1. `npm run build && npx tsc -p api && npm run lint && npm run check:slop && npm test`
-2. Push su un ramo e controllo dell'anteprima con la lista qui sotto.
+2. Push su un ramo e controllo dell'anteprima con la lista qui sotto. Le anteprime si aprono solo con l'account Vercel del progetto.
 3. Merge su `main` e stesso controllo in produzione.
 
 - [ ] «nostalgia» porta a 3 direzioni con foto Unsplash e crediti.
