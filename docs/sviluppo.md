@@ -1,4 +1,4 @@
-# Moodset: sviluppo
+# Sviluppo
 
 Per lavorare sul codice. Come è fatta l'app: [architettura](architettura.md). Come si pubblica: [deploy](deploy.md).
 
@@ -15,7 +15,7 @@ Per lavorare sul codice. Come è fatta l'app: [architettura](architettura.md). C
 | `npm run dev` | Vite con ricarica automatica e funzioni `api/` (legge `.env.local`) |
 | `npm run build` | `tsc -b` e `vite build` in `dist/` |
 | `npm run preview` | Serve `dist/`, senza funzioni `api/` |
-| `npm run lint` | `oxlint src scripts` (regole in `.oxlintrc.json`) |
+| `npm run lint` | `oxlint` su `src`, `api` e lo script di controllo (regole in `.oxlintrc.json`). Tre avvisi noti |
 | `npx tsc -p api` | Tipi delle funzioni |
 | `npm run check:slop` | Regole di stile |
 | `npm test` | Playwright in `tests/` |
@@ -33,7 +33,7 @@ Prima di consegnare: `npm run build && npx tsc -p api && npm run check:slop && n
 
 ## Regole di stile e `check:slop`
 
-`scripts/check-slop.mjs` controlla `src/` e `index.html` ed esce con errore indicando `file:riga: motivo`. Se la tabella non coincide con lo script, vale lo script.
+`strumenti/check-slop.mjs` controlla `src/` e `index.html` ed esce con errore indicando `file:riga: motivo`. Se la tabella non coincide con lo script, vale lo script.
 
 | Area | Regola |
 |---|---|
@@ -64,7 +64,7 @@ Tutti gli script stanno in `strumenti/catalogo/script/` e si lanciano **dalla ra
 | Cosa | Dove |
 |---|---|
 | `temi.txt`, `scelte/`, `catalogo.json` (metadati delle foto: autore, licenza, pagina) | `strumenti/catalogo/` |
-| Originali, anteprime e candidati scaricati | `archivio/foto-lavoro/` |
+| Originali, anteprime e candidati scaricati | `archivio/foto-catalogo/` |
 | Le `.webp` pronte per il sito | `public/foto/` |
 | Indice per l'app | `src/data/catalogo.json` |
 
@@ -73,17 +73,17 @@ Passaggi:
 1. **Cercare i candidati** (una tantum per tema): `SSL_CERT_FILE=/etc/ssl/cert.pem python3 -I strumenti/catalogo/script/cerca.py <tema>` cerca su Wikimedia Commons foto CC0 o di pubblico dominio, scarta quelle con nomi sospetti (persone, loghi, mappe…). `cerca_ancora.py` aggiunge candidati ai temi deboli; `fogli.py` crea fogli numerati per sceglierle a vista (serve `ffmpeg`). Le scelte si scrivono in `scelte/<tema>.txt`.
 2. **Preparare le foto**: `SSL_CERT_FILE=/etc/ssl/cert.pem python3 -I strumenti/catalogo/script/prepara.py 55` scarica le foto scelte (1280 px), le ritaglia in 4:3, le salva in WebP 760×570 in `public/foto/` con `cwebp` (qualità 55 qui) e calcola i colori. Riprende da dove era rimasto e scrive `strumenti/catalogo/catalogo.json`.
 3. **Esportare**: `python3 -I strumenti/catalogo/script/esporta.py` scrive `src/data/catalogo.json`.
-4. **Crediti**: `python3 -I strumenti/catalogo/script/crediti.py` riscrive `docs/design/crediti-foto.md` da `strumenti/catalogo/catalogo.json`.
+4. **Crediti**: `python3 -I strumenti/catalogo/script/crediti.py` riscrive `docs/crediti-foto.md` da `strumenti/catalogo/catalogo.json`.
 
-**Attenzione, da completare:** `esporta.py` non parte dai metadati di `strumenti/catalogo/`. Legge l'indice (temi, parole, principali, colori) e l'ordine delle foto dal vecchio `archivio/v1-file-singolo/moodset.html` e li abbina ai file di `public/foto/` per hash. Serve a portare il catalogo della v1 nell'app; **non genera da solo l'indice per foto nuove**. Per aggiungere foto o parole oggi bisogna anche modificare a mano `src/data/catalogo.json`, oppure scrivere lo script che l'indice lo costruisce da `strumenti/catalogo/`. Lo script `incorpora.py` della v1, che faceva questo lavoro dentro `moodset.html`, non esiste più.
+**Attenzione, da completare:** `esporta.py` non parte dai metadati di `strumenti/catalogo/`. Legge l'indice (temi, parole, principali, colori) e l'ordine delle foto dal vecchio `archivio/v1/moodset.html` e li abbina ai file di `public/foto/` per hash. Le direzioni pronte già in `src/data/catalogo.json`, ritoccate a mano dopo la v1, restano come sono. Serve a portare il catalogo della v1 nell'app; **non genera da solo l'indice per foto nuove**. Per aggiungere foto o parole oggi bisogna anche modificare a mano `src/data/catalogo.json`, oppure scrivere lo script che l'indice lo costruisce da `strumenti/catalogo/`. Lo script `incorpora.py` della v1, che faceva questo lavoro dentro `moodset.html`, non esiste più.
 
-Dopo ogni modifica al catalogo: ricontrollare a vista volti e marchi nelle foto nuove, aggiornare i conteggi in [stato-progetto](progetto/stato-progetto.md) e nel README, e verificare che i file citati in `ids` esistano in `public/foto/` (lo script `esporta.py` stampa quanti ne mancano).
+Dopo ogni modifica al catalogo: ricontrollare a vista volti e marchi nelle foto nuove, aggiornare i conteggi nel README e in [architettura](architettura.md), e verificare che i file citati in `ids` esistano in `public/foto/` (lo script `esporta.py` stampa quanti ne mancano).
 
 ## Revisione con impeccable e taste-skill
 
-Le due skill sono in `.claude/skills/`: strumenti di revisione, non dipendenze. Si usano da Claude Code con l'app in esecuzione.
+Due skill di Claude Code usate per le revisioni, non dipendenze. Non sono nel repository: vanno installate in `.claude/skills/`. Si usano con l'app in esecuzione.
 
 - **impeccable:** `/impeccable audit` (accessibilità, prestazioni, responsive) e `/impeccable critique` (critica di design).
-- **design-taste-frontend:** script di controllo in `.claude/skills/design-taste-frontend/scripts/`. Le immagini d'esempio (37 MB) sono in `.gitignore`.
+- **design-taste-frontend:** script di controllo in `.claude/skills/design-taste-frontend/scripts/`.
 
-Prima `npm run check:slop`, poi le skill per ciò che uno script non vede. Le proposte che violano il [design system](design/design-system.md) si scartano.
+Prima `npm run check:slop`, poi le skill per ciò che uno script non vede. Le proposte che violano il [design system](design-system.md) si scartano.

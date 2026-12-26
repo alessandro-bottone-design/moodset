@@ -13,8 +13,8 @@ Strumenti per costruire il catalogo di foto dell'app. L'app non li usa: legge so
 | `script/fogli.py` | Fogli numerati di anteprime per scegliere a vista (serve `ffmpeg`) |
 | `script/prepara.py` | Scarica le scelte, le ritaglia 4:3 in WebP 760×570 in `public/foto/` (`cwebp`) e calcola i colori |
 | `script/esporta.py` | Ricava `src/data/catalogo.json` dal `moodset.html` della v1 in `archivio/` |
-| `script/crediti.py` | Riscrive `docs/design/crediti-foto.md` |
+| `script/crediti.py` | Riscrive `docs/crediti-foto.md` |
 
-Si lanciano dalla radice del progetto con `python3 -I strumenti/catalogo/script/<nome>.py`, e con `SSL_CERT_FILE=/etc/ssl/cert.pem` davanti quando scaricano da internet. Originali, anteprime e candidati finiscono in `archivio/foto-lavoro/`.
+Si lanciano dalla radice del progetto con `python3 -I strumenti/catalogo/script/<nome>.py`, e con `SSL_CERT_FILE=/etc/ssl/cert.pem` davanti quando scaricano da internet. Originali, anteprime e candidati finiscono in `archivio/foto-catalogo/`.
 
 Limite da conoscere: `esporta.py` non costruisce l'indice (temi, parole, direzioni scritte a mano, colori) da questi file, ma lo prende dalla v1. Per foto nuove serve altro lavoro: vedi «Rifare il catalogo» in sviluppo.md.

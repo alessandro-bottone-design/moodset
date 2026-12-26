@@ -1,32 +1,28 @@
-# Moodset: deploy
-
-**La v3 non è pubblicata.** Online c'è ancora la v2.
-
-**Ultima pubblicazione:** 11 dicembre 2026, v2, ramo `main`, commit `905d325`. Controllato allora: `/`, `/moodboard` e una foto rispondono 200. Prova in finestra anonima: mai registrata.
+# Deploy
 
 | Cosa | Indirizzo |
 |---|---|
 | App | https://moodset-prototipo.vercel.app |
 | Repository | https://github.com/alessandro-bottone-design/moodset |
-| Vecchio indirizzo | https://moodset-kappa.vercel.app, stesso progetto |
+| Vecchio indirizzo, stesso progetto | https://moodset-kappa.vercel.app |
 
-**L'invio del link al docente spetta a voi.**
+Il progetto Vercel `moodset` è collegato al repository: **un push su `main` pubblica in produzione**, un push su un altro ramo crea un'anteprima.
 
-## Come è collegato
+## Pubblicazioni
 
-Il progetto Vercel `moodset` è collegato al repository GitHub.
+| Versione | Data | Tag |
+|---|---|---|
+| v2 | 11 dicembre 2026 | `v2` |
+| v1, file unico | 7 dicembre 2026 | `v1-file-singolo` |
 
-| Impostazione | Valore |
-|---|---|
-| Root Directory | la radice del repository |
-| Framework Preset | Vite |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
-| Node | 24 (da verificare nel pannello) |
+## Impostazioni
 
-Vercel pubblica da sé le funzioni di `api/`. `vercel.json` rimanda a `index.html` ogni indirizzo che non comincia con `foto/`, `assets/` o `api/`. `.vercelignore` esclude `archivio/`, `docs/`, `strumenti/` e `.claude/`.
+Framework Vite, build `npm run build`, uscita `dist`, Node 24. Le funzioni di `api/` si pubblicano da sole.
 
-## Chiavi da impostare
+- `vercel.json` rimanda a `index.html` ogni indirizzo che non comincia con `foto/`, `assets/` o `api/`. Aggiunge le intestazioni di sicurezza e la cache lunga per `assets/` e `foto/`.
+- `.vercelignore` esclude archivio, documenti, strumenti, test e `.claude/`.
+
+## Chiavi
 
 In **Project Settings, Environment Variables**, per Production e Preview:
 
@@ -34,55 +30,53 @@ In **Project Settings, Environment Variables**, per Production e Preview:
 |---|---|
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey |
 | `UNSPLASH_ACCESS_KEY` | https://unsplash.com/developers, «New Application» |
-| `GEMINI_MODEL` | Facoltativa |
+| `GEMINI_MODEL` | Facoltativa: cambia il modello |
 
-Le chiavi restano sul server: mai nel codice o nel repository. Dopo averle aggiunte serve una nuova pubblicazione. Senza, l'app risponde con il catalogo.
+Le chiavi restano sul server, mai nel codice. In locale stanno in `.env.local`, ignorato da git. Se le cambi su Vercel serve una nuova pubblicazione.
 
-## Cache e limiti
+## Limiti
 
-- **Unsplash: 50 richieste l'ora** con un'applicazione in prova (modalità demo). Una parola nuova ne usa da 3 a 6 (una ricerca per direzione, due se la prima trova poche foto) e ogni PNG con foto Unsplash ne aggiunge una per foto non ancora segnalata, fino a 5. In un'ora bastano per poche persone.
-- **Cache della `GET`:** la stessa parola, entro 24 ore, non richiama Gemini né Unsplash (più 24 ore di copia vecchia mentre si rinnova). Il comportamento sulla rete di Vercel **non è stato provato**, perché niente è stato pubblicato. «Altre 3» e «Affina» non si conservano.
-- Finito il limite l'app passa al catalogo.
-- Le funzioni non limitano le richieste per utente: chiunque conosca l'indirizzo può consumare la quota.
-- Prima della demo aprite l'indirizzo e cercate le parole che userete, così entrano in cache.
+- **Unsplash: 50 richieste l'ora in tutto**, in modalità demo. Una parola nuova ne usa da 3 a 6 e ogni PNG fino a 5. Bastano per poche persone alla volta.
+- **Cache:** la stessa parola, entro 24 ore, non richiama Gemini né Unsplash. «Altre 3» e «Affina» non si conservano.
+- **Per visitatore:** una regola del firewall di Vercel ferma `/api/moodboard` dopo 10 richieste in 10 minuti dallo stesso indirizzo IP. Chi è sulla stessa rete, per esempio in aula, condivide il limite.
 
-## Cosa resta da fare
+Oltre ogni limite l'app passa al catalogo. Prima di una demo cerca le parole che userai, così entrano in cache.
 
-1. Commit della v3 sul ramo `v3`, con `api/`, `tests/` e `.env.example`. `.env.local` resta fuori.
-2. Impostare le chiavi su Vercel.
-3. Push di `v3` e controllo dell'anteprima con la lista qui sotto.
-4. Merge su `main`, che ripubblica la produzione.
-5. Verificare i termini d'uso di Gemini e Unsplash (e se chiedere a Unsplash la modalità produzione).
-6. Compilare «Ultima pubblicazione».
+Per vedere o cambiare la regola: `vercel firewall rules list`, oppure Firewall nel pannello del progetto.
 
-## Controllare in una finestra anonima
+## Rischi accettati
 
-- [ ] La pagina si apre senza accessi.
-- [ ] «nostalgia» porta a 3 direzioni. Secondi di attesa: ______
-- [ ] Le foto vengono da Unsplash, con i crediti sulla tavola: le chiavi funzionano.
-- [ ] La stessa parola in un'altra finestra arriva subito (cache).
-- [ ] «Crea moodboard», «Scarica PNG»: file 1920×1080, composizione Diagonale aperta.
+I [termini di Gemini](https://ai.google.dev/gemini-api/terms) chiedono il servizio a pagamento per le app offerte a utenti dello Spazio economico europeo, e vietano le app rivolte a minori di 18 anni. Moodset usa la quota gratuita: Google può sospendere la chiave, e in quel caso resta il catalogo. Con la quota gratuita Google può usare le parole inviate per migliorare i propri prodotti.
+
+Per mettersi in regola basta attivare la fatturazione sul progetto Google della chiave. Il codice non cambia.
+
+Per superare le 50 richieste l'ora si chiede a Unsplash la modalità Production (1000 l'ora) dal pannello dell'applicazione.
+
+## Pubblicare una versione nuova
+
+1. `npm run build && npx tsc -p api && npm run lint && npm run check:slop && npm test`
+2. Push su un ramo e controllo dell'anteprima con la lista qui sotto.
+3. Merge su `main` e stesso controllo in produzione.
+
+- [ ] «nostalgia» porta a 3 direzioni con foto Unsplash e crediti.
+- [ ] La stessa parola in un'altra finestra arriva subito.
 - [ ] «Altre 3», «Affina», Blocca e Rimescola funzionano.
-- [ ] «Salva e condividi»: il link si apre in un altro browser.
+- [ ] Il PNG è 1920×1080 e apre la composizione successiva.
+- [ ] Il link condiviso si apre in un altro browser e su un telefono.
 - [ ] Ricaricando, il lavoro si ritrova.
-- [ ] Aprire `/direzione` senza lavoro rimanda a `/`, senza 404.
-- [ ] `?essenziale` toglie le animazioni.
-- [ ] Su un telefono compare l'invito; il link condiviso mostra la moodboard.
+- [ ] `/direzione` senza lavoro rimanda alla home, senza 404.
+- [ ] Nessun errore nella console.
+
+## Tornare indietro
+
+`vercel rollback` riporta in produzione la pubblicazione precedente. Il codice della v2 è nel tag `v2`.
 
 ## Se qualcosa non va
 
 | Problema | Cosa controllare |
 |---|---|
-| Arrivano solo foto del catalogo | Chiavi assenti, limite Unsplash finito o errore: guardate lo stato di `/api/moodboard` (503 chiavi, 429 limite, 502 servizio) e i log della funzione |
-| La pagina resta vecchia | Cmd + Maiusc + R; su Vercel l'ultima pubblicazione deve essere «Ready» e venire da `main` |
-| La build fallisce | Registro della build; provate `npm run build` e `npx tsc -p api` in locale |
-| 404 aprendo una rotta | Rewrite di `vercel.json`, Root Directory, Framework |
-| Le foto del catalogo non si caricano | `public/foto/` nel commit e non esclusa da `.vercelignore` |
-| Il dominio punta altrove | Impostazioni, Domains. `moodset.vercel.app` è di un altro progetto |
-
-## Limiti del repository
-
-- GitHub avvisa sopra 50 MiB per file e blocca sopra 100 ([documentazione](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)): la v1 in `archivio/v1-file-singolo/` (84,2 MiB) supera l'avviso.
-- Vercel, piano Hobby: limiti in [documentazione](https://vercel.com/docs/limits). Il traffico non è stato controllato.
-- Il repository è pubblico e contiene `archivio/riferimenti-stile/` con **diritti non verificati**: valutate se tenerlo.
-- Cancellare un file e fare push non lo toglie dalla cronologia.
+| Arrivano solo foto del catalogo | Stato di `/api/moodboard`: 503 chiavi assenti, 429 limite raggiunto, 502 servizio non disponibile. Poi i log della funzione |
+| La build fallisce | Il registro su Vercel; in locale `npm run build` e `npx tsc -p api` |
+| 404 aprendo una rotta | Il rewrite in `vercel.json` |
+| La pagina resta vecchia | L'ultima pubblicazione deve essere «Ready» e venire da `main` |
+| Il dominio punta altrove | Settings, Domains. `moodset.vercel.app` è di un altro progetto |
