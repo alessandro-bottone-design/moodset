@@ -1,4 +1,3 @@
-import { TOKEN } from "./token"
 import { coloriFoto, type Catalogo } from "./catalogo"
 
 export interface Colore {
@@ -44,49 +43,19 @@ export function nomeColore([r, g, b]: RGB): string {
 
 export const colore = (c: RGB): Colore => ({ hex: hex(c), nome: nomeColore(c) })
 
-/* Anteprima di interfaccia: contrasto calcolato come in WCAG. */
-const luminanza = (h: string) =>
-  rgbDaHex(h)
-    .map((v) => v / 255)
-    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-    .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0)
-const rapporto = (a: string, b: string) => {
-  const [x, y] = [luminanza(a), luminanza(b)].sort((p, q) => q - p)
-  return (x + 0.05) / (y + 0.05)
-}
-// Prima la palette, poi i colori dell'interfaccia; nero e carta dei token sono il ripiego.
-function leggibile(fondo: string, palette: string[]): string {
-  for (const gruppo of [palette, [TOKEN.nero, TOKEN.carta]]) {
-    const migliore = [...gruppo].sort((a, b) => rapporto(b, fondo) - rapporto(a, fondo))[0]
-    if (rapporto(migliore, fondo) >= 4.5) return migliore
-  }
-  // Su fondi di tono medio nero e carta dei token possono scendere a 3,7:1: nero e bianco puri garantiscono sempre almeno 4,58:1.
-  const nero = "#000000" // slop-ok: ripiego di contrasto sui colori generati (dati, non interfaccia)
-  const bianco = "#FFFFFF" // slop-ok: ripiego di contrasto sui colori generati (dati, non interfaccia)
-  return rapporto(nero, fondo) >= rapporto(bianco, fondo) ? nero : bianco
+/** Due «rosso» nella stessa palette diventano «rosso chiaro» e «rosso scuro». I colori arrivano dal più chiaro. */
+export function nomiDistinti(colori: Colore[]): Colore[] {
+  const base = (c: Colore) => c.nome.replace(/ (chiaro|scuro)$/, "")
+  return colori.map((c) => {
+    const pari = colori.filter((x) => base(x) === base(c))
+    if (pari.length < 2 || ["bianco", "nero"].includes(base(c))) return c
+    const gradi = [["chiaro", "scuro"], ["chiaro", "medio", "scuro"], ["chiaro", "medio chiaro", "medio scuro", "scuro"],
+      ["molto chiaro", "chiaro", "medio", "scuro", "molto scuro"]][pari.length - 2]
+    return { ...c, nome: `${base(c)} ${gradi[pari.indexOf(c)]}` }
+  })
 }
 
-export interface ColoriAnteprima {
-  fondo: string
-  testo: string
-  pulsante: string
-  scritta: string
-}
-
-export function coloriAnteprima(palette: string[]): ColoriAnteprima {
-  const ordine = [...palette].sort((a, b) => luminanza(a) - luminanza(b))
-  const cromaHex = (h: string) => croma(rgbDaHex(h))
-  // fondo scuro solo se la palette è davvero scura (la maggioranza dei colori sotto circa #4A4A4A)
-  const fondo = luminanza(ordine[Math.floor(ordine.length / 2)]) < 0.07 ? ordine[0] : ordine[ordine.length - 1]
-  const testo = leggibile(fondo, palette)
-  // il pulsante è il colore più vivace che si stacca dal fondo di almeno 3:1
-  const pulsante =
-    palette.filter((c) => c !== fondo && rapporto(c, fondo) >= 3).sort((a, b) => cromaHex(b) - cromaHex(a))[0] ||
-    testo
-  return { fondo, testo, pulsante, scritta: leggibile(pulsante, palette) }
-}
-
-/** Sceglie colori diffusi e ben distinti tra loro; i "fissi" (approvati) restano. */
+/** Sceglie colori diffusi e ben distinti tra loro; i "fissi" (bloccati) restano. */
 export function palette(cat: Catalogo, foto: number[], fissi: string[] = [], quanti = 5): Colore[] {
   const candidati = coloriFoto(cat, foto)
   const scelti: RGB[] = fissi.map(rgbDaHex)
@@ -109,5 +78,5 @@ export function palette(cat: Catalogo, foto: number[], fissi: string[] = [], qua
     scelti.push(meglio)
     nuovi.push(meglio)
   }
-  return nuovi.sort((a, b) => lumRGB(b) - lumRGB(a)).map(colore)
+  return nomiDistinti(nuovi.sort((a, b) => lumRGB(b) - lumRGB(a)).map(colore))
 }

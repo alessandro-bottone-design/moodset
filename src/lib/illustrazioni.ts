@@ -1,4 +1,4 @@
-import { colore, type Colore } from "./palette"
+import { colore, nomiDistinti, type Colore } from "./palette"
 
 /* Parole fuori catalogo: illustrazioni calcolate dalle lettere. */
 
@@ -35,9 +35,9 @@ export function coloriInventati(r: () => number): Colore[] {
   const base = r() * 360
   const sat = 0.4 + r() * 0.4
   const salti = [0, 28, 180, 205, 332]
-  return [0.88, 0.68, 0.52, 0.36, 0.18].map((l) =>
+  return nomiDistinti([0.88, 0.68, 0.52, 0.36, 0.18].map((l) =>
     colore(daHSL((base + salti[Math.floor(r() * 5)]) % 360, sat, l + (r() - 0.5) * 0.08)),
-  )
+  ))
 }
 
 export interface Composizione {
@@ -54,8 +54,8 @@ export function composizioni(parola: string, giro: number): Composizione[] {
     const colori = coloriInventati(r)
     const base = Math.floor(r() * 8)
     return {
-      nome: `Composizione ${numero}`,
-      desc: `Disegni generati: ${[...new Set(colori.map((c) => c.nome))].slice(0, 3).join(", ")}.`,
+      nome: `Disegni ${numero}`,
+      desc: `Forme nate dalle lettere: ${[...new Set(colori.map((c) => c.nome))].slice(0, 3).join(", ")}.`,
       disegni: [0, 1, 2, 3, 4].map((k) => (base + k) % 8),
       colori,
     }

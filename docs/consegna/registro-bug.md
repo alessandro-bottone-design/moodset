@@ -1,6 +1,6 @@
 # MOODSET: registro dei bug e delle correzioni
 
-Ricavato dal [registro delle decisioni](registro-decisioni.md), dalla [verifica finale](verifica-finale.md) e dalle conversazioni del progetto. Gli interventi numerati da 1 a 10 sono del 7 dicembre 2026; l'11 è dell'11 dicembre 2026 (v2). Nella v2 alcuni bug aperti sono cambiati: vedi la nota sotto «Aperti».
+Ricavato dal [registro delle decisioni](registro-decisioni.md), dalla [verifica finale](verifica-finale.md) e dalle conversazioni del progetto. Gli interventi da 1 a 10 sono del 7 dicembre 2026, l'11 dell'11 dicembre (v2), quelli dal 12 in poi della v3 (26 dicembre). «QA» e «Revisione grafica» sono agenti di Claude, non persone.
 
 ## Corretti
 
@@ -17,18 +17,30 @@ Ricavato dal [registro delle decisioni](registro-decisioni.md), dalla [verifica 
 | 9 | I campioni avevano altezze diverse quando il nome andava a capo | Claude, guardando le schermate | Spazio fisso per codice e nome | Schermate |
 | 10 | Una fonte della ricerca non si apriva (errore di certificato) | Claude, nel ricontrollo | Fonte tolta | Link ricontrollati |
 | 11 | **v1.** Parole come «constructor», «toString» o «__proto__» leggevano dal prototipo dell'oggetto del catalogo invece che dal catalogo | Porting a React (11/12) | Nel codice v2 la ricerca usa `Object.hasOwn` sia per le parole sia per le direzioni scritte a mano | 11/12/2026, test Playwright su v2: «constructor», «__proto__», «toString» e «hasOwnProperty» portano a 3 direzioni illustrate con l'avviso «non è nel catalogo» e alla tavola con 5 colori, senza errori in console. **Risolto** |
+| 12 | **v2.** A 1440×900 e nelle finestre basse «Crea moodboard» restava sotto la parte visibile; a 320 px stava oltre 2200 px più in basso | Verifica v2 (11/12) | Barra fissa in basso nella schermata Direzione, agganciata da 480 px di altezza | 26/12, suite Playwright: ogni schermata sta nell'altezza a 1280×720. **Chiuso** |
+| 13 | **v3.** A 320 px il messaggio dopo il download stringeva il testo in circa 50 px, copriva lo schermo e bloccava i clic | QA | Testo largo, pulsanti a capo | 26/12, test a 320 px nella suite |
+| 14 | **v3.** Le composizioni chiuse avevano un nome accessibile diverso dal testo visibile | QA, axe | Il nome include il motivo («Si apre al prossimo PNG») | 26/12, axe nella suite |
+| 15 | **v3.** Con il link di condivisione in vista, annullare da tastiera faceva perdere il focus | QA | Il focus torna a «Salva e condividi» | 26/12, `tests/tastiera.spec.ts` |
+| 16 | **v3.** Il link appena creato nasceva fuori dalla parte visibile del pannello | QA | Il pannello scorre fino al link | 26/12, `tests/editor.spec.ts` a 1280×720 |
+| 17 | **v3.** Un `localStorage` alterato (foto o temi fuori catalogo) poteva rompere la ripresa | Sviluppo | Dopo il caricamento del catalogo si scarta ciò che non esiste | 26/12, `tests/sessione.spec.ts` |
+| 18 | **v3.** Il messaggio fisso copriva «Affina» a 320 px | Revisione grafica | Spazio riservato sotto il pannello | Controllo del codice |
+| 19 | **v3.** Il taglio partiva dopo il cambio di schermata e le carte entravano dal nero; mentre si scriveva il manifesto diventava quasi nero | Revisione grafica | Il taglio copre il cambio; le carte non sfumano; i blocchi si aprono solo la prima volta | Controllo del codice |
+| 20 | **v3.** Nomi di colore doppi e con maiuscole miste nella stessa palette | Revisione grafica | Doppioni distinti in chiaro e scuro; iniziale minuscola | Controllo del codice |
+| 21 | **v3.** Sulla carta scelta il focus era nero su rosso | Revisione grafica | Contorno color carta | Controllo del codice |
+| 22 | **v3.** Gemini sovraccarico: 2 richieste vere su 5 finite in errore | Prova con l'AI vera | Fino a 3 tentativi per gli errori temporanei; il registro riporta lo stato, il limite di Gemini risponde 429 | Prova con errori simulati (503 una, due e più volte, 429) e una ricerca vera riuscita |
+| 23 | **v3.** In WebKit (Safari in navigazione privata) le foto proprie non si salvavano | Test su WebKit | Nell'archivio vanno i byte, non il `Blob` | Test su Chromium, Firefox e WebKit |
+| 24 | **v3.** In Firefox «Riprova» falliva sempre dopo una foto arrivata rovinata | Test su Firefox | Dopo un guasto l'indirizzo cambia e la foto si riscarica | Test su Firefox |
+| 25 | **v3.** Ricaricando entro 0,2 s dall'ultima modifica, la modifica si perdeva | Test automatico | La sessione si salva anche uscendo dalla pagina | Test automatico |
+| 26 | **v3.** Annullando da tastiera mentre il focus era su «Copia link», il focus si perdeva | QA | Torna su «Salva e condividi» | Test automatico |
 
-## Aperti
+## Aperti (v3, 26 dicembre 2026)
 
-La tabella è quella della v1. Con la migrazione sono cambiate queste voci, **da riverificare sulla v2**: «Online le direzioni arrivano dopo diversi secondi» (le foto non sono più in un unico file), la fascia geometrica coperta da «Ferma animazioni» (i pattern non ci sono più), le altezze minime per vedere «Crea moodboard» e lo scorrimento a 320 px (layout nuovo). Dovrebbero restare invariati (da verificare) i marchi nelle foto, la casella dell'errore simulato, il testo uguale dell'anteprima di interfaccia e le anteprime curate con fondo chiaro.
+| Gravità | Problema | Decisione o stato |
+|---|---|---|
+| Alta | Marchi leggibili in alcune foto del catalogo («nostalgia»: Polaroid, Odeon, Edison); il resto non ricontrollato | Deciso il 7/12: restano. Ora il catalogo è la riserva |
+| Media | A 320 px i pezzi piccoli della tavola sono sotto 44 px (colori fino a circa 20×30) | Eccezione dichiarata in `tests/tastiera.spec.ts`: «Pezzo precedente» e «successivo» fanno la stessa cosa (WCAG 2.5.8) |
+| Media | Le funzioni non limitano le richieste per utente, con 50 richieste Unsplash l'ora | Da decidere prima di pubblicare |
+| Bassa | I crediti e i nomi dei colori dentro la tavola, ridotta a schermo, sono sotto 16 px; i nomi lunghi finiscono con «…» | Crediti e codici si ripetono nel pannello |
+| Bassa | Foto del catalogo a 760×570: nei riquadri grandi si vede compressione | Limite noto |
 
-| Gravità | Problema | Decisione | Esito sulla v2 (11/12/2026) |
-|---|---|---|---|
-| Alta | Marchi leggibili nelle foto di «nostalgia»; le altre foto non ricontrollate | Il 7/12 il gruppo ha deciso di tenerle **per ora** |  |
-| Media | Online le direzioni arrivano dopo diversi secondi | Aprire il link prima della demo | **Risolto in locale**: con rete simulata a 50 e 20 Mbit/s le 3 foto compaiono in circa 0,15 s (nella v1: 14,8 e 36,1 s). Online non misurato |
-| Media | Con finestre alte meno di circa 840 px «Crea moodboard» resta sotto la parte visibile | Non corretto | **Ancora presente**: a 1440×900 «Crea moodboard» finisce a 961 px, a 1280×640 pure; serve scorrere |
-| Media | A 320 px si scorre molto prima di «Crea moodboard» | Non corretto | **Ancora presente**: a 320×568 il pulsante sta a 2237 px dall'alto, a 375×812 a 2347 px |
-| Bassa | La casella che simula un errore di download è visibile a chi prova il tool | Non corretto | **Ancora presente**: la casella è visibile nella schermata Moodboard |
-| Bassa | L'anteprima di interfaccia ha lo stesso testo nelle 3 schede | Non corretto | **Ancora presente**: il testo («Il tuo titolo», «Un testo di esempio.») è fisso nel codice |
-| Bassa | 116 anteprime curate su 120 hanno fondo chiaro | Non corretto |  |
-| Bassa | A 320 px «Ferma animazioni» copre parte della fascia geometrica | Non corretto | **Non più applicabile**: la fascia geometrica non esiste più e a 320 px il pulsante sta nell'intestazione, sopra il titolo, senza coprire nulla |
+Chiusi perché la funzione non c'è più: casella dell'errore simulato, anteprima di interfaccia (testo uguale e fondo chiaro), «Ferma animazioni» sopra la fascia. I tempi di caricamento online non sono mai stati misurati.

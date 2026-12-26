@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodset, nostalgia Lato B</title>
+<link rel="stylesheet" href="../base/base.css"><link rel="stylesheet" href="stile.css"><link rel="stylesheet" href="editor.css"></head>
+<body>
+<header>
+ <a class="marchio osw" href="home.html">Moodset</a>
+ <button type="button" id="annulla" class="solo" data-i="annulla" aria-label="Annulla" title="Annulla"></button>
+ <button type="button" id="ripeti" class="solo" data-i="ripeti" aria-label="Ripeti" title="Ripeti"></button>
+ <button type="button" id="rimescola" data-i="mescola">Rimescola</button>
+ <span class="spazio"></span>
+ <a class="btn osw" href="direzione.html">Cambia direzione</a>
+ <a class="btn osw" href="home.html">Nuova parola</a>
+ <div class="ritaglio" aria-hidden="true"><span class="cuneo"></span><span class="rit tondo"><img src="../../../public/foto/154823033.webp" alt=""></span></div>
+</header>
+<main>
+ <div class="banco"><div id="tavola" aria-label="Moodboard nostalgia, Lato B">
+  <div class="titolo"><h1 id="titolo">Nostalgia</h1><p>Lato B</p></div>
+  <div id="griglia"></div>
+ </div></div>
+ <aside aria-label="Strumenti">
+  <div role="tablist" aria-label="Schede">
+   <button role="tab" id="t0" aria-controls="s0" aria-selected="true">Pezzo</button>
+   <button role="tab" id="t1" aria-controls="s1" aria-selected="false" tabindex="-1">Composizione</button>
+   <button role="tab" id="t2" aria-controls="s2" aria-selected="false" tabindex="-1">Esporta</button>
+  </div>
+  <div class="scheda" role="tabpanel" id="s0" aria-labelledby="t0" tabindex="0"></div>
+  <div class="scheda" role="tabpanel" id="s1" aria-labelledby="t1" tabindex="0" hidden>
+   <h2>Griglia</h2>
+   <div class="mini" role="group" aria-label="Griglia">
+    <button type="button" aria-pressed="true"><svg viewBox="0 0 80 45" aria-hidden="true"><path d="M2 14h24v13H2zM28 14h24v13H28zM54 14h24v13H54zM2 29h37v14H2zM41 29h37v14H41z"/></svg>Aperta</button>
+    <button type="button" disabled><svg viewBox="0 0 80 45" aria-hidden="true"><path d="M2 2h50L30 43H2zM56 2h22v41H34z"/></svg><span data-i="lucchetto">Diagonale</span></button>
+    <button type="button" disabled><svg viewBox="0 0 80 45" aria-hidden="true"><path d="M2 2h76L40 24zM2 6l34 20L2 43zM78 6v37L44 26z"/></svg><span data-i="lucchetto">Cuneo</span></button>
+    <button type="button" disabled><svg viewBox="0 0 80 45" aria-hidden="true"><path d="M2 2h76v12H2zM2 17h76v11H2zM2 31h37v12H2zM41 31h37v12H41z"/></svg><span data-i="lucchetto">Fascia</span></button>
+   </div>
+   <p class="nota">Diagonale: si apre al prossimo PNG.</p>
+   <fieldset><legend>Font del titolo</legend>
+    <label><input type="radio" name="font" value="Oswald" checked><span style="font-family:Oswald">Oswald</span></label>
+    <label><input type="radio" name="font" value="Archivo"><span style="font-family:Archivo;font-weight:700">Archivo</span></label>
+    <label><input type="radio" name="font" value="Playfair Display"><span style="font-family:'Playfair Display';font-weight:700">Playfair</span></label>
+    <label><input type="radio" name="font" value="Space Mono"><span style="font-family:'Space Mono';font-weight:700">Space Mono</span></label>
+   </fieldset>
+   <button type="button" id="sfida">Sfida del giorno</button>
+   <p class="nota" id="testo-sfida" aria-live="polite"></p>
+  </div>
+  <div class="scheda" role="tabpanel" id="s2" aria-labelledby="t2" tabindex="0" hidden>
+   <button type="button" class="primario grande" id="png" data-i="scarica">Scarica PNG</button>
+   <p class="nota">1920 × 1080</p>
+   <h2>Codici colore</h2>
+   <ul id="codici"></ul>
+   <div class="formati"><button type="button">CSS</button><button type="button">SVG per Figma</button><button type="button">ASE per Adobe</button></div>
+   <button type="button" id="salva">Salva e condividi</button>
+  </div>
+  <p id="esito" role="status"></p>
+  <form id="affina"><label for="frase">Affina con una frase</label><div><input type="text" id="frase" placeholder="più caldo, meno oggetti"><button type="submit">Affina</button></div></form>
+ </aside>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="dati.js"></script><script src="comune.js"></script><script src="editor.js"></script>
+</body></html>

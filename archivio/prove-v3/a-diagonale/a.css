@@ -1,0 +1,11 @@
+/* Prova A, Diagonale: un solo angolo, 20 gradi, che sale verso destra. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 24px;border:2px solid var(--nero);background:transparent;cursor:pointer;font:700 20px/1 "Oswald",sans-serif;text-transform:uppercase;text-decoration:none;color:var(--nero);white-space:nowrap}
+.btn:hover{background:var(--nero);color:var(--carta)}
+.btn.primario{background:var(--accento);border-color:var(--accento);color:var(--carta)}
+.btn.primario:hover{background:var(--nero);border-color:var(--nero)}
+.btn.icona{width:48px;padding:0}
+.btn:disabled{border-color:var(--grigio-1);color:var(--grigio-2);cursor:default;background:transparent}
+.btn:has(:focus-visible){outline:3px solid var(--nero);outline-offset:3px}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+input[type=text]{min-height:48px;width:100%;min-width:0;border:2px solid var(--nero);background:var(--tavola);padding:0 16px;color:var(--nero)}

@@ -1,6 +1,6 @@
 # MOODSET: stato del progetto
 
-Aggiornato all'11 dicembre 2026, dopo la migrazione a React (v2). Il nome di lavoro era «Generatore UI mood». I contenuti di ricerca e di progetto sotto sono quelli del 7 dicembre; dove è cambiato qualcosa, c'è una nota «v2».
+Aggiornato al 26 dicembre 2026 (v3). Il nome di lavoro era «Generatore UI mood». Ricerca e percorso sono quelli del 7 dicembre.
 
 ## 1. A che punto siamo
 
@@ -8,14 +8,14 @@ Aggiornato all'11 dicembre 2026, dopo la migrazione a React (v2). Il nome di lav
 |---|---|
 | Ricerca su servizi esistenti | Fatta, fonti ricontrollate il 7/12: vedi [ricerca-ux.md](ricerca-ux.md) |
 | Utente, bisogno, interazione centrale | Definiti |
-| Meccaniche di gamification | Scelte; nel tool ci sono il quiz e il primo sblocco |
-| Carta stile | Scelta (Costruttivismo russo), poi **allentata nella v2**: vedi sotto. Riferimenti in [archivio/riferimenti-stile](../../archivio/riferimenti-stile/) |
+| Meccaniche di gamification | Scelte; nel tool ci sono il quiz e lo sblocco delle composizioni |
+| Carta stile | Costruttivismo russo: in pieno nell'interfaccia v3, tavola e PNG neutri. [Riferimenti](../../archivio/riferimenti-stile/) |
 | Design system | Scritto: [design-system.md](../design/design-system.md) |
-| Prototipo | v1: file unico, ora in [archivio/v1-file-singolo](../../archivio/v1-file-singolo/moodset.html). **v2: app React, codice in `src/`** ([architettura](../architettura.md)) |
+| Prototipo | **v3: app React con AI, in locale** ([architettura](../architettura.md)); v1 in [archivio/v1-file-singolo](../../archivio/v1-file-singolo/moodset.html) |
 | Test con un altro gruppo | **Da fare**: scaletta e griglia in [test-utenti.md](../consegna/test-utenti.md) |
 | Interviste con designer junior | **Non fatte** |
-| Demo da 3 minuti | Scaletta in [demo.md](../consegna/demo.md), **da provare** |
-| Pubblicazione | v1 pubblicata il 7/12. Per la v2: [deploy](../deploy.md), **da fare** |
+| Demo da 3 minuti | [demo.md](../consegna/demo.md), **da provare** |
+| Pubblicazione | Online c'è la v2 (11/12). v3 **non pubblicata**: [deploy](../deploy.md) |
 | Link per il docente | https://moodset-prototipo.vercel.app, **da inviare** |
 
 ## 2. Contesto del progetto
@@ -28,7 +28,7 @@ Aggiornato all'11 dicembre 2026, dopo la migrazione a React (v2). Il nome di lav
 
 **Segnale di successo** (proposta, **da confermare**): nel test, una persona scarica una moodboard in meno di 2 minuti senza aiuto e sa dire perché ha scelto quella direzione.
 
-**Interazione centrale:** scrivi una parola o un'emozione, scegli una tra 3 direzioni, approva o cambia colori e immagini e scarica la moodboard in un PNG 1920×1080 con massimo 5 colori e 5 immagini.
+**Interazione centrale:** scrivi una parola o un'emozione, scegli una tra 3 direzioni, blocca o cambia colori e immagini e scarica la moodboard in un PNG 1920×1080 con massimo 5 colori e 5 immagini.
 
 ### Meccaniche di gamification
 
@@ -40,16 +40,13 @@ Aggiornato all'11 dicembre 2026, dopo la migrazione a React (v2). Il nome di lav
 - Dopo 4 giorni le serie ricominciano.
 
 **Sblocchi progressivi**
-- Alla 4ª moodboard si aprono nuovi font per il titolo. La demo parte da 3 su 4.
+- Si parte con la composizione Griglia; ogni PNG diverso apre la successiva (Diagonale, Cuneo, Fascia).
 - Obiettivo: dare un motivo per sperimentare e rendere visibili i progressi.
-- Tutela: palette, immagini, modifiche e download sono disponibili da subito; si sbloccano solo extra stilistici.
-- Impaginazione alternativa e texture erano proposte per gli sblocchi successivi: **non sono nel prototipo**.
+- Tutela: palette, immagini, font, modifiche e download sono disponibili da subito.
 
 ### Carta stile
 
-Costruttivismo Russo. Lo stile veste l'interfaccia del tool; palette e immagini generate seguono invece il mood scelto da chi usa il tool.
-
-**v2 (11 dicembre 2026):** il gruppo ha scelto una direzione neutra. Restano del Costruttivismo la griglia rigida e gli angoli vivi (raggio 0); sono stati tolti il rosso dominante, il maiuscolo, i pattern animati, il taglio tra schermate, il timbro «APPROVATO» e le schegge. Il rosso c'è ancora, ma solo come accento. Motivi nel [registro delle decisioni](../consegna/registro-decisioni.md).
+Costruttivismo Russo. Lo stile veste l'interfaccia; tavola e PNG restano neutri, così parlano le immagini di chi usa il tool. Storia delle scelte nel [registro](../consegna/registro-decisioni.md).
 
 ### Vincoli
 
@@ -64,40 +61,37 @@ Vincoli della traccia, validi per la v1:
 - Testi in italiano.
 - Accessibilità WCAG 2.2 livello AA.
 
-**v2:** il gruppo ha scelto di superare i primi due vincoli (un solo file, nessuna libreria): ora l'app è Vite + React 19 + TypeScript + Tailwind v4 + shadcn/ui, con pacchetti e foto come file separati. Gli altri vincoli restano: nessun backend, nessun localStorage o sessionStorage, dati finti, massimo 3 schermate (ora tre rotte), testi in italiano, WCAG 2.2 AA come obiettivo. Che l'esame accetti questa scelta **non è stato verificato**: va tenuto presente nella consegna.
+**v3:** superati anche «nessun backend» (due funzioni su Vercel), «nessun localStorage» (il lavoro si salva) e «dati finti» (Gemini e Unsplash), oltre a «un solo file» e «nessuna libreria» (superati nella v2). Restano massimo 3 schermate, testi in italiano e WCAG 2.2 AA come obiettivo. Che l'esame accetti queste scelte **non è stato verificato**: va tenuto presente nella consegna.
 
 ## 3. Il prototipo
 
 | Schermata | Contenuto |
 |---|---|
-| 1. Parola | Campo per parola o emozione, 4 parole di esempio |
-| 2. Direzione | 3 direzioni, ognuna con immagine, nome, frase, esempio di interfaccia e 5 colori con codice e nome |
-| 3. Moodboard | Approva e Cambia su colori e immagini, download PNG, sblocco e Sfida del giorno |
+| 1. Parola | Manifesto della parola, campo, 4 esempi, moodboard salvate |
+| 2. Direzione | 3 carte: nome, 5 immagini, frase, 5 colori con i codici |
+| 3. Moodboard | Editor con 4 composizioni, Blocca e Rimescola, esportazioni, Sfida del giorno |
 
-Nella v2 le schermate sono le rotte `/`, `/direzione` e `/moodboard` ([flusso](flusso-schermate.md)).
+Dettagli in [architettura](../architettura.md) e [flusso](flusso-schermate.md).
 
 ### Parole e immagini
 
-- 1982 foto di pubblico dominio o CC0, nel catalogo (v1: incorporate nel file; v2: file `public/foto/<id>.webp` caricati quando servono): [crediti](../design/crediti-foto.md). In `public/foto/` i file sono 1990, otto non sono usati.
-- 40 parole principali con 3 direzioni scritte a mano.
-- 1354 parole riconosciute in tutto (principali comprese); per le altre del catalogo le direzioni sono Chiara, Scura e Vivace.
-- Una parola fuori catalogo mostra illustrazioni disegnate dal codice, con un avviso.
-- Il tool non interpreta il significato: riconosce solo le parole scritte nel catalogo.
+- Con le chiavi configurate le direzioni di qualsiasi parola arrivano da Gemini, con foto Unsplash.
+- La riserva è il catalogo: 1982 foto di pubblico dominio o CC0 ([crediti](../design/crediti-foto.md)), 40 parole con direzioni scritte a mano, 1354 parole riconosciute, disegni con avviso per le altre.
 
 ### Conteggio dei contenuti
 
-La traccia indica «30-40 contenuti al massimo» senza dire cosa si conta: 40 parole curate, 120 direzioni, 1354 parole riconosciute, 1982 foto, 12 domande. Il catalogo è stato conservato; il gruppo ha deciso di non chiedere chiarimenti.
+La traccia indica «30-40 contenuti al massimo» senza dire cosa si conta: 40 parole curate, 120 direzioni, 1354 parole riconosciute, 1982 foto, 12 domande, e con l'AI le direzioni non hanno un numero fisso. Il gruppo ha deciso di non chiedere chiarimenti.
 
 ### Come è stato controllato
 
-Risultati, critica di design e controlli ancora aperti sono in [verifica-finale.md](../consegna/verifica-finale.md).
+Vedi [verifica-finale.md](../consegna/verifica-finale.md).
 
 ### Limiti noti
 
-- v1: il file pesava 88 MB e online le direzioni arrivavano dopo diversi secondi. v2: le foto arrivano solo quando servono; peso e tempi della v2 **da misurare**.
-- I progressi durano solo finché la pagina resta aperta.
-- Alcuni temi hanno poche foto (pittura, metallo, foglie, zen, oro, fuoco): «Cambia» si ripete prima.
-- Volti e marchi sono stati controllati a vista, in modo insufficiente: nelle direzioni di «nostalgia» si leggono dei marchi.
+- Unsplash in prova concede 50 richieste l'ora.
+- Tempi online della v3 mai misurati: non è pubblicata.
+- Volti e marchi delle foto del catalogo controllati in modo insufficiente.
+- Il tool si usa al computer.
 
 ## 4. Come siamo arrivati qui
 
@@ -135,12 +129,12 @@ La ricerca è stata fatta prima di definire l'utente.
 
 ## 6. Bisogni emersi, non nel prototipo
 
-Sono proposte da valutare:
+Proposte emerse dalla ricerca e a che punto sono:
 
-- Spiegazione breve per ogni colore scelto.
-- Controllo del contrasto tra testo e sfondo nella palette.
-- Caricamento di un'immagine propria.
-- Etichette per chiarire il contesto della parola.
+- Spiegazione breve per ogni colore: non c'è (l'AI spiega la direzione nel suo insieme).
+- Contrasto tra testo e colore: nell'editor, per il colore selezionato.
+- Immagine propria: c'è.
+- Etichette per chiarire il contesto della parola: non ci sono.
 
 ## 7. Materiali di stile
 
@@ -151,7 +145,7 @@ La cartella [archivio/riferimenti-stile](../../archivio/riferimenti-stile/) cont
 | ST Kosmolet (Construtivism, Futurism, Modernism) | Gratuita, anche per web e app; vietato venderlo o modificarlo ([readme](../../archivio/riferimenti-stile/st_kosmolet/readme.txt)) |
 | Rodchenko | **Da verificare**: non ho trovato un file di licenza nella cartella |
 
-Il tool non li usa. v1: Oswald e Archivo da Google Fonts. v2: Archivo per l'interfaccia, Oswald, Playfair Display e Space Mono (solo per il titolo della tavola, sbloccabili) dai pacchetti `@fontsource`, quindi serviti dal sito. Le immagini di riferimento sono solo ispirazione: i diritti non sono stati verificati.
+Il tool non li usa. La v3 usa Archivo e Oswald per l'interfaccia, più Playfair Display e Space Mono per il titolo della tavola, dai pacchetti `@fontsource` serviti dal sito. Le immagini di riferimento sono solo ispirazione: i diritti non sono stati verificati.
 
 ## 8. Domande aperte
 
@@ -162,8 +156,8 @@ Il tool non li usa. v1: Oswald e Archivo da Google Fonts. v2: Archivo per l'inte
 
 1. Fare i 5 minuti di test con un altro gruppo e compilare la griglia.
 2. Provare la demo di 3 minuti.
-3. Pubblicare la v2, aprire il link in una finestra anonima e da un altro computer, poi inviarlo ([deploy](../deploy.md)).
-4. Controllare il tool con un lettore di schermo, un altro browser e un telefono.
+3. Pubblicare la v3, aprire il link in una finestra anonima e da un altro computer, poi inviarlo ([deploy](../deploy.md)).
+4. Controllare il tool con un lettore di schermo e un telefono vero.
 5. Intervistare 5 designer junior.
 
 ### Traccia d'intervista

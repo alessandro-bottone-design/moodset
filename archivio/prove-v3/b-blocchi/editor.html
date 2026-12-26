@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moodset, nostalgia, Lato B</title>
+<link rel="stylesheet" href="../base/base.css">
+<link rel="stylesheet" href="blocchi.css">
+<style>
+body{display:grid;grid-template-rows:72px minmax(0,1fr);grid-template-columns:minmax(0,1fr) 384px;height:100vh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px;border-bottom:8px solid var(--nero);min-width:0}
+header .m{width:64px;height:64px;flex:none}
+h1{font-size:28px;margin:0 auto 0 -8px;white-space:nowrap;align-self:stretch;display:flex;align-items:center;padding:0 32px;background:var(--nero);color:var(--carta)}
+header .btn{font-size:16px;padding:0 16px}
+header .quadro{width:48px;padding:0}
+header .primo{align-self:stretch;margin-left:8px;border:0;padding:0 32px;font-size:20px;width:auto}
+main{display:grid;place-items:center;background:var(--carta-2);padding:16px;min-height:0;min-width:0;container-type:size}
+#tavola{width:min(100cqw,100cqh*16/9);aspect-ratio:16/9;position:relative;background:var(--tavola);container-type:size}
+.pz{position:absolute;padding:0;border:0;background:none;cursor:pointer}
+.pz img{width:100%;height:100%;object-fit:cover;display:block}
+.pz[aria-pressed=true]{outline:4px solid var(--accento);outline-offset:2px;z-index:2}
+.pz .ok{display:none;position:absolute;left:0;top:0;width:32px;height:32px;background:var(--accento);color:var(--carta);place-items:center}
+.pz[aria-pressed=true] .ok{display:grid}
+.pz .luc{position:absolute;right:0;top:0;width:32px;height:32px;background:var(--nero);color:var(--carta);display:grid;place-items:center}
+.nome{position:absolute;display:flex;align-items:center;white-space:nowrap;line-height:1;font-size:7.2cqh}
+aside{border-left:8px solid var(--nero);display:grid;grid-template-rows:56px minmax(0,1fr) auto;min-height:0}
+[role=tablist]{display:grid;grid-template-columns:1fr 1.4fr 1fr;border-bottom:4px solid var(--nero)}
+[role=tab]{border:0;background:var(--carta);font:700 16px/1 "Oswald",sans-serif;text-transform:uppercase;cursor:pointer;min-height:48px}
+[role=tab]+[role=tab]{border-left:2px solid var(--nero)}
+[role=tab][aria-selected=true]{background:var(--nero);color:var(--carta)}
+[role=tab]:focus-visible{outline-offset:-6px;outline-color:var(--accento)}
+[role=tabpanel]{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px)}
+[hidden]{display:none!important}
+.ante{height:clamp(80px,100vh - 608px,240px);flex:none;width:100%;object-fit:cover;display:block}
+h2{font-size:20px}
+p{margin:0;font-size:16px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.due .btn,.pila .btn{padding:0 8px;font-size:16px}
+.pila{display:flex;flex-direction:column;gap:8px}
+.contrasti{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.contrasti div{font-size:16px}
+.contrasti b{display:block;font-size:24px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini button{border:2px solid var(--grigio-2);background:var(--carta);padding:8px;cursor:pointer;font-size:16px;line-height:1.25;text-align:left;display:flex;flex-direction:column;gap:8px}
+.mini button[aria-pressed=true]{border:4px solid var(--accento);padding:6px}
+.mini>button>svg{width:100%;height:clamp(40px,7vh,88px);background:var(--tavola)}
+.mini span{display:flex;gap:8px;align-items:center;font-weight:700}
+.mini small{font-size:16px}
+.font button{text-transform:none;font-size:16px}
+.cod{list-style:none;margin:0;padding:0;border-top:2px solid var(--nero)}
+.cod button{display:flex;width:100%;align-items:center;gap:16px;min-height:48px;border:0;border-bottom:2px solid var(--nero);background:none;cursor:pointer;padding:0;font-size:16px}
+.cod i{width:64px;align-self:stretch}
+.cod .ico{margin-left:auto;margin-right:8px}
+.affina{border-top:8px solid var(--nero);padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 0}
+.affina label{grid-column:1/-1}
+.affina input{border-right:0;font-size:16px}
+.affina .btn{font-size:16px;padding:0 16px}
+#stato{position:fixed;left:16px;bottom:16px;background:var(--nero);color:var(--carta);padding:8px 16px;font-size:16px;z-index:5}
+#stato:empty{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="m" id="m1"></div>
+  <h1>nostalgia, Lato B</h1>
+  <button class="btn quadro" type="button" aria-label="Annulla" title="Annulla" id="annulla" data-icona="annulla" disabled></button>
+  <button class="btn quadro" type="button" aria-label="Ripeti" title="Ripeti" id="ripeti" data-icona="ripeti" disabled></button>
+  <button class="btn" type="button" id="rimescola" data-icona="rimescola">Rimescola</button>
+  <a class="btn" href="direzione.html">Cambia direzione</a>
+  <a class="btn" href="home.html">Nuova parola</a>
+  <button class="btn primo" type="button" data-avviso="PNG 1920x1080 scaricato" data-icona="scarica">Scarica PNG</button>
+</header>
+<main><div id="tavola"></div></main>
+<aside aria-label="Strumenti">
+  <div role="tablist" aria-label="Strumenti">
+    <button role="tab" id="t0" aria-controls="p0" aria-selected="true">Pezzo</button>
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Composizione</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Esporta</button>
+  </div>
+  <div style="min-height:0;display:grid">
+    <section role="tabpanel" id="p0" aria-labelledby="t0"></section>
+    <section role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+      <div class="mini" id="mini" role="group" aria-label="Disposizione"></div>
+      <h2>Font</h2>
+      <div class="due font" id="font" role="group" aria-label="Font"></div>
+      <button class="btn" type="button" id="sfida">Sfida del giorno</button>
+    </section>
+    <section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <button class="btn primo" type="button" style="flex:none;min-height:64px;font-size:24px" data-avviso="PNG 1920x1080 scaricato" data-icona="scarica">Scarica PNG</button>
+      <ul class="cod" id="cod"></ul>
+      <div class="due">
+        <button class="btn" type="button" data-avviso="CSS copiato">CSS</button>
+        <button class="btn" type="button" data-avviso="SVG scaricato">SVG per Figma</button>
+        <button class="btn" type="button" data-avviso="ASE scaricato">ASE per Adobe</button>
+        <button class="btn" type="button" data-avviso="Link copiato">Salva e condividi</button>
+      </div>
+    </section>
+  </div>
+  <form class="affina" id="affina">
+    <label for="frase">Affina con una frase</label>
+    <input type="text" id="frase" placeholder="più calda, meno legno">
+    <button class="btn" type="submit">Affina</button>
+  </form>
+</aside>
+<p id="stato" role="status"></p>
+<script src="dati.js"></script>
+<script src="forme.js"></script>
+<script>
+m1.innerHTML = forma('quarto','rosso','carta');
+const $ = s => document.querySelector(s);
+const d = DIREZIONI[1];
+const FONT = ['Oswald', 'Archivo', 'Playfair Display', 'Space Mono'];
+/* posizioni in percentuale: 5 foto, 5 colori, titolo */
+const DISPOSIZIONI = {
+  'Griglia aperta': {foto: [[3,4,44,92],[49,4,23,31],[74,4,23,31],[49,37,23,31],[74,37,23,31]], col: [49,82,48,14], nome: [49,70,48,10]},
+  'Diagonale': {foto: [[3,4,30,50],[35,14,22,40],[59,28,17,40],[78,40,19,56],[3,58,30,38]], col: [35,82,41,14], nome: [59,6,38,14]},
+  'Cuneo': {foto: [[3,4,56,60],[61,4,36,40],[61,46,23,30],[3,66,32,30],[37,66,22,30]], col: [61,82,36,14], nome: [86,56,11,10]},
+  'Fascia': {foto: [[3,20,18,60],[22,20,18,60],[41,20,18,60],[60,20,18,60],[79,20,18,60]], col: [3,82,94,14], nome: [3,5,94,12]}
+};
+let s = {foto: [0,1,2,3,4], colori: ['#4A2E21','#E1CCB0','#77462F','#8D8980','#1B120D'], blocchi: [], disp: 'Griglia aperta', font: 'Oswald', sel: 'f0'};
+const passato = [], futuro = [];
+const avvisa = t => { $('#stato').textContent = t; clearTimeout(avvisa.t); avvisa.t = setTimeout(() => $('#stato').textContent = '', 2500); };
+function cambia(f) { passato.push(structuredClone(s)); futuro.length = 0; f(); disegna(); }
+const posto = ([x,y,w,h]) => `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+
+function lum(hex) { const [r,g,b] = [1,3,5].map(i => { const v = parseInt(hex.slice(i,i+2),16)/255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }); return .2126*r + .7152*g + .0722*b; }
+const rapporto = (a,b) => ((Math.max(a,b)+.05)/(Math.min(a,b)+.05));
+
+function disegna() {
+  const l = DISPOSIZIONI[s.disp];
+  const pz = (id, stile, nome, dentro) => `<button type="button" class="pz" data-id="${id}" style="${stile}" aria-pressed="${s.sel === id}" aria-label="${nome}">${dentro}<span class="ok">${icona('spunta')}</span>${s.blocchi.includes(id) ? `<span class="luc">${icona('chiuso')}</span>` : ''}</button>`;
+  const [cx,cy,cw,ch] = l.col;
+  $('#tavola').innerHTML = l.foto.map((r,i) => { const f = d.foto[s.foto[i]]; return pz('f'+i, posto(r), 'Foto: ' + f.alt, `<img src="${f.src}" alt="">`); }).join('')
+    + s.colori.map((c,i) => pz('c'+i, posto([cx + i*cw/5, cy, cw/5, ch]) + `;background:${c}`, 'Colore ' + c, '')).join('')
+    + `<div class="nome" style="${posto(l.nome)};font-family:'${s.font}';font-weight:700">nostalgia</div>`;
+
+  const i = +s.sel[1], foto = s.sel[0] === 'f', bloccato = s.blocchi.includes(s.sel);
+  const comandi = `<div class="due"><button class="btn" type="button" data-fa="cambia" ${bloccato ? 'disabled' : ''}>Cambia</button>
+    <button class="btn" type="button" data-fa="blocca" aria-pressed="${bloccato}">${icona(bloccato ? 'chiuso' : 'aperto')}${bloccato ? 'Bloccato' : 'Blocca'}</button></div>`;
+  if (foto) {
+    const f = d.foto[s.foto[i]];
+    $('#p0').innerHTML = `<h2>Foto ${i+1} di 5</h2><img class="ante" src="${f.src}" alt="${f.alt}"><p>${f.alt}</p>${comandi}
+      <label class="btn" style="font-size:16px">${icona('carica')}Carica una foto<input type="file" accept="image/*" class="sr" id="file"></label>`;
+  } else {
+    const c = s.colori[i], L = lum(c);
+    $('#p0').innerHTML = `<h2>Colore ${i+1} di 5</h2><div class="ante" style="background:${c};height:clamp(40px,100vh - 672px,160px)"></div>
+      <div class="pila"><label for="hex">Codice</label><input type="text" id="hex" value="${c}" maxlength="7" spellcheck="false"></div>
+      <div class="contrasti">${[['#000000','nero',0],['#FFFFFF','bianco',1]].map(([t,n,v]) => { const r = rapporto(L,v); return `<div><b style="background:${c};color:${t};border:2px solid var(--nero);text-align:center" aria-hidden="true">Aa</b>Testo ${n} ${r.toFixed(1).replace('.',',')}:1</div>`; }).join('')}</div>
+      <p>Con testo ${rapporto(L,0) > rapporto(L,1) ? 'nero' : 'bianco'} si legge meglio.</p>${comandi}`;
+  }
+
+  $('#mini').innerHTML = Object.entries(DISPOSIZIONI).map(([n,l],k) => `<button type="button" data-disp="${n}" aria-pressed="${s.disp === n}" ${k ? 'aria-disabled="true"' : ''}>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${l.foto.map(([x,y,w,h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5F574C"/>`).join('')}<rect x="${l.col[0]}" y="${l.col[1]}" width="${l.col[2]}" height="${l.col[3]}" fill="#B5A98F"/></svg>
+    <span>${icona(k ? 'chiuso' : 'spunta')}${n}</span>${k === 1 ? '<small>Si apre al prossimo PNG</small>' : ''}</button>`).join('');
+  $('#font').innerHTML = FONT.map(f => `<button type="button" class="btn" data-font="${f}" aria-pressed="${s.font === f}" style="font-family:'${f}'">${f.replace(' Display','')}</button>`).join('');
+  $('#cod').innerHTML = s.colori.map(c => `<li><button type="button" data-copia="${c}" aria-label="Copia ${c}"><i style="background:${c}"></i>${c}${icona('copia')}</button></li>`).join('');
+  annulla.disabled = !passato.length; ripeti.disabled = !futuro.length;
+}
+
+const schede = [...document.querySelectorAll('[role=tab]')];
+function apri(k) { schede.forEach((t,i) => { t.setAttribute('aria-selected', i === k); t.tabIndex = i === k ? 0 : -1; $('#p'+i).hidden = i !== k; }); }
+schede.forEach((t,i) => {
+  t.addEventListener('click', () => apri(i));
+  t.addEventListener('keydown', e => { const p = {ArrowRight:1, ArrowLeft:-1}[e.key]; if (p) { const k = (i+p+3)%3; apri(k); schede[k].focus(); } });
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('pz')) { s.sel = b.dataset.id; apri(0); disegna(); $(`.pz[data-id=${s.sel}]`).focus(); }
+  else if (b.dataset.fa === 'blocca') cambia(() => s.blocchi = s.blocchi.includes(s.sel) ? s.blocchi.filter(x => x !== s.sel) : [...s.blocchi, s.sel]);
+  else if (b.dataset.fa === 'cambia') cambia(() => {
+    const i = +s.sel[1];
+    if (s.sel[0] === 'f') { const j = (i+1) % 5; [s.foto[i], s.foto[j]] = [s.foto[j], s.foto[i]]; }
+    else { const tutti = d.foto.flatMap(f => f.colori); s.colori[i] = tutti[(tutti.indexOf(s.colori[i]) + 1) % tutti.length]; }
+  });
+  else if (b.dataset.disp) { if (b.getAttribute('aria-disabled')) avvisa('Disposizione ancora chiusa'); }
+  else if (b.dataset.font) cambia(() => s.font = b.dataset.font);
+  else if (b.dataset.copia) { navigator.clipboard?.writeText(b.dataset.copia).catch(() => {}); avvisa(b.dataset.copia + ' copiato'); }
+  else if (b.dataset.avviso) avvisa(b.dataset.avviso);
+});
+$('#rimescola').addEventListener('click', () => cambia(() => {
+  const libere = [0,1,2,3,4].filter(i => !s.blocchi.includes('f'+i)), valori = libere.map(i => s.foto[i]);
+  libere.forEach((i,k) => s.foto[i] = valori[(k+1) % valori.length]);
+}));
+$('#sfida').addEventListener('click', () => avvisa('Sfida: usa solo 3 colori'));
+annulla.addEventListener('click', () => { futuro.push(s); s = passato.pop(); disegna(); });
+ripeti.addEventListener('click', () => { passato.push(s); s = futuro.pop(); disegna(); });
+document.addEventListener('change', e => {
+  if (e.target.id === 'hex') { const v = e.target.value.trim().toUpperCase(); if (/^#[0-9A-F]{6}$/.test(v)) cambia(() => s.colori[+s.sel[1]] = v); else avvisa('Scrivi il codice come #A1B2C3'); }
+  if (e.target.id === 'file' && e.target.files[0]) cambia(() => { d.foto.push({src: URL.createObjectURL(e.target.files[0]), alt: e.target.files[0].name, colori: []}); s.foto[+s.sel[1]] = d.foto.length - 1; });
+});
+$('#affina').addEventListener('submit', e => { e.preventDefault(); avvisa($('#frase').value.trim() ? 'Direzione affinata' : 'Scrivi una frase'); });
+disegna();
+</script>
+</body>
+</html>

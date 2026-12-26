@@ -14,6 +14,10 @@ export interface StatoQuiz {
 export const QUIZ_INIZIALE: StatoQuiz = { fase: "invito", n: 0, giuste: 0, risposta: null }
 export const DOMANDE_PER_SERIE = 3
 
+/** AAAA-MM-GG nell'ora locale. */
+export const giornoLocale = (d = new Date()) =>
+  [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-")
+
 /** La serie cambia ogni giorno, in base alla data locale. */
 export const serieDelGiorno = (data: Date) =>
   Math.floor(Date.UTC(data.getFullYear(), data.getMonth(), data.getDate()) / 864e5) % SERIE_QUIZ.length

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moodset</title>
+<link rel="stylesheet" href="../base/base.css">
+<link rel="stylesheet" href="a.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<svg id="manifesto" aria-hidden="true">
+  <polygon id="campo" fill="var(--nero)"/>
+  <circle id="cerchio" fill="var(--carta)"/>
+  <polygon id="cuneo" fill="var(--accento)"/>
+  <polygon id="rossa" fill="var(--accento)"/>
+  <polygon id="nera" fill="var(--nero)"/>
+  <text id="r0"></text><text id="r1"></text><text id="r2"></text>
+</svg>
+<button class="btn icona ferma" type="button" aria-pressed="false" aria-label="Ferma animazioni" title="Ferma animazioni">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+</button>
+<main class="calma">
+  <h1 class="attesa">Moodset</h1>
+  <p>Scrivi una parola o un'emozione. Ti propongo 3 direzioni.</p>
+  <form>
+    <label for="parola">Parola o emozione</label>
+    <div class="riga">
+      <input type="text" id="parola" maxlength="40" autocomplete="off" value="">
+      <button class="btn primario" type="submit">Cerca</button>
+    </div>
+  </form>
+  <div class="esempi"><span>Prova con</span>
+    <button type="button">calma</button><button type="button">energia</button><button type="button">nostalgia</button><button type="button">lusso</button>
+  </div>
+</main>
+<script src="home.js"></script>
+</body>
+</html>

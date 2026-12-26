@@ -1,0 +1,22 @@
+html,body{height:100%}
+body{overflow:hidden}
+main{position:relative;width:100vw;height:100vh;min-height:600px;overflow:hidden}
+.m,.rit{position:absolute;transition:left .42s cubic-bezier(.7,0,.2,1),top .42s cubic-bezier(.7,0,.2,1),width .42s cubic-bezier(.7,0,.2,1),height .42s cubic-bezier(.7,0,.2,1),clip-path .42s cubic-bezier(.7,0,.2,1),font-size .42s cubic-bezier(.7,0,.2,1)}
+.rit img{filter:grayscale(1) contrast(1.25)}
+.tondo{clip-path:circle(50% at 50% 50%)}
+.anello{border-radius:50%}
+.riga{position:absolute;white-space:nowrap;line-height:1;color:var(--carta);font-family:"Oswald",Impact,sans-serif;font-weight:700;text-transform:uppercase;z-index:4}
+.pannello{position:absolute;left:0;top:0;width:536px;padding:32px 40px 32px 48px;background:var(--carta);z-index:8}
+.marchio{font-size:56px;margin:0 0 16px}
+.vuota .marchio{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.frase{margin:0 0 24px;font-size:24px;line-height:1.35;font-weight:700}
+.vuota .frase{font-size:32px;line-height:1.25}
+form .campo{display:flex}
+form input[type=text]{height:64px;border-width:3px;font-size:24px}
+form button{height:64px;font-size:24px}
+.esempi{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.esempi button{padding:0 16px;font-size:18px}
+#ferma{position:absolute;right:24px;top:24px;width:48px;padding:0;z-index:9}
+#ferma[aria-pressed=true]{background:var(--nero);color:var(--carta)}
+@media (max-height:760px){.pannello{padding-top:24px}.marchio{font-size:48px;margin-bottom:8px}.frase,.vuota .frase{font-size:22px;margin-bottom:16px}.vuota .frase{font-size:28px}}
+#fb{z-index:2}

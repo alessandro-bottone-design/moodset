@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moodset, scegli la direzione</title>
+<link rel="stylesheet" href="../base/base.css">
+<link rel="stylesheet" href="blocchi.css">
+<style>
+body{display:grid;grid-template-rows:96px minmax(0,1fr) auto;height:100vh}
+header{display:flex;border-bottom:8px solid var(--nero);min-height:0}
+header .m{flex:none;height:100%}
+h1{font-size:48px;display:flex;align-items:center;padding:0 24px;flex:1}
+.parola{display:flex;align-items:center;padding:0 32px;background:var(--nero);color:var(--carta);font:700 48px/1 "Oswald",sans-serif;text-transform:uppercase}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--nero);min-height:0}
+.carta{display:grid;grid-template-rows:56px minmax(0,1fr) auto auto;background:var(--carta);cursor:pointer;min-width:0;min-height:0}
+.stato{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;border-bottom:2px solid var(--nero)}
+.stato h2{font-size:32px}
+.segno{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;font-size:16px;background:none;border:0;cursor:pointer;padding:0 0 0 8px;white-space:nowrap}
+.carta[data-scelta=true] .stato{background:var(--accento);color:var(--carta);border-color:var(--accento)}
+.carta[data-scelta=true] .segno{background:var(--carta);color:var(--nero);padding:0 16px;min-height:40px}
+.carta[data-scelta=true]{box-shadow:none;outline:8px solid var(--accento);outline-offset:-8px;padding:0 8px 8px}
+.mosaico{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1.5fr) minmax(0,1fr);gap:4px;padding:4px 0;background:var(--tavola);min-height:0}
+.mosaico img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.mosaico img:nth-child(1){grid-column:1/5}.mosaico img:nth-child(2){grid-column:5/7}
+.mosaico img:nth-child(n+3){grid-column:span 2}
+.frase{margin:0;padding:8px 16px;font-size:16px;line-height:1.5;min-height:64px;display:flex;align-items:center}
+.colori{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.colori i{display:block;height:56px}
+.colori span{display:block;text-align:center;font-size:16px;line-height:32px}
+footer{display:flex;border-top:8px solid var(--nero);padding:16px;gap:16px;align-items:center}
+footer .btn{min-height:56px}
+footer .primo{margin-left:auto;min-width:360px;font-size:24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <div class="m" style="width:96px" id="m1"></div>
+  <div class="m" style="width:192px" id="m2"></div>
+  <h1 id="titolo">Scegli la direzione</h1>
+  <div class="parola">nostalgia</div>
+  <div class="m" style="width:96px" id="m3"></div>
+</header>
+<main role="radiogroup" aria-labelledby="titolo" id="carte"></main>
+<footer>
+  <a class="btn" href="home-parola.html" data-icona="indietro">Indietro</a>
+  <button class="btn" type="button" id="altre" data-icona="rimescola">Altre 3</button>
+  <span class="sr" role="status" id="stato"></span>
+  <a class="btn primo" href="editor.html">Crea moodboard<span data-icona="freccia" style="display:flex"></span></a>
+</footer>
+<script src="dati.js"></script>
+<script src="forme.js"></script>
+<script>
+m1.innerHTML = forma('quarto','carta','rosso'); m2.innerHTML = forma('freccia','rosso','carta'); m3.innerHTML = forma('cerchi','carta','nero');
+const COLORI = [['#272727','#C1C3D4','#B8AC88','#983C20','#636B2F'], ['#4A2E21','#E1CCB0','#77462F','#8D8980','#1B120D'], ['#5C4E45','#C7C2B3','#976D27','#8E3622','#465053']];
+let scelta = 1, giro = 0;
+function disegna() {
+  carte.innerHTML = DIREZIONI.map((d, i) => `
+  <article class="carta" data-i="${i}" data-scelta="${i === scelta}">
+    <div class="stato"><h2>${d.nome}</h2>
+      <button type="button" class="segno" role="radio" aria-checked="${i === scelta}" tabindex="${i === scelta ? 0 : -1}" aria-label="${d.nome}">${i === scelta ? icona('spunta') + 'Scelta' : 'Scegli'}</button></div>
+    <div class="mosaico">${d.foto.map((_, j) => d.foto[(j + giro) % 5]).map(f => `<img src="${f.src}" alt="${f.alt}">`).join('')}</div>
+    <p class="frase">${d.desc}</p>
+    <ul class="colori" aria-label="Colori di ${d.nome}">${COLORI[i].map(c => `<li><i style="background:${c}"></i><span>${c}</span></li>`).join('')}</ul>
+  </article>`).join('');
+}
+function scegliCarta(i, fuoco) { scelta = i; disegna(); stato.textContent = 'Scelta: ' + DIREZIONI[i].nome; if (fuoco) carte.querySelectorAll('.segno')[i].focus(); }
+carte.addEventListener('click', e => { const c = e.target.closest('.carta'); if (c) scegliCarta(+c.dataset.i, !!e.target.closest('.segno')); });
+carte.addEventListener('keydown', e => {
+  const passo = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
+  if (passo) { e.preventDefault(); scegliCarta((scelta + passo + 3) % 3, true); }
+});
+altre.addEventListener('click', () => { giro = (giro + 2) % 5; disegna(); stato.textContent = 'Foto rimescolate'; });
+disegna();
+</script>
+</body>
+</html>

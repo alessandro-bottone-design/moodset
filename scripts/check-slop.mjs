@@ -1,9 +1,10 @@
 // Controlli anti-slop su src/ e index.html. Node puro, nessuna dipendenza.
 // Esce con 1 e un elenco file:riga:motivo se trova violazioni delle 4 regole:
-//   1. spaziature (multipli di 8, scala 0,1,2,3,4,6,8,12)
-//   2. una palette neutra, niente gradienti, ombre, glow, blur, veli
+//   1. spaziature (multipli di 8, scala 0,1,2,3,4,6,8,12); bordi e outline: 0-4, 8, 12, 13, 16 px
+//   2. una palette (carta, grigi caldi, nero, rosso), niente gradienti, ombre, glow, blur, veli
 //   3. icone solo da lucide-react (strokeWidth 1.5), niente emoji né simboli-icona
-//   4. Archivo 400/700, niente maiuscolo
+//   4. pesi 400/700 (Archivo per il testo, Oswald 700 per titoli e pulsanti)
+// Dal 15/12 sono permessi il maiuscolo, Oswald 700 e i pattern SVG decorativi (linguaggio del Figma).
 // Eccezione motivata sulla stessa riga: `// slop-ok: motivo` (o in un commento CSS/JSX).
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join, relative, sep } from "node:path"
@@ -12,6 +13,7 @@ import { fileURLToPath } from "node:url"
 const RADICE = join(fileURLToPath(import.meta.url), "..", "..")
 const SCALA = new Set(["0", "1", "2", "3", "4", "6", "8", "12"])
 const TOKEN_HEX = new Set(["src/styles/index.css", "src/lib/token.ts"])
+const BORDI = new Set(["0", "1", "2", "3", "4", "8", "12", "13", "16"])
 const DATI = (f) => f.startsWith("src/data/")
 
 function elenca(dir, out = []) {
@@ -36,7 +38,6 @@ const NOMINALI = new Set([
   "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl", "prose", "lh", "svw",
   "2xs", "3xs", "reverse",
 ])
-const SIGLE = new Set(["PNG", "WCAG", "JPG", "JPEG", "WEBP", "HEX", "RGB", "CSS", "SVG", "URL", "UI", "UX", "ID", "OK", "HTML", "AA", "AAA", "UTF"])
 
 // toglie le varianti (md:, hover:, [&_svg]:) fino all'ultimo ":" fuori dalle parentesi quadre
 function senzaVarianti(tok) {
@@ -99,7 +100,7 @@ for (const percorso of file) {
         // toglie le varianti: md:, hover:, [&_svg]: ...
         const base = senzaVarianti(tok).replace(/^!/, "").replace(/!$/, "")
         const bo = /^-?(border(?:-[xytrblse])?|outline|outline-offset|divide-[xy]|decoration|underline-offset)-(\d+)$/.exec(base)
-        if (bo && !["0", "1", "2"].includes(bo[2])) segnala(`classe ${tok}: bordi, outline e offset solo 0, 1 o 2 px`)
+        if (bo && !BORDI.has(bo[2])) segnala(`classe ${tok}: bordi, outline e offset solo 0, 1, 2, 3, 4, 8, 12, 13 o 16 px`)
         const m = RE_CLASSE.exec(base)
         if (!m) continue
         const [, pre, val] = m
@@ -166,21 +167,11 @@ for (const percorso of file) {
 
     // ---------- 4. tipografia ----------
     if (!dato) {
-      if (/(^|[\s"'`:])uppercase(?=[\s"'`]|$)|text-transform|toUpperCase|toLocaleUpperCase|(^|[\s"'`:])capitalize(?=[\s"'`]|$)/.test(senzaCommento)) segnala("maiuscolo (uppercase / text-transform / toUpperCase)")
       if (/(^|[\s"'`:])font-(thin|extralight|light|medium|semibold|extrabold|black|\[[^\]]*\]|\([^)]*\))(?=[\s"'`]|$)/.test(senzaCommento)) segnala("peso font fuori da 400/700 (usa font-normal o font-bold)")
       const fw = /font-weight\s*:\s*([^;}]+)|fontWeight\s*[:=]\s*["'{]?\s*([\w]+)/.exec(senzaCommento)
       if (fw) {
         const v = (fw[1] ?? fw[2]).trim()
         if (!["400", "700", "normal", "bold", "inherit"].includes(v)) segnala(`font-weight ${v} (solo 400 o 700)`)
-      }
-      // stringhe tutte maiuscole nell'interfaccia
-      if (!/^\s*import\s/.test(riga)) {
-        for (const m of senzaCommento.matchAll(/["'`>]\s*([A-ZÀ-Ý][A-ZÀ-Ý0-9' ,.!?:;-]{3,})\s*(?=["'`<])/g)) {
-          const parole = m[1].trim().split(/[\s]+/).filter((w) => /[A-ZÀ-Ý]{2,}/.test(w))
-          if (parole.length && !parole.every((w) => SIGLE.has(w.replace(/[^A-ZÀ-Ý]/g, "")))) {
-            segnala(`testo tutto maiuscolo "${m[1].trim()}" (sigle ammesse: PNG, WCAG...)`)
-          }
-        }
       }
     }
   })

@@ -1,38 +1,49 @@
 import { createContext, useContext } from "react"
 import type { Catalogo } from "@/lib/catalogo"
-import type { FontTitolo } from "@/lib/font"
+import type { DirezioneUnsplash } from "@/lib/direzioni"
 import type { StatoQuiz } from "@/lib/quiz"
 import type { Riconoscimento } from "@/lib/ricerca"
+import type { Storia } from "@/lib/storia"
 import type { Selezione, Tavola } from "@/lib/tavola"
 
-/** Tutto lo stato dell'app. Vive solo in memoria: niente localStorage né sessionStorage. */
-export interface Stato {
+/** Il lavoro in corso. Passato e futuro restano in memoria, il resto si salva con lib/sessione. */
+export interface Stato extends Storia {
   parola: string
   ric: Riconoscimento | null
+  direzioniAI: DirezioneUnsplash[]
   giro: number
+  /** Riferimento del link o della voce di cronologia aperta in questa sessione. */
+  aperta: string | null
   /** indice della direzione scelta nel giro corrente */
   scelta: number | null
-  tavola: Tavola | null
   sel: Selezione
-  /** moodboard completate, per lo sblocco dei font (la demo parte da 3 su 4) */
-  completate: number
+  /** Impronte dei PNG scaricati, tutte diverse: il loro numero apre le composizioni. */
   scaricate: string[]
-  font: FontTitolo
   quiz: StatoQuiz
+  /** Giorno a cui si riferisce il quiz (AAAA-MM-GG locale): il giorno dopo riparte. */
+  giornoQuiz: string
 }
 
 export interface Valore {
   stato: Stato
+  /** Modifica qualsiasi campo. Per la tavola usare apriTavola e cambiaTavola, che curano la storia. */
   modifica: (f: (s: Stato) => Stato) => void
+  /** Mette una tavola nuova e azzera annulla/ripeti. */
+  apriTavola: (t: Tavola, altro?: Partial<Stato>) => void
+  /** Modifica annullabile. Modifiche consecutive con la stessa `unione` valgono un passo solo. */
+  cambiaTavola: (f: (t: Tavola) => Tavola, unione?: string) => void
+  annulla: () => void
+  ripeti: () => void
+  /** Conta il PNG se è diverso dai precedenti. */
+  registraPNG: (t: Tavola) => void
   /** il catalogo, appena è arrivato */
   cat: Catalogo | null
   caricaCat: () => Promise<Catalogo>
-  /** imposta una nuova parola (azzera il resto solo se è diversa dalla precedente) */
-  avvia: (parola: string, cat: Catalogo) => void
+  /** falso mentre si riprende una sessione che ha bisogno del catalogo */
+  pronto: boolean
   fermo: boolean
   alternaFermo: () => void
   essenziale: boolean
-  alternaEssenziale: () => void
   /** vai a una schermata mantenendo ?essenziale */
   vai: (percorso: string, stato?: unknown) => void
   /** il percorso con ?essenziale, per i reindirizzamenti */

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moodset, nostalgia</title>
+<link rel="stylesheet" href="../base/base.css">
+<link rel="stylesheet" href="blocchi.css">
+<style>
+body{display:flex;flex-direction:column}
+#scena{flex:1;position:relative;overflow:hidden;min-height:0;background:var(--nero)}
+.blocco{position:absolute;overflow:hidden;transition:left .4s cubic-bezier(.7,0,.2,1),top .4s cubic-bezier(.7,0,.2,1),width .4s cubic-bezier(.7,0,.2,1),height .4s cubic-bezier(.7,0,.2,1)}
+.glifo{position:absolute;overflow:visible;transition:left .4s,top .4s,width .4s,height .4s;transition-timing-function:cubic-bezier(.7,0,.2,1)}
+footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 64px;border-top:8px solid var(--nero);height:224px;flex:none}
+.marca{padding:24px 32px;border-right:8px solid var(--nero);display:flex;flex-direction:column;justify-content:center;gap:16px}
+h1{font-size:64px}
+.marca p{margin:0;font-size:24px;line-height:1.33;max-width:24em;text-wrap:balance}
+form{padding:24px 32px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+.riga{display:flex}
+.riga input{min-height:64px;font-size:24px;border-right:0}
+.riga .btn{min-height:64px;padding:0 40px;font-size:24px}
+.esempi{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.esempi span{font-size:16px;margin-right:8px}
+.esempi .btn{border-width:1px;font:400 16px/1 "Archivo",sans-serif;text-transform:none;padding:0 16px}
+#ferma{align-self:end;width:48px;height:48px;margin:0 8px 8px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+</style>
+</head>
+<body>
+<main id="scena" aria-hidden="true"></main>
+<p class="sr" id="letta" role="status"></p>
+<footer>
+  <div class="marca">
+    <h1>Moodset</h1>
+    <p>Scrivi una parola o un'emozione. Ti propongo 3 direzioni.</p>
+  </div>
+  <form id="cerca">
+    <label for="parola">Parola o emozione</label>
+    <div class="riga">
+      <input type="text" id="parola" maxlength="40" autocomplete="off" spellcheck="false" value="nostalgia">
+      <button class="btn primo" type="submit">Cerca</button>
+    </div>
+    <div class="esempi"><span>Esempi</span>
+      <button type="button" class="btn" data-esempio="calma">calma</button>
+      <button type="button" class="btn" data-esempio="energia">energia</button>
+      <button type="button" class="btn" data-esempio="nostalgia">nostalgia</button>
+      <button type="button" class="btn" data-esempio="lusso">lusso</button>
+    </div>
+  </form>
+  <button id="ferma" type="button" aria-label="Ferma animazioni" title="Ferma animazioni" aria-pressed="false" data-icona="pausa"></button>
+</footer>
+<script src="forme.js"></script>
+<script src="manifesto.js"></script>
+</body>
+</html>

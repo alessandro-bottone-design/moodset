@@ -54,19 +54,19 @@ export function Sfida() {
   }
 
   return (
-    <div className="flex flex-col items-start gap-2 border-t-2 border-nero pt-2">
+    <div className="flex flex-col gap-1 border-t-2 border-nero pt-2">
       {finita && !aperto ? (
         <>
-          <h2 ref={esitoRef} tabIndex={-1} className="text-2xl leading-tight outline-none focus-visible:outline-2 focus-visible:outline-offset-2">
+          <h2 ref={esitoRef} tabIndex={-1} className="text-2xl focus-visible:outline-2 focus-visible:outline-offset-2">
             Sfida completata
           </h2>
-          <p>{esito(q.giuste)}</p>
+          <p className="text-base">{esito(q.giuste)}</p>
         </>
       ) : (
         <>
-          <h2 className="text-2xl leading-tight">Sfida del giorno</h2>
-          <p>3 domande, senza tempo né penalità.</p>
-          <Button ref={apertura} type="button" variant="secondary" onClick={apri}>
+          <h2 className="text-2xl">Sfida del giorno</h2>
+          <p className="text-base">3 domande, senza tempo né penalità.</p>
+          <Button ref={apertura} type="button" variant="secondary" size="md" onClick={apri}>
             {q.n ? "Riprendi la sfida" : "Inizia la sfida"}
           </Button>
         </>
@@ -98,7 +98,7 @@ export function Sfida() {
                 <DialogTitle>
                   Domanda {q.n + 1} di {DOMANDE_PER_SERIE}
                 </DialogTitle>
-                <DialogDescription>Sfida del giorno, senza tempo né penalità.</DialogDescription>
+                <DialogDescription>Sfida del giorno</DialogDescription>
               </DialogHeader>
               <p id="quiz-domanda" className="font-bold">
                 {d.domanda}

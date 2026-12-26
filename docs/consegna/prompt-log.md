@@ -60,3 +60,14 @@ Richiesta di sintesi: il testo originale non è copiato qui, da incollare se ser
 - **Regole date a Claude:** spaziature in multipli di 8 da una scala fissa; una palette neutra e un solo accento; niente gradienti, ombre, glow; icone solo lucide-react; un solo font in due pesi; niente maiuscolo. Le regole sono diventate uno script, così non dipendono dalla memoria di chi guarda.
 - **Cosa ha funzionato:** trasformare le regole di gusto in controlli verificabili; motivare per scritto le librerie scartate ([registro delle decisioni](registro-decisioni.md)).
 - **Limite:** nessun esito di test o deploy della v2 è ancora registrato; vanno compilati a mano in [verifica-finale](verifica-finale.md) e [deploy](../deploy.md).
+
+## 7. v3: manifesto, composizioni, AI (tra il 15 e il 26 dicembre 2026)
+
+Richiesta di sintesi: il testo originale non è copiato qui, da incollare se serve al docente.
+
+> Migliorare le tre schermate e il PNG, non perdere il lavoro ricaricando, alleggerire l'editor, dare più impaginazioni alla tavola. Portare il progetto a livello da portfolio.
+
+- **Come è andata:** piano con domande; quattro prove di interfaccia in parallelo, poi la scelta; agenti con file separati (basi, schermate, controllo, correzioni, documenti).
+- **Cosa ha funzionato:** scegliere su pagine vere prima di toccare l'app; un solo file di geometrie per schermo e PNG, confrontati da un test.
+- **Limite:** nessun test con persone, nessuna prova con lettore di schermo o telefono vero. Cosa è stato verificato: [verifica-finale](verifica-finale.md).
+

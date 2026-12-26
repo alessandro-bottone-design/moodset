@@ -1,28 +1,46 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Navigate } from "react-router"
-import { ArrowLeft, ArrowRight, RefreshCw, Info } from "lucide-react"
+import { ArrowLeft, ArrowRight, Shuffle } from "lucide-react"
+import { Caricamento } from "@/components/Caricamento"
 import { CartaDirezione } from "@/components/CartaDirezione"
-import { Entra } from "@/components/Entra"
-import { Errore, Stato } from "@/components/Messaggi"
-import { Passi } from "@/components/Passi"
+import { Forma } from "@/components/Forma"
+import { AvvisoRiserva, Errore, Stato } from "@/components/Messaggi"
 import { Button } from "@/components/ui/button"
 import { TESTI } from "@/data/testi"
-import { direzioni, GIRI } from "@/lib/direzioni"
+import { chiediMoodboard } from "@/lib/ai"
+import { direzioni, direzioneUnsplash, GIRI } from "@/lib/direzioni"
+import { riconosci } from "@/lib/ricerca"
 import { nuovaTavola } from "@/lib/tavola"
 import { useMoodset } from "@/stato/contesto"
 import { useSchermata } from "@/stato/useSchermata"
 
+/** Dopo questi millisecondi di attesa si può passare al catalogo. */
+const PAZIENZA = 6000
+
 export default function Direzione() {
-  const { stato, cat, modifica, vai, cerca } = useMoodset()
+  const { stato, cat, caricaCat, modifica, apriTavola, vai, cerca } = useMoodset()
   const h1 = useSchermata("Direzione")
   const [errore, setErrore] = useState("")
   const [annuncio, setAnnuncio] = useState("")
-  const { ric, giro, scelta, parola } = stato
-  const elenco = useMemo(() => (cat && ric ? direzioni(cat, ric, giro) : []), [cat, ric, giro])
+  const [attesa, setAttesa] = useState<"" | "ai" | "lenta" | "catalogo">("")
+  const richiesta = useRef<AbortController | null>(null)
+  /** interrompe solo l'AI: poi si passa al catalogo */
+  const salta = useRef<AbortController | null>(null)
+  const bottoneSalta = useRef<HTMLButtonElement>(null)
+  const bottoneAltre = useRef<HTMLButtonElement>(null)
+  useEffect(() => () => richiesta.current?.abort(), [])
+  const { ric, giro, scelta, parola, direzioniAI } = stato
+  const elenco = useMemo(
+    () => (cat && ric ? direzioni(cat, ric, giro % GIRI) : direzioniAI),
+    [cat, ric, giro, direzioniAI],
+  )
 
-  if (!ric || !cat) return <Navigate to={{ pathname: "/", search: cerca }} replace />
+  // Impianto monta le schermate solo quando `pronto` è vero: qui l'elenco vuoto è davvero vuoto
+  if (!elenco.length) return <Navigate to={{ pathname: "/", search: cerca }} replace />
 
-  const libera = ric.tipo === "libera"
+  const libera = ric?.tipo === "libera"
+  const carico = attesa !== ""
+  const riconosciute = ric?.parziale && !libera ? `Ho riconosciuto: ${ric.chiavi.join(", ")}.` : ""
 
   function scegli(i: number) {
     modifica((s) => ({ ...s, scelta: i }))
@@ -30,82 +48,186 @@ export default function Direzione() {
     setAnnuncio(`Hai scelto ${elenco[i].nome}.`)
   }
 
-  function altre() {
-    // dopo cinque giri si torna al primo
-    const prossimo = (giro + 1) % GIRI
-    modifica((s) => ({ ...s, giro: prossimo, scelta: null }))
+  /** «Usa il catalogo» sta per sparire: il focus non deve andare perso. */
+  function tieniFocus() {
+    if (document.activeElement === bottoneSalta.current) bottoneAltre.current?.focus()
+  }
+
+  async function altre() {
+    if (richiesta.current) return
+    const ctrl = new AbortController()
+    richiesta.current = ctrl
+    salta.current = new AbortController()
+    const prossimo = giro + 1
+    setAttesa("ai")
     setErrore("")
-    setAnnuncio(
-      "Ecco altre 3 direzioni: " + direzioni(cat!, ric!, prossimo).map((d) => d.nome).join(", ") + ".",
-    )
+    setAnnuncio("")
+    const lenta = window.setTimeout(() => setAttesa("lenta"), PAZIENZA)
+    try {
+      try {
+        const dati = await chiediMoodboard(
+          parola,
+          { giro: prossimo, giaViste: elenco.map((d) => d.nome) },
+          AbortSignal.any([ctrl.signal, salta.current.signal]),
+        )
+        if (ctrl.signal.aborted) return
+        modifica((s) => ({
+          ...s, giro: prossimo, ric: null, direzioniAI: dati.direzioni.map(direzioneUnsplash), scelta: null,
+        }))
+        setAnnuncio("Ecco altre 3 direzioni: " + dati.direzioni.map((d) => d.nome).join(", ") + ".")
+      } catch {
+        window.clearTimeout(lenta)
+        if (ctrl.signal.aborted) return
+        tieniFocus()
+        setAttesa("catalogo")
+        const catalogo = cat ?? await caricaCat()
+        if (ctrl.signal.aborted) return
+        const riconosciuta = ric ?? riconosci(catalogo, parola)
+        const riserva = direzioni(catalogo, riconosciuta, prossimo % GIRI)
+        modifica((s) => ({ ...s, giro: prossimo, ric: riconosciuta, direzioniAI: [], scelta: null }))
+        setAnnuncio("Ecco altre 3 direzioni di riserva: " + riserva.map((d) => d.nome).join(", ") + ".")
+      }
+    } catch {
+      if (!ctrl.signal.aborted) setErrore(TESTI.catalogoNonCarica)
+    } finally {
+      window.clearTimeout(lenta)
+      richiesta.current = null
+      if (!ctrl.signal.aborted) {
+        tieniFocus()
+        setAttesa("")
+      }
+    }
   }
 
   function crea() {
+    if (carico) return
     if (scelta === null) {
       setErrore(TESTI.sceltaMancante)
       document.querySelector<HTMLInputElement>('input[name="direzione"]')?.focus()
       return
     }
-    const dir = elenco[scelta]
-    modifica((s) =>
-      s.tavola?.chiave === parola + "/" + dir.nome
-        ? s
-        : { ...s, tavola: nuovaTavola(parola, dir), sel: { tipo: "colore", i: 0 } },
-    )
+    const tavola = nuovaTavola(parola, elenco[scelta])
+    // stessa chiave: si riprende il lavoro già fatto
+    if (stato.tavola?.chiave !== tavola.chiave) apriTavola(tavola, { aperta: null })
     vai("/moodboard")
   }
 
   return (
-    <section aria-labelledby="t2" className="mx-auto w-full max-w-7xl px-2 pt-4 pb-12 md:px-6">
-      <Entra className="flex flex-col gap-3">
-        <h1 id="t2" ref={h1} tabIndex={-1} aria-describedby="testo2 avviso2" className="text-5xl leading-tight">
+    <section
+      aria-labelledby="t2"
+      className="flex flex-1 flex-col [@media(min-width:1280px)_and_(min-height:720px)]:h-dvh"
+    >
+      <div className="flex shrink-0 flex-wrap border-b-8 border-nero lg:h-12 lg:flex-nowrap">
+        <div aria-hidden="true" className="hidden w-12 shrink-0 lg:block">
+          <Forma tipo="quarto" sfondo="carta" segno="rosso" />
+        </div>
+        {/* una parola lunga si prende lo spazio della freccia */}
+        {parola.length <= 20 && (
+          <div aria-hidden="true" className="hidden w-[192px] shrink-0 xl:block">
+            <Forma tipo="freccia" sfondo="rosso" segno="carta" />
+          </div>
+        )}
+        <h1
+          id="t2"
+          ref={h1}
+          tabIndex={-1}
+          aria-describedby="parola2 avvisi"
+          className="flex basis-full items-center px-2 py-2 text-4xl focus-visible:-outline-offset-4 lg:flex-[1_0_auto] lg:px-3 lg:py-0 lg:whitespace-nowrap xl:text-5xl"
+        >
           Scegli la direzione
         </h1>
-        <p id="testo2">
-          Tre modi di leggere «{parola}». Potrai cambiare ogni dettaglio.
-          {ric.parziale && !libera ? ` Ho riconosciuto: ${ric.chiavi.join(", ")}.` : ""}
+        <p
+          id="parola2"
+          className="@container flex min-w-0 basis-full items-center bg-nero px-2 py-1 text-carta lg:flex-[0_1_var(--larg-parola)] lg:px-4 lg:py-0"
+          style={{ "--larg-parola": `${parola.length * 28 + 64}px` } as CSSProperties}
+        >
+          <span className="sr-only">La tua parola: </span>
+          <span
+            title={parola}
+            className="w-full text-center font-display leading-tight font-bold uppercase wrap-anywhere lg:truncate"
+            // si restringe con la lunghezza, per restare su una riga
+            style={{ fontSize: `clamp(1rem, ${170 / Math.max(1, parola.length)}cqw, 3rem)` }}
+          >
+            {parola}
+          </span>
         </p>
-        <div id="avviso2" className="max-w-3xl empty:hidden">
-          {libera && (
-            <p className="flex items-start gap-1 border-2 border-nero p-2 text-base">
-              <Info className="mt-1 size-3 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              <span>{TESTI.avvisoLibera(parola)}</span>
-            </p>
+        <div aria-hidden="true" className="hidden w-12 shrink-0 lg:block">
+          <Forma tipo="cerchi" sfondo="carta" segno="nero" />
+        </div>
+      </div>
+
+      <div id="avvisi" className={ric ? "flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b-8 border-nero px-2 py-1" : "hidden"}>
+        {ric && <AvvisoRiserva id="avviso2" parola={parola} libera={libera} />}
+        {riconosciute && <p className="text-base font-bold">{riconosciute}</p>}
+      </div>
+
+      {/* un fieldset in colonna flex non passa l'altezza alle righe: a schermo intero riempie questo riquadro */}
+      <div className="relative min-h-0 flex-1">
+        <fieldset
+          disabled={carico}
+          aria-describedby="errore-direzione"
+          className="m-0 grid min-w-0 gap-1 border-0 bg-nero p-0 lg:grid-cols-3 lg:grid-rows-[auto_minmax(0,1fr)_auto_auto] lg:gap-y-0 [@media(min-width:1280px)_and_(min-height:720px)]:absolute [@media(min-width:1280px)_and_(min-height:720px)]:inset-0 [@media(min-width:1280px)_and_(min-height:720px)]:size-full"
+        >
+          <legend className="sr-only">Direzioni per «{parola}»</legend>
+          {elenco.map((dir, i) => (
+            <CartaDirezione
+              key={`${giro}-${i}`}
+              cat={cat}
+              dir={dir}
+              indice={i}
+              scelta={scelta === i}
+              attesa={carico}
+              onScegli={() => scegli(i)}
+            />
+          ))}
+        </fieldset>
+      </div>
+
+      <div className="z-10 flex flex-wrap items-center gap-x-2 gap-y-1 border-t-8 border-nero bg-carta p-2 [@media(min-height:480px)]:sticky [@media(min-height:480px)]:bottom-0">
+        <Button type="button" variant="secondary" className="flex-1 md:min-h-[56px] md:flex-none" onClick={() => vai("/")}>
+          <ArrowLeft className="size-3" strokeWidth={1.5} aria-hidden="true" />
+          Indietro
+        </Button>
+        <Button
+          ref={bottoneAltre}
+          type="button"
+          variant="secondary"
+          className="flex-1 md:min-h-[56px] md:flex-none"
+          aria-disabled={carico}
+          onClick={() => void altre()}
+        >
+          <Shuffle className="size-3" strokeWidth={1.5} aria-hidden="true" />
+          Altre 3
+        </Button>
+        <div className="flex min-w-0 basis-full flex-wrap items-center gap-2 text-base md:flex-1 md:basis-0">
+          <Errore id="errore-direzione" testo={errore} />
+          <Caricamento testo={carico ? "Cerco altre tre direzioni…" : ""} />
+          {attesa === "lenta" && (
+            <Button
+              ref={bottoneSalta}
+              type="button"
+              variant="secondary"
+              size="md"
+              onClick={() => {
+                tieniFocus()
+                salta.current?.abort()
+              }}
+            >
+              Usa il catalogo
+            </Button>
           )}
         </div>
-        <fieldset aria-describedby="errore-direzione" className="m-0 min-w-0 border-0 p-0">
-          <legend className="sr-only">Tre direzioni</legend>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3">
-            {elenco.map((dir, i) => (
-              <CartaDirezione
-                key={`${giro}-${i}`}
-                cat={cat}
-                dir={dir}
-                indice={i}
-                scelta={scelta === i}
-                onScegli={() => scegli(i)}
-              />
-            ))}
-          </div>
-        </fieldset>
-        <Errore id="errore-direzione" testo={errore} />
-        <Stato testo={annuncio} />
-        <div className="flex flex-wrap gap-2">
-          <Button type="button" onClick={crea}>
-            Crea moodboard
-            <ArrowRight className="size-3" strokeWidth={1.5} aria-hidden="true" />
-          </Button>
-          <Button type="button" variant="secondary" onClick={altre}>
-            <RefreshCw className="size-3" strokeWidth={1.5} aria-hidden="true" />
-            Altre 3
-          </Button>
-          <Button type="button" variant="secondary" onClick={() => vai("/")}>
-            <ArrowLeft className="size-3" strokeWidth={1.5} aria-hidden="true" />
-            Indietro
-          </Button>
-        </div>
-        <Passi corrente={2} />
-      </Entra>
+        <Stato testo={annuncio} className="sr-only" />
+        <Button
+          type="button"
+          className="w-full justify-between text-2xl md:min-h-[56px] md:w-auto md:min-w-[360px]"
+          aria-disabled={carico}
+          onClick={crea}
+        >
+          Crea moodboard
+          <ArrowRight className="size-3" strokeWidth={1.5} aria-hidden="true" />
+        </Button>
+      </div>
     </section>
   )
 }

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource/archivo/400.css";
 @import "@fontsource/archivo/700.css";
+@import "@fontsource/oswald/700.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -12,8 +13,10 @@
   --drop-shadow-*: initial;
   --blur-*: initial;
   --font-sans: "Archivo", sans-serif;
+  --font-display: "Oswald", "Arial Narrow", Impact, sans-serif;
 
   --color-carta: #E8DFCB;
+  --color-tavola: #F7F5F0;
   --color-carta-2: #DDD2BA;
   --color-grigio-1: #B5A98F;
   --color-grigio-2: #5F574C;
@@ -86,10 +89,11 @@
   body {
     @apply m-0 text-xl leading-normal font-normal;
   }
+  /* Titoli come nel Figma: Oswald 700 maiuscolo, interlinea stretta */
   h1,
   h2,
   h3 {
-    @apply font-bold;
+    @apply font-display font-bold uppercase leading-none;
     overflow-wrap: anywhere;
   }
   h1:focus {
@@ -103,91 +107,21 @@
   }
 }
 
-/* Tavola 16:9. Le coordinate dei pezzi arrivano da variabili in percentuale. */
-@layer components {
-  .tavola-wrap {
-    container-type: inline-size;
-  }
-  .tavola {
-    position: relative;
-    aspect-ratio: 16 / 9;
-  }
-  .tavola-titolo {
-    position: absolute;
-    left: 3.125%;
-    right: 3.125%;
-    top: 3%;
-    font-size: 5cqw;
-    line-height: 1.1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .pezzo {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: var(--w);
-    height: var(--h);
-  }
-  /* campione e testo con le stesse proporzioni del PNG: 170 su 250, il resto al testo */
-  .pezzo.colore .tinta {
-    flex: 0 0 68%;
-  }
-  .pezzo.colore .codice {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    padding-inline: var(--spacing);
-    font-size: max(0.875rem, 1.5625cqw);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 40rem) {
-    .tavola {
-      aspect-ratio: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing);
-      padding: var(--spacing);
-    }
-    .tavola-titolo {
-      position: static;
-      grid-column: 1 / -1;
-      font-size: 1.5rem;
-      white-space: normal;
-    }
-    .pezzo {
-      position: relative;
-      left: auto;
-      top: auto;
-      width: auto;
-      height: auto;
-    }
-    .pezzo.immagine {
-      aspect-ratio: 4 / 3;
-    }
-    .pezzo.immagine:first-of-type {
-      grid-column: 1 / -1;
-    }
-    .pezzo.colore {
-      min-height: calc(var(--spacing) * 12);
-    }
-    .pezzo.colore .tinta {
-      flex: 1;
-      min-height: calc(var(--spacing) * 8);
-    }
-    .pezzo.colore .codice {
-      flex: none;
-      min-height: calc(var(--spacing) * 6);
-      padding-block: calc(var(--spacing) / 2);
-      font-size: 1rem;
-    }
+/* Moduli geometrici in movimento: solo dove Forma riceve `mossa`. */
+.forma-gira {
+  transform-origin: 50px 50px; /* slop-ok: unità del viewBox, non dell'interfaccia */
+  animation: forma-gira 90s linear infinite;
+}
+.forma-spinge {
+  animation: forma-spinge 4s ease-in-out infinite;
+}
+@keyframes forma-gira {
+  to {
+    transform: rotate(360deg);
   }
 }
-
-@media (forced-colors: active) {
-  .punto-fatto {
-    background: CanvasText;
+@keyframes forma-spinge {
+  50% {
+    transform: translateX(6px); /* slop-ok: unità del viewBox, non dell'interfaccia */
   }
 }

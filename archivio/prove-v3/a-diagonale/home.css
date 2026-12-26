@@ -1,0 +1,21 @@
+html,body{height:100%}
+body{overflow:hidden}
+#manifesto{position:fixed;inset:0;width:100%;height:100%;display:block}
+#manifesto text{font-family:"Oswald",sans-serif;font-weight:700;fill:var(--nero);white-space:pre}
+.calma{position:fixed;right:40px;bottom:32px;width:600px}
+.calma h1{font-size:32px;margin-bottom:8px}
+/* spazio riservato: il nome si vede quando il manifesto mostra la parola */
+.calma h1.attesa{clip-path:inset(50%)}
+.calma p{margin:0 0 16px}
+.calma label{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+.riga{display:flex}
+.riga input{height:64px;font-size:24px;border-right:0}
+.riga .btn{min-height:64px;padding:0 40px;font-size:24px}
+.esempi{display:flex;gap:8px;margin-top:8px;align-items:center}
+.esempi span{font-size:16px;color:var(--grigio-2);margin-right:8px}
+.esempi button{min-height:48px;border:0;background:none;padding:0 12px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer;font-size:18px}
+.esempi button:hover{background:var(--nero);color:var(--carta)}
+.ferma{position:fixed;left:16px;top:16px;border-color:var(--carta);color:var(--carta)}
+.ferma:hover,.ferma[aria-pressed=true]{background:var(--carta);color:var(--nero)}
+.ferma:focus-visible{outline-color:var(--carta)}
+@media (max-width:1300px){.calma{width:560px;right:32px;bottom:24px}.calma p{font-size:18px}}

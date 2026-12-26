@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moodset v3: confronto delle prove</title>
+<link rel="stylesheet" href="base/base.css">
+<style>
+body{padding:32px;max-width:1920px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between;margin-bottom:24px}
+h1{font-size:48px}h2{font-size:32px;margin:0}
+p{margin:8px 0 0;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--carta);padding:16px 0;z-index:2;border-bottom:4px solid var(--nero)}
+nav button{font:700 18px "Oswald";text-transform:uppercase;border:2px solid var(--nero);background:var(--carta);min-height:48px;padding:0 24px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--nero);color:var(--carta)}
+section{padding:32px 0;border-bottom:2px solid var(--nero)}
+.testa{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:16px}
+.testa p{margin:0;flex:1 1 30ch}
+a{color:inherit;font-weight:700}
+.foto{display:block;border:2px solid var(--nero)}
+img{display:block;width:100%;height:auto}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:24px}
+figure{margin:0}figcaption{font-size:16px;margin-top:8px}
+</style></head><body>
+<header><div><h1>Confronto delle prove</h1><p>Scegli una vista. Clicca un'immagine per aprire la prova vera: nella home puoi scrivere.</p></div></header>
+<nav aria-label="Vista"></nav><main></main>
+<script>
+const VISTE={home:"Home","home-parola":"Home con parola",direzione:"Direzione",editor:"Editor",tavole:"Tavole PNG"}
+const PROVE=[["prima","Oggi","L'app com'è adesso."],["a-diagonale","A, Diagonale","Un solo angolo, parola gigante in obliquo, cuneo e cerchio."],["b-blocchi","B, Blocchi","Ogni lettera è un blocco, incastrata tra moduli fuori scala."],["c-fotomontaggio","C, Fotomontaggio","Foto in bianco e nero ritagliate dentro il manifesto."]]
+const COMP=[["griglia","Griglia, aperta da subito"],["diagonale","Diagonale, al 1° PNG"],["cuneo","Cuneo, al 2° PNG"],["fascia","Fascia, al 3° PNG"]]
+const nav=document.querySelector("nav"),main=document.querySelector("main")
+function mostra(v){
+  for(const b of nav.children)b.setAttribute("aria-pressed",b.dataset.v===v)
+  main.innerHTML=v==="tavole"
+    ?COMP.map(([c,n])=>`<section><div class="testa"><h2>${n}</h2></div><div class="due">${["calma","energia"].map(p=>`<figure><a href="d-tavole/${c}-${p}.png"><img class="foto" src="d-tavole/${c}-${p}.png" alt="Composizione ${c} per ${p}"></a></figure>`).join("")}</div></section>`).join("")
+    :PROVE.map(([d,n,t])=>{
+      if(d==="prima"&&v==="home-parola")return ""
+      const src=d==="prima"?`prima/${v}-1440.png`:`${d}/${v}.png`
+      return `<section><div class="testa"><h2>${n}</h2><p>${t}</p>${d==="prima"?"":`<a href="${d}/${v}.html">Apri la prova</a>`}</div><a class="foto" href="${d==="prima"?src:`${d}/${v}.html`}"><img src="${src}" alt="${n}: ${VISTE[v]}"></a></section>`}).join("")
+  scrollTo(0,0);location.hash=v
+}
+for(const[v,n]of Object.entries(VISTE)){const b=document.createElement("button");b.type="button";b.dataset.v=v;b.textContent=n;b.onclick=()=>mostra(v);nav.append(b)}
+mostra(VISTE[location.hash.slice(1)]?location.hash.slice(1):"home")
+</script></body></html>

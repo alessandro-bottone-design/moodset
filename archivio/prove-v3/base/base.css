@@ -1,0 +1,13 @@
+@font-face{font-family:"Archivo";font-weight:400;src:url(archivo-latin-400-normal.woff2)}
+@font-face{font-family:"Archivo";font-weight:700;src:url(archivo-latin-700-normal.woff2)}
+@font-face{font-family:"Oswald";font-weight:700;src:url(oswald-latin-700-normal.woff2)}
+@font-face{font-family:"Playfair Display";font-weight:700;src:url(playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:"Space Mono";font-weight:700;src:url(space-mono-latin-700-normal.woff2)}
+:root{--carta:#E8DFCB;--carta-2:#DDD2BA;--grigio-1:#B5A98F;--grigio-2:#5F574C;--grigio-3:#3F3830;--nero:#1A1714;--accento:#BE2419;--tavola:#F7F5F0;--s:8px}
+*{box-sizing:border-box;border-radius:0}
+html{background:var(--carta);color:var(--nero);font:400 20px/1.5 "Archivo",sans-serif}
+body{margin:0}
+h1,h2,h3{font-family:"Oswald","Arial Narrow",Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:1;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--nero);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

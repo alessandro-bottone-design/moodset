@@ -1,6 +1,29 @@
 # MOODSET: verifica finale
 
-> **Questa pagina ha due parti.** Quanto sotto, fino a «Controlli ancora aperti», riguarda la **v1** (file unico `moodset.html`, ora in `archivio/v1-file-singolo/`). In fondo c'è la sezione [Verifiche v2](#verifiche-v2): gli esiti sono dell'11 dicembre 2026 e coprono solo ciò che è stato verificato in modo automatico.
+La parte valida per la versione attuale è **Verifiche v3**. Le sezioni successive riguardano v2 e v1 e restano come storico: descrivono comportamenti che non ci sono più (nessun salvataggio, sblocco dei font, errore simulato).
+
+## Verifiche v3
+
+26 dicembre 2026, prove automatiche di Claude in locale. Non è un test con persone e la v3 non è online.
+
+| Controllo | Esito |
+|---|---|
+| `npm test`, Chromium: desktop 1440×900, zoom 320×256, telefono emulato | **Superato:** 153 test passati. AI e Unsplash sempre simulati |
+| axe, WCAG 2.2 AA, negli stati provati | **Superato:** nessuna violazione, con l'eccezione dichiarata in `tests/tastiera.spec.ts` per i pezzi piccoli della tavola a 320 px |
+| Schermo e PNG a confronto | **Superato:** 24 casi (4 composizioni, parola di 1 e 40 caratteri, foto del catalogo, disegni, Unsplash finte), sotto le soglie del test (meno dell'1,5% di pixel molto diversi) |
+| `tsc -b` e `vite build` | **Superato.** JS iniziale 120 KB gzip, CSS 10 KB, catalogo a parte 101 KB |
+| `npx tsc -p api` | **Superato** |
+| `npm run check:slop` | **Superato:** 75 file, 8 eccezioni `slop-ok` |
+| `npm run lint` | **3 avvisi**, nessun errore (`Forma.tsx` due, `MoodsetContext.tsx` uno) |
+| `ALTRI_BROWSER=1`, Firefox e WebKit (motore di Safari), senza finestra | **Superato:** 252 test passati, 8 saltati (percorsi con Tab, che in Safari dipendono dalle impostazioni di macOS). AI e Unsplash simulati |
+| Gemini e Unsplash veri, in locale | **Parziale:** 5 richieste. 3 riuscite, 2 fallite per errore di Gemini (l'app è passata al catalogo). Dopo è stato aggiunto un nuovo tentativo automatico, provato con errori simulati. «Affina» non è stato provato con l'AI vera |
+| Lettore di schermo | **Da fare** |
+| Telefono vero | **Da fare** (solo emulato) |
+| Gemini e Unsplash veri in produzione, cache di Vercel | **Da fare:** niente è pubblicato |
+| Tempi e peso online | **Da fare** |
+| Test con un altro gruppo, interviste, demo cronometrata | **Non fatti** |
+
+## Storico v1 e v2
 
 **Data:** 7 dicembre 2026 · **Chi:** Claude, con prove automatiche. Non è un test con persone.
 
@@ -150,7 +173,7 @@ I tempi dipendono dalla rete: misurateli dal luogo della demo.
 
 **Non provato:** altri browser, telefono vero, monitor con zoom.
 
-## Controlli ancora aperti
+## Controlli ancora aperti (v1)
 - [ ] Lettore di schermo (VoiceOver o NVDA).
 - [ ] Safari, Firefox, Edge.
 - [ ] Telefono vero, con il tocco.

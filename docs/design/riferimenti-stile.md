@@ -2,7 +2,7 @@
 
 Le immagini e i font raccolti stanno in [archivio/riferimenti-stile](../../archivio/riferimenti-stile/) (prima erano in `stile-visivo/`). **I diritti non sono verificati e nessuna licenza d'uso è concessa.**
 
-**v2 (11 dicembre 2026):** il gruppo ha lasciato la lettura piena del Costruttivismo (rosso, maiuscolo, pattern animati) per una direzione neutra: carta, nero, grigi caldi e un solo accento rosso. Del Costruttivismo restano la griglia rigida e gli angoli vivi. La tabella «Cosa riprende MOODSET» in fondo descrive la v1 e va letta con questa nota.
+**v3 (26 dicembre 2026):** l'interfaccia riprende il Costruttivismo in pieno (rosso in grandi campiture, Oswald maiuscolo, blocchi e moduli geometrici, taglio tra schermate); la tavola e il PNG restano neutri. La tabella «Cosa riprende MOODSET» in fondo descrive la v1. Regole attuali nel [design system](design-system.md).
 
 Fonti controllate il 7 dicembre 2026 con strumenti automatici: **apritele voi** prima di citarle. I collegamenti sono stati cercati dopo la costruzione del tool, per documentare la direzione: non sono la prova di cosa avete guardato allora.
 

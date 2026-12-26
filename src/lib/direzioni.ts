@@ -2,10 +2,20 @@ import { riserva, type Catalogo } from "./catalogo"
 import { composizioni } from "./illustrazioni"
 import { croma, lumRGB, palette, rgbDaHex, type Colore } from "./palette"
 import type { Riconoscimento } from "./ricerca"
+import type { DirezioneAI } from "./tipi-api"
+
+export type DirezioneUnsplash = Omit<DirezioneAI, "palette"> & { tipo: "unsplash"; colori: Colore[] }
 
 export type Direzione =
   | { tipo: "foto"; nome: string; desc: string; foto: number[]; colori: Colore[] }
   | { tipo: "disegni"; nome: string; desc: string; disegni: number[]; colori: Colore[] }
+  | DirezioneUnsplash
+
+export function direzioneUnsplash({ palette, ...dir }: DirezioneAI): DirezioneUnsplash {
+  // iniziale minuscola come i nomi del catalogo: nella tavola si mescolano
+  const colori = palette.map((c) => ({ ...c, nome: c.nome.charAt(0).toLowerCase() + c.nome.slice(1) }))
+  return { ...dir, tipo: "unsplash", colori }
+}
 
 /** Quanti giri di "Altre 3" prima di tornare al primo. */
 export const GIRI = 5

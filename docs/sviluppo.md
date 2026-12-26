@@ -12,44 +12,48 @@ Per lavorare sul codice. Come è fatta l'app: [architettura](architettura.md). C
 | Comando | Cosa fa |
 |---|---|
 | `npm install` | Installa le dipendenze |
-| `npm run dev` | Vite con ricarica automatica |
-| `npm run build` | `tsc -b` e `vite build` in `dist/`. Se i tipi non tornano, la build si ferma |
-| `npm run preview` | Serve `dist/` |
-| `npm run lint` | `oxlint src scripts` (regole in `.oxlintrc.json`: hook di React e solo componenti nei file dei componenti) |
-| `npm run check:slop` | Le regole di stile qui sotto |
-| `npm test` | Test end-to-end Playwright in `tests/` (82 prove: flusso, parole difficili, download e quiz, rotte, `?essenziale`, tastiera, axe WCAG 2.2 AA, stile). Costruisce l'app e la serve con `vite preview` sulla porta 4317; due formati, 1440×900 e 375×812. Con `ALTRI_BROWSER=1 npm test` si aggiungono Firefox e WebKit (`npx playwright install firefox webkit`). Il rapporto è in `playwright-report/` |
+| `npm run dev` | Vite con ricarica automatica e funzioni `api/` (legge `.env.local`) |
+| `npm run build` | `tsc -b` e `vite build` in `dist/` |
+| `npm run preview` | Serve `dist/`, senza funzioni `api/` |
+| `npm run lint` | `oxlint src scripts` (regole in `.oxlintrc.json`) |
+| `npx tsc -p api` | Tipi delle funzioni |
+| `npm run check:slop` | Regole di stile |
+| `npm test` | Playwright in `tests/` |
 
-Prima di consegnare: `npm run build && npm run check:slop && npm run lint && npm test`.
+Prima di consegnare: `npm run build && npx tsc -p api && npm run check:slop && npm run lint && npm test`.
+
+## Test
+
+`npm test` costruisce l'app, la serve con `vite preview` sulla porta 4317 e la prova con Chromium in tre profili: `desktop` (1440×900), `zoom` (320×256, solo rotte e flusso) e `telefono` (375×812 con tocco, solo `telefono.spec.ts`). Il rapporto è in `playwright-report/`.
+
+- `ALTRI_BROWSER=1 npm test` aggiunge Firefox e WebKit (`npx playwright install firefox webkit`).
+- `SENZA_BUILD=1` riusa la build; `PORTA` e `CARTELLA` permettono due esecuzioni insieme.
+- Importate `test` da `tests/aiuti.ts`: fallisce su errori in console e risposte 4xx o 5xx.
+- L'AI non si chiama mai: le richieste a `/api/**` sono intercettate. `tests/aiuti.ts` risponde «chiavi mancanti», così i test usano il catalogo.
 
 ## Regole di stile e `check:slop`
 
-Le regole servono a non far somigliare l'interfaccia a un template generico. Sono scritte come regole verificabili, e `scripts/check-slop.mjs` le controlla su `src/` e su `index.html`. Se trova una violazione esce con errore e stampa `file:riga: motivo`.
+`scripts/check-slop.mjs` controlla `src/` e `index.html` ed esce con errore indicando `file:riga: motivo`. Se la tabella non coincide con lo script, vale lo script.
 
 | Area | Regola |
 |---|---|
-| Spaziature | `--spacing` è 8 px e si usano solo i passi 0, 1, 2, 3, 4, 6, 8, 12 (cioè 0, 8, 16, 24, 32, 48, 64, 96 px). Niente valori frazionari (`p-0.5`), arbitrari (`p-[10px]`) né `px` letterali che non siano multipli di 8. Unica eccezione: bordi e contorni da 1 e 2 px |
-| Colore | Una scala neutra (`carta`, `carta-2`, `grigio-1`, `grigio-2`, `grigio-3`, `nero`) e un solo accento, `accento` (#BE2419). L'accento è per l'azione principale e per lo stato selezionato. Niente gradienti, ombre (`shadow-`, `box-shadow`, `drop-shadow`), `blur`, glow, né esadecimali fuori dai token. Le palette generate per le moodboard sono contenuto dell'utente e non contano |
-| Icone | Solo `lucide-react`, con `strokeWidth={1.5}`. Niente emoji né simboli usati come icona |
-| Tipografia | Un solo font d'interfaccia, Archivo, nei pesi 400 e 700 (`font-normal`, `font-bold`). Niente `uppercase` né `text-transform`. I font sbloccabili del titolo (Oswald, Playfair Display, Space Mono) sono contenuto dell'utente e hanno un solo peso ciascuno |
-| Forma | Raggio 0 e nessuna ombra: lo impone il tema in `styles/index.css` |
+| Spaziature | `--spacing` è 8 px, passi 0, 1, 2, 3, 4, 6, 8, 12. Bordi e contorni: 0, 1, 2, 3, 4, 8, 12, 13, 16 px |
+| Colore | Solo i token: carta, tavola, grigi caldi, nero, rosso. Niente gradienti, ombre, blur, veli |
+| Icone | Solo `lucide-react` con `strokeWidth={1.5}`. Niente emoji o simboli come icone |
+| Tipografia | Pesi 400 e 700. Archivo per il testo, Oswald 700 per titoli e pulsanti, maiuscolo ammesso |
 
-Quando serve un'eccezione motivata, si scrive `// slop-ok: motivo` sulla stessa riga (o in un commento CSS o JSX). Le eccezioni vengono contate: se se ne accumulano, qualcosa non va.
+Eccezioni con `// slop-ok: motivo` sulla stessa riga. Lo script le conta.
 
-Nota: al momento di scrivere questa pagina lo script era ancora in lavorazione. L'elenco esatto dei controlli è quello in cima a `scripts/check-slop.mjs`: **se non coincide con la tabella, vale lo script**.
-
-I token sono in `src/styles/index.css`, nel blocco `@theme`. I valori di colore sono ripetuti in `src/lib/token.ts` per il codice che disegna su canvas: se cambiano, vanno cambiati in entrambi.
+I token sono in `src/styles/index.css` (`@theme`) e ripetuti in `src/lib/token.ts` per il canvas: cambiateli in entrambi.
 
 ## Aggiungere un componente shadcn
 
-La configurazione è in `components.json` (stile `radix-vega`, icone `lucide`, alias `@/components/ui`).
+1. `npx shadcn@latest add <nome>`: il file arriva in `src/components/ui/`.
+2. Togliete ombre, raggi e pesi diversi da 400 e 700; icone solo lucide con `strokeWidth={1.5}`.
+3. Usate i passi della scala e i colori dei token.
+4. `npm run check:slop`, poi provatelo da tastiera.
 
-1. `npx shadcn@latest add <nome>`. Il file arriva in `src/components/ui/`.
-2. Aprirlo e togliere tutto ciò che il progetto vieta: ombre (`shadow-*`), raggi diversi da 0 (`rounded-*`), sfumature, `uppercase`, pesi diversi da 400 e 700 (`font-medium`, `font-semibold`), icone che non vengono da `lucide-react`.
-3. Mettere `strokeWidth={1.5}` alle icone e usare misure della scala (`gap-2`, `p-3`…), non valori arbitrari.
-4. Usare solo colori dei token (`bg-carta`, `border-nero`, `bg-accento`…) o le variabili shadcn già riscritte sui token (`bg-primary`, `text-foreground`…).
-5. `npm run check:slop`, poi provare il componente con la tastiera.
-
-Il tema shadcn è riscritto in `styles/index.css`: `--primary` è l'accento, `--background` è la carta, `--radius` è 0, `--destructive` è nero (l'errore si segnala con icona e grassetto, non con un secondo colore).
+Il tema shadcn è riscritto sui token in `styles/index.css`: `--primary` è il rosso, `--radius` è 0.
 
 ## Rifare il catalogo
 
@@ -77,9 +81,9 @@ Dopo ogni modifica al catalogo: ricontrollare a vista volti e marchi nelle foto 
 
 ## Revisione con impeccable e taste-skill
 
-Le due skill sono in `.claude/skills/` e sono strumenti di revisione, non dipendenze dell'app. Si usano da Claude Code aperto nella radice del progetto, con l'app in esecuzione (`npm run dev`).
+Le due skill sono in `.claude/skills/`: strumenti di revisione, non dipendenze. Si usano da Claude Code con l'app in esecuzione.
 
-- **impeccable**: `/impeccable audit` controlla accessibilità, prestazioni, tema e responsive; `/impeccable critique` dà una critica di design con una griglia di valutazione. Altri comandi (`polish`, `typeset`, `layout`…) sono elencati in `.claude/skills/impeccable/SKILL.md`.
-- **design-taste-frontend** (taste-skill): ha script di controllo in `.claude/skills/design-taste-frontend/scripts/` (`gate.mjs`, `consistency.mjs`, `copy-lint.mjs` e altri). Le immagini di esempio della skill sono in `.gitignore` perché pesano 37 MB: si riscaricano dal repository della skill.
+- **impeccable:** `/impeccable audit` (accessibilità, prestazioni, responsive) e `/impeccable critique` (critica di design).
+- **design-taste-frontend:** script di controllo in `.claude/skills/design-taste-frontend/scripts/`. Le immagini d'esempio (37 MB) sono in `.gitignore`.
 
-Come usarle bene: prima `npm run check:slop`, perché le regole meccaniche le prende lo script; poi la revisione con le skill per quello che uno script non vede (gerarchia, ritmo, testi). Le correzioni proposte vanno comunque lette: alcune suggeriscono ombre, maiuscolo o nuovi colori che le nostre regole vietano.
+Prima `npm run check:slop`, poi le skill per ciò che uno script non vede. Le proposte che violano il [design system](design/design-system.md) si scartano.

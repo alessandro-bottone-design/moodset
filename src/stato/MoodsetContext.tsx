@@ -1,37 +1,57 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react"
-import { useLocation, useNavigate, useSearchParams } from "react-router"
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { useNavigate, useSearchParams } from "react-router"
 import { caricaCatalogo, type Catalogo } from "@/lib/catalogo"
-import { QUIZ_INIZIALE } from "@/lib/quiz"
-import { riconosci } from "@/lib/ricerca"
+import { tavolaNelCatalogo } from "@/lib/condividi"
+import { giornoLocale, QUIZ_INIZIALE } from "@/lib/quiz"
+import { leggiSessione, salvaSessione } from "@/lib/sessione"
+import { avanti, avanza, indietro, STORIA_VUOTA } from "@/lib/storia"
+import { impronta, type Tavola } from "@/lib/tavola"
 import { Contesto, type Stato, type Valore } from "./contesto"
 
 const INIZIALE: Stato = {
+  ...STORIA_VUOTA,
   parola: "",
   ric: null,
+  direzioniAI: [],
   giro: 0,
+  aperta: null,
   scelta: null,
-  tavola: null,
-  sel: { tipo: "colore", i: 0 },
-  completate: 3,
+  sel: { tipo: "immagine", i: 0 },
   scaricate: [],
-  font: "Archivo",
   quiz: QUIZ_INIZIALE,
+  giornoQuiz: "",
+}
+
+function statoIniziale(): Stato {
+  const s: Stato = { ...INIZIALE, ...leggiSessione() }
+  const oggi = giornoLocale()
+  return s.giornoQuiz === oggi ? s : { ...s, quiz: QUIZ_INIZIALE, giornoQuiz: oggi }
+}
+
+/** Il catalogo serve per le direzioni di riserva e per le tavole con le sue foto. */
+const serveCatalogo = (s: Stato) => !!s.ric || !!s.tavola?.immagini.some((m) => m.tipo === "foto")
+
+/** Toglie dalla sessione ciò che il catalogo non sa mostrare (tutto ciò che lo richiede, se non è arrivato). */
+function conCatalogo(s: Stato, cat: Catalogo | null): Stato {
+  const ricBuono = !s.ric || (!!cat && s.ric.temi.every((n) => n < cat.temi.length))
+  const tavolaBuona = !s.tavola || (cat ? tavolaNelCatalogo(cat, s.tavola) : s.tavola.immagini.every((m) => m.tipo !== "foto"))
+  if (ricBuono && tavolaBuona) return s
+  return {
+    ...s,
+    ...(ricBuono ? {} : { ric: null, scelta: null, giro: 0 }),
+    ...(tavolaBuona ? {} : { ...STORIA_VUOTA, aperta: null }),
+  }
 }
 
 export function MoodsetProvider({ children }: { children: ReactNode }) {
-  const [stato, setStato] = useState<Stato>(INIZIALE)
+  const [stato, setStato] = useState<Stato>(statoIniziale)
   const [cat, setCat] = useState<Catalogo | null>(null)
+  const [pronto, setPronto] = useState(() => !serveCatalogo(stato))
   const [fermo, setFermo] = useState(false)
   const [params] = useSearchParams()
-  const location = useLocation()
   const navigate = useNavigate()
   const essenziale = params.has("essenziale")
   const cerca = essenziale ? "?essenziale" : ""
-
-  // il catalogo parte a caricarsi subito, in un file a parte; la prima schermata non lo aspetta
-  useEffect(() => {
-    caricaCatalogo().then(setCat, () => undefined)
-  }, [])
 
   const caricaCat = useCallback(async () => {
     const c = await caricaCatalogo()
@@ -39,20 +59,54 @@ export function MoodsetProvider({ children }: { children: ReactNode }) {
     return c
   }, [])
 
+  /** Lo stato ridotto per un catalogo non arrivato: non si salva, così ricaricando si ritrova il lavoro. */
+  const provvisorio = useRef<Stato | null>(null)
+
+  useEffect(() => {
+    if (pronto) return
+    let attivo = true
+    const riprendi = (c: Catalogo | null) => {
+      if (!attivo) return
+      const ripreso = conCatalogo(stato, c)
+      if (!c) provvisorio.current = ripreso
+      setStato(ripreso)
+      setPronto(true)
+    }
+    caricaCat().then(riprendi, () => riprendi(null))
+    return () => {
+      attivo = false
+    }
+  }, [pronto, stato, caricaCat])
+
+  useEffect(() => {
+    if (stato === provvisorio.current) return
+    const { parola, ric, direzioniAI, giro, scelta, aperta, tavola, sel, scaricate, quiz, giornoQuiz } = stato
+    const salva = () => {
+      annullaAttesa()
+      salvaSessione({ parola, ric, direzioniAI, giro, scelta, aperta, tavola, sel, scaricate, quiz, giornoQuiz })
+    }
+    const attesa = window.setTimeout(salva, 200)
+    // chi ricarica o chiude subito dopo una modifica non la perde; a salvataggio fatto non si riscrive,
+    // per non coprire il lavoro di un'altra scheda
+    window.addEventListener("pagehide", salva)
+    function annullaAttesa() {
+      window.clearTimeout(attesa)
+      window.removeEventListener("pagehide", salva)
+    }
+    return annullaAttesa
+  }, [stato])
+
   const modifica = useCallback((f: (s: Stato) => Stato) => setStato(f), [])
-
-  const avvia = useCallback((parola: string, c: Catalogo) => {
-    setStato((s) =>
-      parola === s.parola && s.ric
-        ? s
-        : { ...s, parola, ric: riconosci(c, parola), giro: 0, scelta: null, tavola: null },
-    )
+  const apriTavola = useCallback((tavola: Tavola, altro: Partial<Stato> = {}) =>
+    setStato((s) => ({ ...s, sel: { tipo: "immagine", i: 0 }, ...altro, ...STORIA_VUOTA, tavola })), [])
+  const cambiaTavola = useCallback((f: (t: Tavola) => Tavola, unione?: string) =>
+    setStato((s) => (s.tavola ? avanza(s, f(s.tavola), unione) : s)), [])
+  const annulla = useCallback(() => setStato(indietro), [])
+  const ripeti = useCallback(() => setStato(avanti), [])
+  const registraPNG = useCallback((t: Tavola) => {
+    const i = impronta(t)
+    setStato((s) => (s.scaricate.includes(i) ? s : { ...s, scaricate: [...s.scaricate, i] }))
   }, [])
-
-  const alternaEssenziale = useCallback(() => {
-    // indirizzo pulito: «?essenziale» e non «?essenziale=»
-    navigate({ pathname: location.pathname, search: essenziale ? "" : "?essenziale" }, { replace: true, state: location.state })
-  }, [navigate, location.pathname, location.state, essenziale])
 
   const vai = useCallback(
     (percorso: string, state?: unknown) => navigate({ pathname: percorso, search: cerca }, { state }),
@@ -61,12 +115,11 @@ export function MoodsetProvider({ children }: { children: ReactNode }) {
 
   const valore = useMemo<Valore>(
     () => ({
-      stato, modifica, cat, caricaCat, avvia, fermo,
+      stato, modifica, apriTavola, cambiaTavola, annulla, ripeti, registraPNG, cat, caricaCat, pronto, fermo,
       alternaFermo: () => setFermo((f) => !f),
-      essenziale, alternaEssenziale, vai, cerca,
+      essenziale, vai, cerca,
     }),
-    [stato, modifica, cat, caricaCat, avvia, fermo, essenziale, alternaEssenziale, vai, cerca],
+    [stato, modifica, apriTavola, cambiaTavola, annulla, ripeti, registraPNG, cat, caricaCat, pronto, fermo, essenziale, vai, cerca],
   )
   return <Contesto.Provider value={valore}>{children}</Contesto.Provider>
 }
-

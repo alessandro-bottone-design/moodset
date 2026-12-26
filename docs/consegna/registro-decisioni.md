@@ -39,6 +39,21 @@ Solo decisioni effettivamente prese. Dove il motivo non è stato scritto, lo seg
 | 11/12 | Font del titolo della tavola: Archivo 700 di default; alla 4ª moodboard si sbloccano Oswald, Playfair Display e Space Mono, un peso ciascuno | Lo sblocco resta un extra stilistico; un solo peso tiene leggero il caricamento | Un font in più per l'interfaccia |
 | 11/12 | Skill di revisione impeccable e taste-skill installate nel progetto (`.claude/skills/`), non come dipendenze dell'app. Le immagini d'esempio di taste-skill sono in `.gitignore` | Strumenti per le revisioni (audit, critica, controllo dei testi) | Installarle a livello utente |
 | 11/12 | Repository: tutto resta versionato, riordinato con `git mv`; nessuna riscrittura della cronologia | Si conserva la storia dei file e del lavoro | Pulire la cronologia |
+| 15/12 | Si torna al linguaggio del Figma, superando la riga dell'11/12 sulla carta stile e sul maiuscolo: pattern costruttivisti animati (fermi in versione essenziale), titoli Oswald 700 maiuscolo, pulsanti rossi Oswald con stati, barra a 3 punti con «sei qui», cornici direzione con «Scelta», badge a 4 punti. `check:slop` non vieta più maiuscolo, Oswald 700 e pattern SVG; restano scala delle spaziature, palette e icone lucide | L'app deve essere fedele al file Figma del gruppo (`AEKp47a4dDin8mtlHSiexH`); la revisione dell'11/12 aveva tolto proprio quel linguaggio | Tenere la direzione neutra |
+| 15/12 | «Salva e condividi» registra nel browser le ultime 10 moodboard salvate con `localStorage`. Il link contiene la copia della tavola e si apre anche su un altro dispositivo | Riaprire le tavole dal proprio browser e condividerle senza account | Aggiungere un database per la cronologia e i link |
+| 26/12 | **v3.** Interfaccia: Costruttivismo spinto con Oswald maiuscolo e rosso in blocchi grandi; Figma come punto di partenza | Le tre schermate e il PNG convincevano poco | Direzione neutra dell'11/12 |
+| 26/12 | Prima di toccare l'app, quattro prove in HTML; scelta la prova B (blocchi) per le schermate e le tavole D per le composizioni | Confrontare strade diverse su pagine vere. Perché proprio B: da completare | Diagonale (A), Fotomontaggio (C) |
+| 26/12 | Home: manifesto che si compone con la parola | Mostrare subito il legame tra parola e immagine | Home con solo campo ed esempi |
+| 26/12 | Tavola e PNG neutri: fondo chiaro, nessuna forma decorativa | L'impatto deve venire dalle foto di chi usa il tool | Decorazioni costruttiviste anche sul PNG |
+| 26/12 | Quattro composizioni da un solo file di geometrie; Griglia aperta, le altre al 1°, 2° e 3° PNG diverso | Una sola impaginazione non bastava; schermo e PNG non possono divergere | Font sbloccati alla 4ª moodboard con contatore che partiva da 3 |
+| 26/12 | I quattro font del titolo sono liberi | Lo sblocco premia ora le composizioni | Tenerli chiusi |
+| 26/12 | «Blocca» e «Rimescola» al posto di «Approva» | Dire cosa fa il comando: il pezzo resta mentre gli altri cambiano | Approva |
+| 26/12 | Editor: tavola e pannello a 3 schede, annulla e ripeti, foto e colori propri, esporta palette | Troppi comandi in vista; il risultato deve uscire anche verso Figma e Adobe | Tutti i comandi insieme |
+| 26/12 | Il lavoro si salva nel browser (sessione, ultime 10 moodboard, foto proprie in IndexedDB). Supera il vincolo «nessun localStorage» | Ricaricare cancellava tutto. **Che il docente accetti: non verificato** | Solo memoria; account e database |
+| 26/12 | Direzioni con Gemini e foto Unsplash tramite due funzioni su Vercel; il catalogo resta come riserva. Superano «nessun backend» e «dati finti» | Rispondere a qualsiasi parola, anche senza chiavi o a limite finito. **Che il docente accetti: non verificato** | Solo catalogo; chiavi nel browser |
+| 26/12 | Prima ricerca in `GET`, conservata 24 ore dalla rete di Vercel | Il limite di Unsplash è di 50 richieste l'ora | Solo `POST` |
+| 26/12 | Al telefono invito e moodboard condivisa in sola lettura; il telefono si riconosce da tocco e schermo piccolo | L'editor non sta in quello spazio; chi ingrandisce al 400% al computer deve poterlo usare | Editor ridotto; soglia sulla sola larghezza |
+| 26/12 | Via dalla vista l'errore simulato e il pulsante «Versione essenziale» (`?essenziale` resta); «Ferma animazioni» diventa un'icona | Erano strumenti di prova o di consegna, non di chi usa il tool | Lasciarli |
 
 ### Librerie scartate (11/12)
 
@@ -48,9 +63,9 @@ Solo decisioni effettivamente prese. Dove il motivo non è stato scritto, lo seg
 | Lenis | Le schermate quasi non scorrono; per lo scorrimento morbido peggiora tastiera e lettori di schermo |
 | React Three Fiber / Three.js | Nessuna funzione nel flusso; aggiunge peso e rischio di slop |
 
-Librerie scelte: React 19, Vite, TypeScript, Tailwind v4, shadcn/ui (Radix), lucide-react (unica libreria di icone), Motion (entrata dei blocchi), React Router 7 (tre rotte, link condivisibili).
+Librerie scelte: React 19, Vite, TypeScript, Tailwind v4, shadcn/ui (Radix), lucide-react (unica libreria di icone), Motion (ingresso delle carte), React Router 7 (tre rotte, link condivisibili), `@google/genai` (direzioni, solo nelle funzioni su Vercel).
 
-Le righe del 7 e 10 dicembre sopra sono decisioni della v1: quelle sul file unico, sulle foto incorporate, sulle animazioni costruttiviste e sui pattern sono state superate dalle righe dell'11/12.
+Le righe del 7 e 10 dicembre sopra sono decisioni della v1: quelle sul file unico, sulle foto incorporate, sulle animazioni costruttiviste e sui pattern sono state superate dalle righe dell'11/12, a loro volta riviste il 15/12 e il 26/12: per la v3 valgono le righe del 26/12.
 
 ## Cosa ha proposto o fatto Claude, e cosa è stato scartato o corretto
 

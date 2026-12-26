@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moodset, nostalgia</title>
+<link rel="stylesheet" href="../base/base.css"><link rel="stylesheet" href="stile.css"><link rel="stylesheet" href="home.css"></head>
+<body>
+<main>
+ <div aria-hidden="true">
+  <div class="m" id="nero" style="background:var(--nero);z-index:0"></div>
+  <div class="m anello" id="anello" style="border:8px solid var(--nero);z-index:1"></div>
+  <div class="rit tondo" id="fa" style="z-index:1"><img alt=""></div>
+  <div class="rit" id="fb" style="z-index:2"><img alt=""></div>
+  <div class="m" id="cuneo" style="background:var(--accento);z-index:3"></div>
+  <div class="m" id="filo" style="background:var(--nero);z-index:3"></div>
+  <div class="m" id="fascia" style="background:var(--accento);z-index:3"></div>
+  <div class="riga m" id="r1"></div><div class="riga m" id="r2"></div>
+  <div class="rit tondo" id="fc" style="z-index:5"><img alt=""></div>
+  <div class="m anello" id="disco" style="background:var(--nero);z-index:6"></div>
+ </div>
+ <p class="sr" aria-live="polite" id="vivo"></p>
+ <div class="pannello">
+  <h1 class="marchio">Moodset</h1>
+  <p class="frase">Scrivi una parola<br>o un'emozione.<br>Ti propongo 3 direzioni.</p>
+  <form>
+   <label for="parola">Parola o emozione</label>
+   <div class="campo"><input type="text" id="parola" maxlength="40" autocomplete="off" value="nostalgia"><button class="primario" type="submit">Cerca</button></div>
+  </form>
+  <div class="esempi" role="group" aria-label="Esempi"><button type="button">calma</button><button type="button">energia</button><button type="button">nostalgia</button><button type="button">lusso</button></div>
+ </div>
+ <button type="button" id="ferma" aria-pressed="false" aria-label="Ferma animazioni" title="Ferma animazioni"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+</main>
+<script src="home.js"></script>
+</body></html>

@@ -1,0 +1,161 @@
+/* Tavola 16:9: le geometrie arrivano da data/composizioni.json. */
+.tavola {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--color-tavola);
+  color: var(--color-nero);
+}
+.tavola .piano {
+  position: absolute;
+  inset: 0;
+}
+.tavola .pezzo,
+.tavola .campo,
+.miniatura .campo {
+  position: absolute;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.tavola .pezzo {
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+}
+.tavola button.pezzo {
+  cursor: pointer;
+}
+/* il contorno nativo sparirebbe con il clip-path: lo disegna l'SVG dentro il pezzo */
+.tavola button.pezzo:focus-visible {
+  outline: none;
+  z-index: 2;
+}
+.tavola .pezzo.colore[aria-pressed="true"] {
+  z-index: 1;
+}
+.tavola .testi {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--color-nero);
+  letter-spacing: normal;
+  text-rendering: geometricPrecision;
+}
+.tavola .testi a {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.tavola .testi a:hover {
+  text-decoration: underline;
+}
+
+/* Contorni di selezione e focus. Con non-scaling-stroke gli spessori sono pixel dello schermo. */
+.segni {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.segni * {
+  vector-effect: non-scaling-stroke;
+}
+.segni .sel-accento,
+.segni .sel-carta,
+.segni .fuoco-nero,
+.segni .fuoco-carta {
+  display: none;
+}
+.segni .sel-accento {
+  stroke: var(--color-accento);
+}
+.segni .sel-carta {
+  stroke: var(--color-tavola);
+}
+.segni .fuoco-nero {
+  stroke: var(--color-nero);
+}
+.segni .fuoco-carta {
+  stroke: var(--color-carta);
+}
+[aria-pressed="true"] > .segni :is(.sel-accento, .sel-carta),
+button:focus-visible > .segni :is(.fuoco-nero, .fuoco-carta) {
+  display: inline;
+}
+/* foto: la metà esterna del tratto è ritagliata via, resta il bordo interno.
+   Da fuori: accento 4, tavola 2, accento 2; focus: carta 2, nero 5 */
+.immagine .sel-accento.largo { stroke-width: 16; }
+.immagine .sel-carta { stroke-width: 12; }
+.immagine .sel-accento.stretto { stroke-width: 8; }
+.immagine .fuoco-nero { stroke-width: 14; }
+.immagine .fuoco-carta { stroke-width: 4; }
+/* focus su un pezzo già selezionato: più all'interno della selezione */
+.immagine[aria-pressed="true"] .fuoco-nero { stroke-width: 28; }
+.immagine[aria-pressed="true"] .fuoco-carta { stroke-width: 20; }
+/* colori: il campione copre la metà interna, il contorno resta fuori */
+.colore .sel-accento { stroke-width: 10; }
+.colore .sel-carta { stroke-width: 4; }
+.colore .fuoco-nero { stroke-width: 10; }
+.colore .fuoco-carta { stroke-width: 4; }
+.colore[aria-pressed="true"] .fuoco-nero { stroke-width: 18; }
+.colore[aria-pressed="true"] .fuoco-carta { stroke-width: 14; }
+
+.tavola .lucchetto {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--color-nero);
+  color: var(--color-carta);
+  pointer-events: none;
+}
+
+@container (max-width: 30rem) {
+  .lucchetto {
+    scale: 0.66;
+    transform-origin: 0 0;
+  }
+}
+
+/* Montaggio di una tavola nuova: 320ms per pezzo, scalati di 40ms, quando il taglio sta uscendo. */
+.tavola .monta {
+  animation: tavola-monta 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(200ms + var(--ordine) * 40ms);
+}
+@keyframes tavola-monta {
+  from {
+    opacity: 0;
+    translate: var(--dx, 0) var(--dy, 0);
+    scale: var(--zoom, 1);
+  }
+}
+/* cambio di foto e di composizione: solo una dissolvenza breve */
+.tavola .dissolvi {
+  animation: tavola-dissolvi 200ms ease-out backwards;
+}
+@keyframes tavola-dissolvi {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .segni .sel-accento {
+    stroke: Highlight;
+  }
+  .segni .fuoco-nero {
+    stroke: CanvasText;
+  }
+}

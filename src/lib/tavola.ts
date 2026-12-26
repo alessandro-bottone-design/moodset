@@ -3,30 +3,32 @@ import type { Direzione } from "./direzioni"
 import { caso, coloriInventati, seme, SOGGETTI } from "./illustrazioni"
 import { dist, hex, nomeColore, palette, rgbDaHex, type Colore } from "./palette"
 import type { Riconoscimento } from "./ricerca"
-
-/* Coordinate su base 1920×1080, usate da anteprima e PNG. */
-export const IMG: [number, number, number, number][] = [
-  [60, 180, 760, 600], [840, 180, 500, 290], [1360, 180, 500, 290],
-  [840, 490, 500, 290], [1360, 490, 500, 290],
-]
-/** Ogni colore: campione alto `ALTEZZA_CAMPIONE`, poi codice e nome nello spazio che resta. */
-export const ALTEZZA_CAMPIONE = 170
-export const COL: [number, number, number, number][] = [0, 1, 2, 3, 4].map((i) => [60 + i * 364, 800, 344, 250])
+import type { DirezioneAI, FotoUnsplash } from "./tipi-api"
+import type { FontTitolo } from "./font"
+import type { IdComposizione } from "./composizioni"
 
 export interface ColoreTavola extends Colore {
-  ok: boolean
+  bloccato: boolean
   giri: number
 }
 export type ImmagineTavola =
-  | { tipo: "foto"; n: number; ok: boolean }
-  | { tipo: "disegno"; s: number; giro: number; ok: boolean }
+  | { tipo: "foto"; n: number; bloccato: boolean }
+  | { tipo: "disegno"; s: number; giro: number; bloccato: boolean }
+  | { tipo: "unsplash"; foto: FotoUnsplash; bloccato: boolean }
+  /** Foto dell'utente: il file sta solo nel suo browser (lib/foto-mie.ts), qui c'è l'id. */
+  | { tipo: "mia"; id: string; nome: string; colore: string; bloccato: boolean }
+  /** Posto di una foto personale in una tavola condivisa: solo un campo di colore. */
+  | { tipo: "vuota"; colore: string; bloccato: boolean }
 
 export interface Tavola {
   chiave: string
   parola: string
   dir: string
+  composizione: IdComposizione
+  font: FontTitolo
   colori: ColoreTavola[]
   immagini: ImmagineTavola[]
+  unsplash?: Pick<DirezioneAI, "desc" | "query" | "perche" | "riserva">
 }
 
 export interface Selezione {
@@ -34,16 +36,46 @@ export interface Selezione {
   i: number
 }
 
-export function nuovaTavola(parola: string, dir: Direzione): Tavola {
-  return {
+export function nuovaTavola(parola: string, dir: Direzione, composizione: IdComposizione = "griglia"): Tavola {
+  const comuni = {
     chiave: parola + "/" + dir.nome,
     parola,
     dir: dir.nome,
-    colori: dir.colori.map((c) => ({ ...c, ok: false, giri: 0 })),
+    composizione,
+    font: dir.tipo === "unsplash" ? dir.font : ("Archivo" as const),
+    colori: dir.colori.map((c) => ({ ...c, bloccato: false, giri: 0 })),
+  }
+  if (dir.tipo === "unsplash") {
+    const { desc, query, perche, riserva } = dir
+    return {
+      ...comuni,
+      chiave: JSON.stringify([parola, dir.nome, dir.foto.map((f) => f.id)]),
+      immagini: dir.foto.map((foto) => ({ tipo: "unsplash", foto, bloccato: false })),
+      unsplash: { desc, query, perche, riserva },
+    }
+  }
+  return {
+    ...comuni,
     immagini:
       dir.tipo === "foto"
-        ? dir.foto.map((n) => ({ tipo: "foto" as const, n, ok: false }))
-        : dir.disegni.map((s, i) => ({ tipo: "disegno" as const, s, giro: i, ok: false })),
+        ? dir.foto.map((n) => ({ tipo: "foto" as const, n, bloccato: false }))
+        : dir.disegni.map((s, i) => ({ tipo: "disegno" as const, s, giro: i, bloccato: false })),
+  }
+}
+
+export const fotoUnsplashTavola = (t: Tavola) =>
+  t.immagini.flatMap((m) => (m.tipo === "unsplash" ? [m.foto] : []))
+
+export function direzioneAttuale(t: Tavola): DirezioneAI {
+  return {
+    desc: t.unsplash?.desc ?? t.dir,
+    query: t.unsplash?.query ?? t.parola,
+    perche: t.unsplash?.perche ?? "",
+    riserva: t.unsplash?.riserva ?? [],
+    nome: t.dir,
+    palette: t.colori.map(({ hex, nome }) => ({ hex, nome })),
+    font: t.font,
+    foto: fotoUnsplashTavola(t),
   }
 }
 
@@ -53,27 +85,47 @@ export const tinte = (t: Tavola, giro: number) => t.colori.map((_, i, a) => a[(i
 export const fotoTavola = (t: Tavola) =>
   t.immagini.flatMap((m) => (m.tipo === "foto" ? [m.n] : []))
 
-export const nomeImmagine = (cat: Catalogo, m: ImmagineTavola) =>
-  m.tipo === "foto" ? altFoto(cat, m.n) : "disegno, " + SOGGETTI[m.s]
+export function nomeImmagine(cat: Catalogo | null, m: ImmagineTavola) {
+  if (m.tipo === "unsplash") return m.foto.alt || "Foto di " + m.foto.autore
+  if (m.tipo === "foto") return cat ? altFoto(cat, m.n) : "Foto di riserva"
+  if (m.tipo === "mia") return "La tua foto, " + m.nome
+  if (m.tipo === "vuota") return "Posto di una foto personale"
+  return "disegno, " + SOGGETTI[m.s]
+}
 
 export const elementoDi = (t: Tavola, sel: Selezione) =>
   sel.tipo === "colore" ? t.colori[sel.i] : t.immagini[sel.i]
 
-export const quantiApprovati = (t: Tavola) =>
-  [...t.colori, ...t.immagini].filter((e) => e.ok).length
+const cambiaVoce = <T,>(elenco: T[], i: number, nuova: T) => elenco.map((v, k) => (k === i ? nuova : v))
 
-export function conApprovazione(t: Tavola, sel: Selezione): Tavola {
-  const ok = !elementoDi(t, sel).ok
+export function conBlocco(t: Tavola, sel: Selezione): Tavola {
+  const bloccato = !elementoDi(t, sel).bloccato
   return sel.tipo === "colore"
-    ? { ...t, colori: t.colori.map((c, i) => (i === sel.i ? { ...c, ok } : c)) }
-    : { ...t, immagini: t.immagini.map((m, i) => (i === sel.i ? { ...m, ok } : m)) }
+    ? { ...t, colori: cambiaVoce(t.colori, sel.i, { ...t.colori[sel.i], bloccato }) }
+    : { ...t, immagini: cambiaVoce(t.immagini, sel.i, { ...t.immagini[sel.i], bloccato }) }
 }
 
-/** I colori non approvati seguono le nuove foto. */
+/** Colore scelto a mano. `esadecimale` va già controllato (#RRGGBB). */
+export function conColore(t: Tavola, i: number, esadecimale: string): Tavola {
+  const c = { ...t.colori[i], hex: esadecimale, nome: nomeColore(rgbDaHex(esadecimale)) }
+  return { ...t, colori: cambiaVoce(t.colori, i, c) }
+}
+
+export const conImmagine = (t: Tavola, i: number, m: ImmagineTavola): Tavola =>
+  ({ ...t, immagini: cambiaVoce(t.immagini, i, m) })
+
+/** Ciò che si vede nel PNG, in una stringa: due tavole uguali hanno la stessa impronta. */
+export const impronta = (t: Tavola) =>
+  seme(JSON.stringify([
+    t.parola, t.dir, t.composizione, t.font, t.colori.map((c) => c.hex),
+    t.immagini.map((m) => m.tipo === "unsplash" ? m.foto.id : m.tipo === "foto" ? m.n : m.tipo === "mia" ? m.id : m.tipo === "disegno" ? [m.s, m.giro] : m.colore),
+  ])).toString(36)
+
+/** I colori non bloccati seguono le nuove foto. */
 function ricalcolaColori(cat: Catalogo, t: Tavola): Tavola {
-  const fissi = t.colori.filter((c) => c.ok).map((c) => c.hex)
+  const fissi = t.colori.filter((c) => c.bloccato).map((c) => c.hex)
   const nuovi = palette(cat, fotoTavola(t), fissi)
-  return { ...t, colori: t.colori.map((c) => (c.ok ? c : { ...c, ...(nuovi.shift() as Colore) })) }
+  return { ...t, colori: t.colori.map((c) => (c.bloccato ? c : { ...c, ...(nuovi.shift() as Colore) })) }
 }
 
 function altraFoto(cat: Catalogo, ric: Riconoscimento, t: Tavola, n: number): number {
@@ -88,12 +140,16 @@ function altraFoto(cat: Catalogo, ric: Riconoscimento, t: Tavola, n: number): nu
   return pool.find((p) => !usate.has(p)) ?? n
 }
 
-function altroColore(cat: Catalogo, ric: Riconoscimento, t: Tavola, parola: string, giri: number) {
+function altroColore(cat: Catalogo | null, ric: Riconoscimento | null, t: Tavola, giri: number) {
   const usati = t.colori.map((c) => rgbDaHex(c.hex))
-  const candidati: number[][] =
-    ric.tipo === "libera"
-      ? [1, 2, 3].flatMap((k) => coloriInventati(caso(seme(parola + "+" + k))).map((c) => rgbDaHex(c.hex)))
-      : coloriFoto(cat, fotoTavola(t)).concat(coloriFoto(cat, riserva(cat, ric.temi)))
+  let candidati: number[][]
+  if (t.unsplash) {
+    candidati = [...fotoUnsplashTavola(t), ...t.unsplash.riserva].map((f) => rgbDaHex(f.colore))
+  } else if (cat && ric && ric.tipo !== "libera") {
+    candidati = coloriFoto(cat, fotoTavola(t)).concat(coloriFoto(cat, riserva(cat, ric.temi)))
+  } else {
+    candidati = [1, 2, 3].flatMap((k) => coloriInventati(caso(seme(t.parola + "+" + k))).map((c) => rgbDaHex(c.hex)))
+  }
   const nuovi = candidati.filter((c) => usati.every((u) => dist(c, u) > 2500))
   if (!nuovi.length) return null
   return nuovi[giri % nuovi.length]
@@ -101,16 +157,16 @@ function altroColore(cat: Catalogo, ric: Riconoscimento, t: Tavola, parola: stri
 
 /** Cambia il pezzo selezionato. Restituisce la nuova tavola e il messaggio di esito. */
 export function cambiaPezzo(
-  cat: Catalogo,
-  ric: Riconoscimento,
+  cat: Catalogo | null,
+  ric: Riconoscimento | null,
   t: Tavola,
   sel: Selezione,
 ): { tavola: Tavola; esito: string } {
   const el = elementoDi(t, sel)
-  if (el.ok) return { tavola: t, esito: "È approvato: togli l'approvazione per cambiarlo." }
+  if (el.bloccato) return { tavola: t, esito: "È bloccato: sbloccalo per cambiarlo." }
   if (sel.tipo === "colore") {
     const c = (el as ColoreTavola)
-    const nuovo = altroColore(cat, ric, t, t.parola, c.giri)
+    const nuovo = altroColore(cat, ric, t, c.giri)
     if (!nuovo) return { tavola: t, esito: "Non ho altri colori abbastanza diversi." }
     const fatto = { ...c, hex: hex(nuovo), nome: nomeColore(nuovo), giri: c.giri + 1 }
     return {
@@ -119,6 +175,20 @@ export function cambiaPezzo(
     }
   }
   const m = el as ImmagineTavola
+  if (t.unsplash && m.tipo !== "foto" && m.tipo !== "disegno") {
+    const usate = new Set(fotoUnsplashTavola(t).map((f) => f.id))
+    const foto = t.unsplash.riserva.find((f) => !usate.has(f.id))
+    if (!foto) return { tavola: t, esito: "Non ci sono altre foto di riserva. Puoi affinare la moodboard." }
+    return {
+      tavola: {
+        ...t,
+        immagini: cambiaVoce<ImmagineTavola>(t.immagini, sel.i, { tipo: "unsplash", foto, bloccato: false }),
+        // la foto tolta torna in fondo alla riserva: cambiando ancora non si resta senza
+        unsplash: { ...t.unsplash, riserva: [...t.unsplash.riserva.filter((f) => f.id !== foto.id), ...(m.tipo === "unsplash" ? [m.foto] : [])] },
+      },
+      esito: `Nuova foto: ${foto.alt || foto.autore}.`,
+    }
+  }
   if (m.tipo === "disegno") {
     const usati = new Set(t.immagini.flatMap((x) => (x.tipo === "disegno" ? [x.s] : [])))
     let s = m.s
@@ -130,13 +200,42 @@ export function cambiaPezzo(
       esito: `Nuova immagine: ${nomeImmagine(cat, nuovo)}.`,
     }
   }
-  const n = altraFoto(cat, ric, t, m.n)
+  if (ric?.tipo === "libera" && (m.tipo === "mia" || m.tipo === "vuota")) {
+    const usati = new Set(t.immagini.flatMap((x) => (x.tipo === "disegno" ? [x.s] : [])))
+    const s = SOGGETTI.findIndex((_, k) => !usati.has(k))
+    const nuovo: ImmagineTavola = { tipo: "disegno", s, giro: sel.i, bloccato: false }
+    return { tavola: conImmagine(t, sel.i, nuovo), esito: `Nuova immagine: ${nomeImmagine(cat, nuovo)}.` }
+  }
+  if (!cat || !ric || m.tipo === "unsplash") return { tavola: t, esito: "Foto di riserva non disponibili." }
+  const n = altraFoto(cat, ric, t, m.tipo === "foto" ? m.n : -1)
   const cambiata: Tavola = {
     ...t,
-    immagini: t.immagini.map((x, i) => (i === sel.i ? { ...m, n } : x)),
+    immagini: cambiaVoce<ImmagineTavola>(t.immagini, sel.i, { tipo: "foto", n, bloccato: false }),
   }
   return {
     tavola: ricalcolaColori(cat, cambiata),
-    esito: `Nuova foto: ${altFoto(cat, n)}. Colori non approvati aggiornati.`,
+    esito: `Nuova foto: ${altFoto(cat, n)}. Colori non bloccati aggiornati.`,
+  }
+}
+
+/** Cambia insieme tutte le foto e i colori non bloccati. Le foto personali restano. */
+export function rimescola(cat: Catalogo | null, ric: Riconoscimento | null, t: Tavola): { tavola: Tavola; esito: string } {
+  let nuova = t
+  t.immagini.forEach((m, i) => {
+    if (!m.bloccato && m.tipo !== "mia") nuova = cambiaPezzo(cat, ric, nuova, { tipo: "immagine", i }).tavola
+  })
+  nuova.colori.forEach((c, i) => {
+    if (!c.bloccato) nuova = cambiaPezzo(cat, ric, nuova, { tipo: "colore", i }).tavola
+  })
+  return { tavola: nuova, esito: nuova === t ? "Non c'è niente da rimescolare: sblocca almeno un pezzo." : "Ho rimescolato i pezzi non bloccati." }
+}
+
+/** Dopo «Affina»: la nuova proposta, tenendo composizione, pezzi bloccati e foto personali. */
+export function conAffinata(t: Tavola, dir: Direzione): Tavola {
+  const nuova = nuovaTavola(t.parola, dir, t.composizione)
+  return {
+    ...nuova,
+    colori: nuova.colori.map((c, i) => (t.colori[i].bloccato ? t.colori[i] : c)),
+    immagini: nuova.immagini.map((m, i) => (t.immagini[i].bloccato || t.immagini[i].tipo === "mia" ? t.immagini[i] : m)),
   }
 }

@@ -1,0 +1,155 @@
+/* Home della prova B: il manifesto in alto, la fascia dei comandi in basso. */
+.manifesto {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-nero);
+  direction: ltr;
+}
+.manifesto-blocco {
+  position: absolute;
+  overflow: hidden;
+  contain: strict;
+}
+/* le lettere passano sopra ai moduli che si spostano */
+.manifesto-lettera {
+  z-index: 1;
+}
+.manifesto-sopra {
+  z-index: 2;
+}
+.manifesto-glifo {
+  position: absolute;
+  overflow: visible;
+}
+.manifesto text {
+  font-family: var(--font-display);
+  font-size: 1000px; /* slop-ok: unità del viewBox, non dell'interfaccia */
+  font-weight: 700;
+}
+.manifesto-mosso .manifesto-blocco,
+.manifesto-mosso .manifesto-glifo {
+  transition-property: left, top, width, height;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+/* mentre si scrive i blocchi scattano; all'apertura e in attesa si prendono il loro tempo */
+:is(.manifesto-apre, .manifesto-attesa) :is(.manifesto-blocco, .manifesto-glifo) {
+  transition-duration: 0.4s;
+}
+@starting-style {
+  .manifesto-apre .manifesto-blocco {
+    width: 0 !important;
+  }
+}
+
+.home {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.home-scena {
+  flex: none;
+  height: 40dvh;
+  min-height: 240px;
+}
+.home-piede {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 8px solid var(--color-nero);
+}
+.home-marca,
+.home-form,
+.home-salvate {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.home-salvate {
+  border-top: 8px solid var(--color-nero);
+}
+.home-ferma {
+  align-self: end;
+  justify-self: end;
+  margin: 0 8px 8px;
+}
+.home-tutte {
+  position: fixed;
+  inset: auto 16px 16px auto;
+  width: min(100% - 32px, 640px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: 0;
+  padding: 24px;
+  border: 8px solid var(--color-nero);
+  background: var(--color-carta);
+  color: var(--color-nero);
+}
+@media (min-width: 1024px) {
+  .home-scena {
+    height: 480px;
+  }
+  .home-piede {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 64px;
+  }
+  .home-piede[data-salvate] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 336px 64px;
+  }
+  .home-marca {
+    padding: 24px 32px;
+    border-right: 8px solid var(--color-nero);
+  }
+  .home-form {
+    justify-content: flex-start;
+    padding: 24px 32px 0;
+  }
+  .home-salvate {
+    padding: 8px 16px;
+    border-top: 0;
+    border-left: 8px solid var(--color-nero);
+  }
+}
+@media (min-width: 1024px) and (min-height: 720px) {
+  .home {
+    height: 100dvh;
+  }
+  .home-scena {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .home-piede {
+    flex: none;
+    grid-template-rows: minmax(0, 1fr);
+    height: 224px;
+  }
+}
+
+/* Taglio diagonale fra una schermata e l'altra: sopra a tutto, ma non ferma clic né focus. */
+.passaggio {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+.passaggio > div {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* la pendenza sposta i bordi di 14,3dvh: 16 bastano a coprire gli angoli */
+  left: -16dvh;
+  width: calc(100% + 32dvh);
+  transform: skewX(-16deg);
+  animation: passaggio 0.38s cubic-bezier(0.4, 0, 0.3, 1) forwards;
+}
+.passaggio > div:first-child {
+  animation-delay: 0.07s;
+}
+@keyframes passaggio {
+  to {
+    transform: translateX(100%) skewX(-16deg);
+  }
+}

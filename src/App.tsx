@@ -1,21 +1,43 @@
-import { Route, Routes } from "react-router"
+import { lazy, Suspense } from "react"
+import { Route, Routes, useLocation, useSearchParams } from "react-router"
 import Impianto from "@/components/Impianto"
+import { useTelefono } from "@/lib/telefono"
 import Parola from "@/routes/Parola"
-import Direzione from "@/routes/Direzione"
-import Moodboard from "@/routes/Moodboard"
 import { MoodsetProvider } from "@/stato/MoodsetContext"
 
+const Direzione = lazy(() => import("@/routes/Direzione"))
+const Moodboard = lazy(() => import("@/routes/Moodboard"))
+const InvitoTelefono = lazy(() => import("@/components/telefono/InvitoTelefono"))
+const VistaCondivisa = lazy(() => import("@/components/telefono/VistaCondivisa"))
+
+/** Al telefono niente editor e niente MoodsetProvider: la sessione salvata non si tocca. */
+function Telefono() {
+  const { pathname } = useLocation()
+  const [params] = useSearchParams()
+  const codice = params.get("m")
+  return pathname === "/moodboard" && codice !== null ? <VistaCondivisa key={codice} codice={codice} /> : <InvitoTelefono />
+}
+
 export default function App() {
+  if (useTelefono()) {
+    return (
+      <Suspense>
+        <Telefono />
+      </Suspense>
+    )
+  }
   return (
     <MoodsetProvider>
-      <Routes>
-        <Route element={<Impianto />}>
-          <Route path="/" element={<Parola />} />
-          <Route path="/direzione" element={<Direzione />} />
-          <Route path="/moodboard" element={<Moodboard />} />
-          <Route path="*" element={<Parola />} />
-        </Route>
-      </Routes>
+      <Suspense>
+        <Routes>
+          <Route element={<Impianto />}>
+            <Route path="/" element={<Parola />} />
+            <Route path="/direzione" element={<Direzione />} />
+            <Route path="/moodboard" element={<Moodboard />} />
+            <Route path="*" element={<Parola />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </MoodsetProvider>
   )
 }

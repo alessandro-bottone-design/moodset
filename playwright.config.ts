@@ -1,11 +1,13 @@
 import { defineConfig, devices } from "@playwright/test"
 
-const PORTA = 4317
+// Per due esecuzioni insieme: PORTA=4318 CARTELLA=/altra/cartella. SENZA_BUILD=1 riusa la build già pronta.
+const PORTA = Number(process.env.PORTA ?? 4317)
+const CARTELLA = process.env.CARTELLA ?? "dist"
 // ALTRI_BROWSER=1 npm test aggiunge Firefox e WebKit (vanno installati: npx playwright install firefox webkit)
 const altri = process.env.ALTRI_BROWSER
   ? [
-      { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1440, height: 900 } } },
-      { name: "webkit", use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 } } },
+      { name: "firefox", testIgnore: /telefono/, use: { ...devices["Desktop Firefox"], viewport: { width: 1440, height: 900 } } },
+      { name: "webkit", testIgnore: /telefono/, use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 } } },
     ]
   : []
 
@@ -22,21 +24,20 @@ export default defineConfig({
     acceptDownloads: true,
   },
   webServer: {
-    command: `npm run build && npm run preview -- --port ${PORTA} --strictPort`,
+    command: `${process.env.SENZA_BUILD ? "" : `npm run build -- --outDir ${CARTELLA} --emptyOutDir && `}npm run preview -- --outDir ${CARTELLA} --port ${PORTA} --strictPort --bypass-lock`,
     url: `http://localhost:${PORTA}`,
     reuseExistingServer: false,
     timeout: 180_000,
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    // al telefono il tool non si apre: i suoi test sono solo in telefono.spec.ts
+    { name: "desktop", testIgnore: /telefono/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    // un computer con la pagina ingrandita: 1280 px al 400%
+    { name: "zoom", testMatch: /rotte|flusso/, use: { ...devices["Desktop Chrome"], viewport: { width: 320, height: 256 } } },
     {
-      name: "mobile",
-      use: {
-        ...devices["Desktop Chrome"],
-        viewport: { width: 375, height: 812 },
-        isMobile: true,
-        hasTouch: true,
-      },
+      name: "telefono",
+      testMatch: /telefono/,
+      use: { ...devices["Desktop Chrome"], viewport: { width: 375, height: 812 }, screen: { width: 375, height: 812 }, isMobile: true, hasTouch: true },
     },
     ...altri,
   ],

@@ -2,17 +2,17 @@
 
 > **Documento di progettazione, precedente al prototipo.** Testi e comportamenti attuali sono nel [design system](../design/design-system.md); com'è fatta l'app oggi è in [architettura](../architettura.md).
 
-## Rotte e differenze nella v2 (11 dicembre 2026)
+## Il flusso nella v3 (26 dicembre 2026)
 
-Il flusso è rimasto lo stesso. Ogni schermata è una rotta, quindi ha un indirizzo.
+| Schermata | Rotta | Cosa si fa | Stati principali |
+|---|---|---|---|
+| 1 Parola | `/` | Scrivere una parola o scegliere un esempio; riprendere o riaprire una moodboard | Campo vuoto, attesa, «Usa il catalogo» dopo 6 secondi |
+| 2 Direzione | `/direzione` | Scegliere una di tre carte, «Altre 3», «Crea moodboard» | Nessuna scelta, attesa, riserva dal catalogo |
+| 3 Moodboard | `/moodboard` | Bloccare, cambiare, rimescolare, comporre, affinare, esportare, condividere | Composizione chiusa, download fallito con «Riprova», link rovinato |
 
-| Schermata | Rotta | Differenze dal progetto qui sotto |
-|---|---|---|
-| 1 Parola | `/` | Titolo «Moodset»; pulsante «Cerca» (non «Cerca 3 direzioni →»); la Sfida e gli sblocchi non sono più qui ma nella schermata 3 |
-| 2 Direzione | `/direzione` | Titolo «Scegli la direzione»; pulsanti «Crea moodboard», «Altre 3» e «Indietro»; «✓ Scelta» è un segno con icona |
-| 3 Moodboard | `/moodboard` | Il pannello a destra raccoglie sblocchi e Sfida del giorno; il pulsante è «Scarica PNG»; «Cambia direzione» e «Nuova parola» al posto di «Nuova moodboard» |
+Al telefono: invito al computer, oppure la moodboard condivisa in sola lettura. Testi nel [design system](../design/design-system.md).
 
-Aprire `/direzione` o `/moodboard` senza aver fatto il percorso rimanda a `/`, perché lo stato è solo in memoria. Il parametro `?essenziale` si conserva nel passaggio da una rotta all'altra. Testi, etichette in maiuscolo («PASSO 1 DI 3»), frecce e segni testuali citati sotto sono quelli della bozza: nella v2 niente maiuscolo e le icone sono di `lucide-react`. Il frame Figma resta il riferimento della bozza, non del codice.
+**Tutto ciò che segue è la bozza del 7 dicembre**, superata: testi, pulsanti «Approva», sblocco dei font, contatore da 3 e frame Figma.
 
 Base grafica: schermata Figma "Schermata 1 Parola" (header geometrico, corpo "Adattata", linguette a destra).
 File: https://www.figma.com/design/AEKp47a4dDin8mtlHSiexH

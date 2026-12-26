@@ -1,12 +1,20 @@
 # Moodset
 
-Da una parola o un'emozione a una moodboard: tre direzioni da confrontare, cinque immagini, cinque colori e un PNG 1920×1080. Progetto universitario di UI/UX, percorso Creative utility. Testi e interfaccia in italiano.
+Da una parola o un'emozione a una moodboard: tre direzioni da confrontare, cinque immagini, cinque colori, quattro composizioni e un PNG 1920×1080. Progetto universitario di UI/UX, percorso Creative utility. Testi e interfaccia in italiano.
 
-- **App:** https://moodset-prototipo.vercel.app (dopo il deploy della v2; vedi [deploy](docs/deploy.md))
+- **App online:** https://moodset-prototipo.vercel.app. Mostra ancora la **v2**: la v3 descritta qui non è pubblicata (vedi [deploy](docs/deploy.md)).
 - **Repository:** https://github.com/alessandro-bottone-design/moodset
-- **Versione essenziale:** aggiungete `?essenziale` all'indirizzo, oppure usate il pulsante «Versione essenziale» in alto a destra. Toglie le animazioni; il resto non cambia.
+- **Versione essenziale:** aggiungete `?essenziale` all'indirizzo. Toglie le animazioni, il resto non cambia.
 
-La v1 era un unico `moodset.html` da 88 MB con le foto incorporate. Ora è un'app Vite + React 19 + TypeScript + Tailwind v4 + shadcn/ui, e le foto sono file separati che arrivano solo quando servono. La v1 resta in [archivio/v1-file-singolo](archivio/v1-file-singolo/) e nel tag git `v1-file-singolo`. Perché abbiamo cambiato: [registro delle decisioni](docs/consegna/registro-decisioni.md).
+## Cosa fa la v3
+
+- Scrivete una parola: la home la compone come un manifesto e propone tre direzioni. Le cerca Google Gemini, con foto di Unsplash. Senza chiavi, o se la richiesta fallisce, rispondono le foto del catalogo.
+- Nell'editor bloccate i pezzi che volete tenere, rimescolate gli altri, cambiate colori, caricate una vostra foto, annullate e ripetete, affinate con una frase.
+- Esportate PNG, codici colore, variabili CSS, SVG per Figma e `.ase` per Adobe. Potete salvare la moodboard e condividerne il link.
+- Parte aperta la composizione Griglia. Ogni PNG diverso apre la successiva: Diagonale, Cuneo, Fascia.
+- Su un telefono l'editor non si apre: c'è un invito ad aprire il computer, e un link condiviso mostra la moodboard in sola lettura.
+
+Il lavoro resta nel browser e si ritrova ricaricando. Cosa resta e cosa esce: [privacy](docs/architettura.md#privacy).
 
 ## Avvio in locale
 
@@ -17,64 +25,72 @@ npm install
 npm run dev
 ```
 
-Poi aprite l'indirizzo che scrive Vite (di solito http://localhost:5173).
+Aprite l'indirizzo che scrive Vite (di solito http://localhost:5173). `npm run dev` esegue anche le funzioni di `api/`, senza `vercel dev`.
+
+Per le direzioni con l'AI copiate `.env.example` in `.env.local` (ignorato da git) e compilate:
+
+| Variabile | A cosa serve |
+|---|---|
+| `GEMINI_API_KEY` | Genera le direzioni |
+| `UNSPLASH_ACCESS_KEY` | Cerca le foto e segnala i download |
+| `GEMINI_MODEL` | Facoltativa: cambia il modello Gemini |
+
+Senza chiavi l'app funziona con il catalogo.
 
 ## Comandi
 
 | Comando | Cosa fa |
 |---|---|
-| `npm run dev` | Server di sviluppo |
-| `npm run build` | Controllo dei tipi (`tsc -b`) e build in `dist/` |
-| `npm run preview` | Serve `dist/` in locale, per provare la build |
+| `npm run dev` | Server di sviluppo, funzioni `api/` comprese |
+| `npm run build` | `tsc -b` e build in `dist/` |
+| `npm run preview` | Serve `dist/`. Senza funzioni `api/`: l'app usa il catalogo |
 | `npm run lint` | `oxlint` su `src` e `scripts` |
-| `npm run check:slop` | Controlli sulle regole di stile (spaziature, colori, icone, tipografia). Dettagli in [sviluppo](docs/sviluppo.md) |
-| `npx playwright test` | Test del flusso e controlli di accessibilità con axe. Un `npm test` non c'è ancora nel `package.json`: da verificare |
+| `npx tsc -p api` | Controllo dei tipi delle funzioni, che `npm run build` non copre |
+| `npm run check:slop` | Regole di stile ([sviluppo](docs/sviluppo.md)) |
+| `npm test` | Test Playwright e axe su Chromium: desktop, zoom 320×256, telefono emulato |
 
 ## Com'è fatta la cartella
 
 | Percorso | Contenuto |
 |---|---|
-| `src/` | L'app: rotte, componenti, logica in `lib/`, stato in `stato/`, dati in `data/`, token in `styles/index.css` |
-| `public/foto/` | 1990 foto `.webp` (1982 usate dal catalogo), una per id di Wikimedia Commons |
-| `scripts/` | `check-slop.mjs`, il controllo delle regole di stile |
-| `docs/` | Tutti i documenti (vedi sotto) |
-| `strumenti/catalogo/` | Script Python e liste per rifare il catalogo: [README](strumenti/catalogo/README.md) |
-| `archivio/` | Materiale che non serve all'app: v1, foto di lavoro, riferimenti di stile: [README](archivio/README.md) |
-| `.claude/skills/` | Le skill di revisione impeccable e taste-skill, usate come strumenti e non come dipendenze |
-| `vercel.json`, `.vercelignore` | Rewrite per le rotte dell'app; cosa non caricare su Vercel |
+| `src/` | L'app: `routes/`, `components/` (con `editor/`, `telefono/`, `ui/`), logica in `lib/`, `stato/`, `data/`, `styles/` |
+| `api/` | Le due funzioni Vercel: `moodboard.ts` e `scarica.ts`, con la logica in `_lib/` |
+| `tests/` | Test Playwright |
+| `public/foto/` | 1990 foto `.webp` del catalogo (1982 usate) |
+| `scripts/` | `check-slop.mjs` |
+| `docs/` | Documenti |
+| `strumenti/catalogo/` | Script per rifare il catalogo: [README](strumenti/catalogo/README.md) |
+| `archivio/` | Materiale fuori dall'app, comprese la v1 e le prove di interfaccia della v3: [README](archivio/README.md) |
+| `vercel.json`, `.vercelignore` | Rewrite delle rotte; cosa non caricare su Vercel |
 
 ## Documenti
 
 | Documento | Di cosa parla |
 |---|---|
-| [docs/architettura.md](docs/architettura.md) | Come funziona l'app: rotte, stato, catalogo, tavola, PNG, quiz |
-| [docs/sviluppo.md](docs/sviluppo.md) | Requisiti, regole di stile, componenti, rifare il catalogo, revisioni |
-| [docs/deploy.md](docs/deploy.md) | GitHub, Vercel, checklist e problemi frequenti |
-| [docs/consegna/prompt-log.md](docs/consegna/prompt-log.md) | Le richieste fatte a Claude |
-| [docs/consegna/registro-decisioni.md](docs/consegna/registro-decisioni.md) | Decisioni, errori di Claude, librerie scartate |
-| [docs/consegna/registro-bug.md](docs/consegna/registro-bug.md) | Bug corretti e aperti |
-| [docs/consegna/verifica-finale.md](docs/consegna/verifica-finale.md) | Verifiche fatte sulla v1 e da fare sulla v2 |
-| [docs/consegna/demo.md](docs/consegna/demo.md) · [test-utenti.md](docs/consegna/test-utenti.md) | Scaletta della demo e del test con un altro gruppo |
-| [docs/progetto/stato-progetto.md](docs/progetto/stato-progetto.md) | A che punto siamo, vincoli, contenuti |
-| [docs/progetto/flusso-schermate.md](docs/progetto/flusso-schermate.md) · [ricerca-ux.md](docs/progetto/ricerca-ux.md) | Flusso e ricerca |
-| [docs/design/design-system.md](docs/design/design-system.md) | Token, tipografia, componenti, testi |
-| [docs/design/riferimenti-stile.md](docs/design/riferimenti-stile.md) · [audit-figma.md](docs/design/audit-figma.md) · [crediti-foto.md](docs/design/crediti-foto.md) | Stile di partenza, audit Figma, crediti delle foto |
+| [docs/architettura.md](docs/architettura.md) | Rotte, stato, direzioni, tavola, PNG, API, privacy |
+| [docs/sviluppo.md](docs/sviluppo.md) | Requisiti, test, regole di stile, catalogo |
+| [docs/deploy.md](docs/deploy.md) | Vercel, chiavi, limiti, cosa resta da fare |
+| [docs/design/design-system.md](docs/design/design-system.md) | Token, componenti, composizioni, testi |
+| [docs/consegna/registro-decisioni.md](docs/consegna/registro-decisioni.md) · [registro-bug.md](docs/consegna/registro-bug.md) | Decisioni e bug |
+| [docs/consegna/verifica-finale.md](docs/consegna/verifica-finale.md) | Cosa è stato verificato e cosa no |
+| [docs/consegna/demo.md](docs/consegna/demo.md) · [test-utenti.md](docs/consegna/test-utenti.md) · [prompt-log.md](docs/consegna/prompt-log.md) | Demo, test con un altro gruppo, richieste a Claude |
+| [docs/portfolio/](docs/portfolio/) | Schermate ad alta risoluzione e 4 PNG di esempio |
+| [docs/progetto/stato-progetto.md](docs/progetto/stato-progetto.md) · [flusso-schermate.md](docs/progetto/flusso-schermate.md) · [ricerca-ux.md](docs/progetto/ricerca-ux.md) | Stato, flusso, ricerca |
+| [docs/design/riferimenti-stile.md](docs/design/riferimenti-stile.md) · [audit-figma.md](docs/design/audit-figma.md) · [crediti-foto.md](docs/design/crediti-foto.md) | Stile di partenza, audit Figma, crediti |
 
 ## Diritti e licenze
 
-- Le foto del catalogo vengono da Wikimedia Commons e sono indicate come CC0 o di pubblico dominio. Autori e pagine sono nei [crediti](docs/design/crediti-foto.md). In alcune si leggono marchi, che restano dei rispettivi titolari.
+- Le foto del catalogo vengono da Wikimedia Commons, indicate come CC0 o di pubblico dominio: [crediti](docs/design/crediti-foto.md). In alcune si leggono marchi, che restano dei titolari.
+- Le foto di Unsplash si caricano dai loro server, con il credito all'autore sulla tavola e nel PNG.
 - `archivio/riferimenti-stile/` contiene immagini e font di terzi raccolti come ispirazione. **I diritti non sono verificati e con questo repository non si concede nessuna licenza d'uso su quei file.**
-- `archivio/foto-lavoro/` contiene originali, anteprime e candidati scaricati da Commons, comprese le foto scartate.
+- `archivio/foto-lavoro/` contiene originali e candidati scaricati da Commons, comprese le foto scartate.
 - Non c'è un file di licenza per il codice: da decidere.
 
 ## Da fare a mano
 
-- Deploy della v2 e compilazione di «Ultima pubblicazione» in [docs/deploy.md](docs/deploy.md).
-- Controllo del link di produzione in finestra anonima, da un altro computer e da telefono, con la checklist del deploy.
-- Le verifiche della sezione v2 di [verifica-finale.md](docs/consegna/verifica-finale.md): nessun esito è ancora stato registrato.
-- Test di 5 minuti con un altro gruppo e compilazione della griglia.
+- Pubblicare la v3: [deploy](docs/deploy.md#cosa-resta-da-fare).
+- Provare con un lettore di schermo e su un telefono vero.
+- Test di 5 minuti con un altro gruppo e interviste.
 - Completare i «da completare» del registro delle decisioni.
-- Provare la demo di 3 minuti (la scaletta è da aggiornare al nuovo stile grafico).
+- Provare la [demo](docs/consegna/demo.md) con il cronometro.
 - Rileggere le 9 domande nuove del quiz.
-- Provare l'app con un lettore di schermo, un altro browser e un telefono vero.
-- Decidere se togliere dalla vista di chi prova l'app la casella «simula un errore di download».

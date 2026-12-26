@@ -27,7 +27,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 flex max-h-full w-full max-w-xl -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto border-2 border-nero bg-carta p-4 text-nero",
+          "fixed top-1/2 left-1/2 z-50 flex max-h-full w-full max-w-xl -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto border-8 border-nero bg-carta p-4 text-nero",
           className
         )}
         {...props}

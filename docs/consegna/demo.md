@@ -1,6 +1,6 @@
 # MOODSET: demo da 3 minuti
 
-Slot di 4 minuti: 3 di demo, 1 di feedback. Si mostra l'app, non le slide. I tempi sono previsti, non misurati: provate almeno due volte con il cronometro e adattate le frasi al vostro modo di parlare.
+Slot di 4 minuti: 3 di demo, 1 di feedback. Si mostra l'app, non le slide. I tempi sono previsti, non misurati: provate almeno due volte con il cronometro e cambiate le frasi finché suonano vostre.
 
 ## Chi fa cosa
 
@@ -14,54 +14,55 @@ Slot di 4 minuti: 3 di demo, 1 di feedback. Si mostra l'app, non le slide. I tem
 Se siete meno di quattro, qualcuno prende due ruoli.
 
 ## Prima di cominciare
-- [ ] Aprite https://moodset-prototipo.vercel.app **prima** del vostro turno: online le direzioni arrivano dopo diversi secondi.
-- [ ] Ricaricate la pagina: il contatore deve tornare a 3 di 4, altrimenti lo sblocco non si vede.
-- [ ] Finestra a tutto schermo, così «Crea moodboard» resta visibile.
+- [ ] Controllate quale versione è online: la v3 va pubblicata, prima di allora il link mostra la v2 ([deploy](../deploy.md)).
+- [ ] Usate un computer: sul telefono Moodset mostra solo l'invito e le moodboard condivise.
+- [ ] Aprite una finestra anonima. Così la sessione è vuota e gli sblocchi partono da «Aperte 1 di 4».
+- [ ] Provate una volta sul link la parola della demo: la risposta dell'AI resta in memoria per 24 ore e in sala arriva prima.
 - [ ] Barra dei download senza file di altre prove.
-- [ ] Tenete pronti un PNG già scaricato e l'app in locale (`npm run dev`, oppure `npm run build && npm run preview`) come riserva se il link non va. La v1 `archivio/v1-file-singolo/moodset.html` si apre anche senza rete, ma è la versione vecchia.
+- [ ] Tenete pronti i PNG di [docs/portfolio](../portfolio/) e l'app in locale (`npm run dev`) come riserva.
 
 ## Scaletta
 
-### 0:00–0:35 · Research: utente, bisogno, ricerca
-*Sullo schermo: prima schermata.*
+### 0:00–0:30 · Research: utente e bisogno
+*Sullo schermo: la home.*
 
-> «Progettiamo per chi fa grafica o branding da poco. All'inizio di un progetto la ricerca si disperde e non porta a una scelta: è la nostra ipotesi, non ancora verificata con interviste. Abbiamo guardato ColorMagic, Pinterest e le playlist a richiesta di Spotify. La cosa più utile: un'emozione ha più letture. Per questo non diamo un risultato solo, ma tre direzioni da confrontare.»
+> «Moodset è per chi fa grafica da poco. Apri un progetto, cerchi immagini, salvi tutto, e alla fine una direzione non ce l'hai. Questa è la nostra ipotesi, con le interviste non l'abbiamo ancora verificata. Una cosa però l'abbiamo capita guardando ColorMagic, Pinterest e Spotify: la stessa emozione si legge in modi diversi. Quindi di direzioni ne diamo tre, e scegli tu.»
 
-### 0:35–1:40 · AI Builder: demo dal vivo
+### 0:30–1:45 · AI Builder: demo dal vivo
 
 | Tempo | Fate | Dite |
 |---|---|---|
-| 0:35 | Cliccate **nostalgia** | «Scrivo una parola o un'emozione.» |
-| 0:45 | Indicate le anteprime | «Tre direzioni: foto, cinque colori e un esempio di interfaccia, per vedere se il testo si legge.» |
-| 1:00 | Scegliete **Cameretta**, poi **Crea moodboard** | «Ne scelgo una.» |
-| 1:10 | **Approva** un colore; selezionate un'immagine, **Cambia** | «Tengo ciò che funziona e cambio il resto.» |
-| 1:25 | **Scarica PNG**, poi cambiate font | «Esce un PNG Full HD. Con la quarta moodboard si aprono nuovi font.» |
+| 0:30 | Scrivete **malinconia di novembre**, piano | «La parola diventa il manifesto mentre la scrivo.» |
+| 0:40 | **Cerca** | «Gemini propone tre letture, le foto arrivano da Unsplash.» |
+| 0:50 | Indicate le tre carte, sceglietene una, **Crea moodboard** | «Stessa parola, tre atmosfere. Io prendo questa.» |
+| 1:05 | Selezionate una foto, **Blocca**, poi **Rimescola** | «Questa mi piace e la blocco. Il resto cambia.» |
+| 1:20 | **Scarica PNG**, poi **Prova Diagonale** nel messaggio | «Il primo PNG apre una composizione nuova.» |
+| 1:35 | Scheda **Esporta** | «I colori escono pronti per Figma, per Adobe o in CSS.» |
 
-### 1:40–2:20 · UX: flusso e meccaniche
-*Sullo schermo: pallini e Sfida del giorno.*
+### 1:45–2:20 · UX: le due meccaniche
+*Sullo schermo: scheda Composizione.*
 
-> «Il percorso è: parola, tre direzioni, modifica, PNG. Abbiamo due meccaniche.»
+> «Le composizioni sono quattro e all'inizio ne vedi una. Ogni PNG diverso ne apre un'altra, quindi con tre sei a posto. Ci serve perché chi è alle prime armi si ferma alla prima versione. Poi c'è la Sfida del giorno: tre domande, e ogni risposta ti spiega il perché.»
 
-Poi i 30 secondi richiesti dalla traccia (*perché aiuta il nostro utente, e come evitiamo il dark pattern?*):
+Poi la domanda della traccia, *come evitiamo il dark pattern?*
 
-> «La Sfida del giorno aiuta chi è junior a motivare le scelte: tre domande, ognuna con la spiegazione. Gli sblocchi invogliano a provare più direzioni. Per non farne una trappola: il quiz è facoltativo, non ci sono serie da mantenere, tempo o penalità, e si sblocca solo un font. Colori, immagini e download sono disponibili da subito. Da Duolingo abbiamo preso l'appuntamento breve, non la serie.»
+> «Niente serie da mantenere, niente tempo, niente punti da perdere. Se salti la sfida non succede nulla, e non conta per gli sblocchi. Da Duolingo abbiamo preso l'appuntamento breve. La serie no.»
 
-### 2:20–2:40 · Visual: direzione e token
-*Nota v2: questo passaggio descrive la v1 e va **riscritto**. Ora la palette è carta, nero e grigi caldi con un solo accento rosso, c'è un solo font (Archivo) e restano gli angoli vivi.*
+### 2:20–2:40 · Visual: il linguaggio
+*Sullo schermo: di nuovo la home, oppure il passaggio tra due schermate.*
 
-*Sullo schermo: la moodboard.*
-
-> «La carta stile era il Costruttivismo russo. Tre colori di interfaccia: rosso, nero, carta. Oswald per i titoli, Archivo per i testi, angoli vivi. Nero su rosso non si usa mai per il testo: il contrasto è 2,94 a 1. Abbiamo scelto questa interpretazione perché ______.»
+> «Il riferimento è il Costruttivismo russo. Rosso, nero, carta, Oswald e forme piene. L'interfaccia può fare rumore, la moodboard no: lì il fondo è chiaro e l'unico gesto è il taglio delle foto. Abbiamo scelto questa strada perché ______.»
 
 Riferimenti, se li chiedono: [manifesti e fonti](../design/riferimenti-stile.md).
 
 ### 2:40–3:00 · AI Builder: cosa è andato storto
-> «Abbiamo chiesto "qualsiasi parola, con foto nuove", ma i vincoli vietano risorse esterne. La prima versione aveva le foto di soli 8 temi e "nostalgia" produceva disegni fatti di lettere. Abbiamo imparato che ______.»
 
-## Se avanza tempo o ve lo chiedono: altri errori dell'IA
-- «Il download poteva dare il PNG di una moodboard con il nome di un'altra.»
-- «Il quiz prometteva una nuova sfida il giorno dopo, ma le domande erano sempre le stesse.»
-- «Doveva scartare le foto con marchi e ne ha lasciati passare di leggibili.»
+> «Su tre richieste di fila, due sono tornate con un errore: Gemini era sovraccarico. Adesso l'app riprova da sola, e se non basta passa a un catalogo di foto nostro. Abbiamo imparato che ______.»
+
+## Se avanza tempo o ve lo chiedono: altri errori
+- «Bastava ricaricare la pagina e perdevi tutto. Ora il lavoro resta nel browser.»
+- «Con Safari le foto caricate da te non si salvavano. Ce ne siamo accorti solo provando un altro browser.»
+- «Doveva scartare le foto con i marchi e ne ha lasciate passare.»
 
 Elenco completo: [registro dei bug](registro-bug.md).
 
@@ -69,20 +70,22 @@ Elenco completo: [registro dei bug](registro-bug.md).
 
 | Domanda | Risposta |
 |---|---|
-| Quanti contenuti ci sono? La traccia ne indica al massimo 40 | «40 parole curate, con 120 direzioni; in tutto riconosce 1354 parole e usa 1982 foto. La traccia non dice cosa si conta.» |
-| E se scrivo una parola qualsiasi? | Mostratelo con «zorbo»: disegni generati e un avviso che lo dichiara |
-| È accessibile? | «Abbiamo controllato tastiera, focus, contrasto, 320 px e riduzione delle animazioni. Non l'abbiamo provato con un lettore di schermo: non dichiariamo la conformità completa.» |
-| Le foto da dove vengono? | Wikimedia Commons, CC0 o pubblico dominio: crediti allegati |
-| Si vedono dei marchi? | «Sì, in alcune foto: il controllo non li ha fermati e per ora le abbiamo lasciate.» |
-| Perché 88 MB? | Era la v1: tutto in un file. Nella v2 le foto sono file separati caricati quando servono (pesi da misurare) |
+| Quanti contenuti ci sono? La traccia ne indica al massimo 40 | «40 parole curate, con 120 direzioni. Il catalogo di riserva riconosce 1354 parole e ha 1982 foto. La traccia non dice cosa si conta.» |
+| E se l'AI non risponde? | «Dopo circa sei secondi compare "Usa il catalogo". Se c'è un errore ci passa da sola.» |
+| E una parola inventata? | «Con l'AI prova a interpretarla. Senza AI escono disegni fatti dal codice, e un avviso lo dice.» |
+| È accessibile? | «Abbiamo controllato tastiera, focus, contrasto, zoom e riduzione del movimento. Con un lettore di schermo non l'abbiamo provato, quindi non dichiariamo la conformità completa.» |
+| Le foto di chi sono? | «Di fotografi su Unsplash, con il nome scritto nel PNG. Quelle del catalogo sono CC0 o pubblico dominio, da Wikimedia Commons.» |
+| Dove finiscono le mie foto? | «Restano nel tuo browser. Se condividi il link, al loro posto c'è un campo di colore.» |
+| Si vedono dei marchi? | «In qualche foto sì, soprattutto in quelle di città.» |
 
 ## Se qualcosa si rompe
 
 | Problema | Cosa fate |
 |---|---|
-| Il link non si carica | Avviate l'app in locale (`npm run dev`) o mostrate il PNG già scaricato. In extremis, `archivio/v1-file-singolo/moodset.html` funziona senza rete, ma è la v1 con un altro stile |
-| Il download non parte | «Riprova»; poi mostrate il PNG già scaricato |
-| Lo sblocco non compare | Ricaricate: serve una moodboard non ancora scaricata |
+| L'AI è lenta | **Usa il catalogo**, e lo raccontate: è previsto |
+| Il link non si carica | App in locale, o le schermate in `docs/portfolio/` |
+| Il download non parte | **Riprova**, poi un PNG già pronto |
+| Lo sblocco non compare | Quel PNG era uguale a uno già scaricato: cambiate una foto e riscaricate |
 
 ## Dopo il pitch
 - [ ] Una cosa che fareste diversamente usando Claude: ______

@@ -1,4 +1,4 @@
 {
   "framework": "vite",
-  "rewrites": [{ "source": "/((?!foto/|assets/).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!foto/|assets/|api/).*)", "destination": "/index.html" }]
 }

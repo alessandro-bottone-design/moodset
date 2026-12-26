@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react"
+import { useContext, useEffect, useRef } from "react"
 import { useReducedMotion } from "motion/react"
-import { useMoodset } from "./contesto"
+import { Contesto } from "./contesto"
 
 let primaSchermata = true
 
@@ -25,7 +25,8 @@ export function useSchermata(titolo: string) {
 
 /** Vero se le animazioni sono permesse: non in "riduci movimento", non fermate, non nella versione essenziale. */
 export function useMovimento() {
-  const { fermo, essenziale } = useMoodset()
+  // al telefono non c'è MoodsetProvider: vale solo la scelta del sistema
+  const v = useContext(Contesto)
   const ridotto = useReducedMotion()
-  return !ridotto && !fermo && !essenziale
+  return !ridotto && !v?.fermo && !v?.essenziale
 }
