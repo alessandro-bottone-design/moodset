@@ -26,7 +26,7 @@ export function Editor({ tavola }: { tavola: DatiTavola }) {
   const { inCorso, scarica } = useScarica(avvisa)
   const { sel, passato, futuro, direzioniAI } = stato
   const ric = useRic(tavola)
-  const haDirezioni = tavola.parola === stato.parola && (!!ric || direzioniAI.length > 0)
+  const haDirezioni = tavola.parola === stato.parola && (!!stato.ric || direzioniAI.length > 0)
 
   const indietro = useCallback(() => {
     if (!passato.length) return
@@ -55,7 +55,7 @@ export function Editor({ tavola }: { tavola: DatiTavola }) {
   return (
     <section
       aria-label="Editor della moodboard"
-      className="flex min-w-0 flex-col pb-8 [&_*]:scroll-mb-12 lg:grid lg:grid-cols-[minmax(0,1fr)_384px] lg:grid-rows-[auto_minmax(0,1fr)] lg:[@media(min-height:720px)]:h-dvh lg:[@media(min-height:720px)]:pb-0"
+      className="flex min-w-0 flex-col pb-8 [&_*]:scroll-mb-12 [@media(max-height:479px)]:[&_*]:scroll-mb-[176px] lg:grid lg:grid-cols-[minmax(0,1fr)_384px] lg:grid-rows-[auto_minmax(0,1fr)] lg:[@media(min-height:720px)]:h-dvh lg:[@media(min-height:720px)]:pb-0"
     >
       <Barra
         h1={h1}
@@ -110,7 +110,7 @@ export function Editor({ tavola }: { tavola: DatiTavola }) {
         }}
       />
       {/* spazio per il messaggio fisso in fondo: non deve coprire «Affina» */}
-      {avviso && <div aria-hidden="true" className="h-12 lg:hidden" />}
+      {avviso && <div aria-hidden="true" className="h-12 lg:col-span-full lg:[@media(min-height:720px)]:hidden" />}
     </section>
   )
 }

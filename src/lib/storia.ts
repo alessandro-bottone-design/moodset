@@ -9,7 +9,7 @@ export interface Storia {
   unione: string | null
 }
 
-export const MASSIMO_PASSI = 50
+const MASSIMO_PASSI = 50
 export const STORIA_VUOTA: Storia = { tavola: null, passato: [], futuro: [], unione: null }
 
 export function avanza<S extends Storia>(s: S, tavola: Tavola, unione: string | null = null): S {

@@ -6,7 +6,7 @@ export interface DomandaQuiz {
   spiegazione: string
 }
 
-/** 4 serie da 3 domande (colore, coerenza, gerarchia): cambia ogni giorno, senza salvare nulla. */
+/** 4 serie da 3 domande (colore, coerenza, gerarchia): cambia ogni giorno. A che punto si è resta nella sessione. */
 export const SERIE_QUIZ: DomandaQuiz[][] = [[
   {domanda:"Hai cinque colori molto accesi. Come crei una gerarchia?",
    risposte:["Li uso in parti uguali","Uno dominante, gli altri accenti","Ne aggiungo un sesto"],giusta:1,

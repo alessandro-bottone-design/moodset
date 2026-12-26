@@ -37,7 +37,7 @@ function immagineValida(m: unknown): m is ImmagineTavola {
 /** Controllo di una tavola letta da fuori (localStorage, link): non ci si fida di nessun campo. */
 export function tavolaValida(t: unknown): t is Tavola {
   if (!oggetto(t) || !testo(t.chiave, LUNGHEZZA_LINK) || !testo(t.parola, 40) || !t.parola.trim() ||
-    !testo(t.dir) || !composizioneValida(t.composizione) || !FONT_TITOLO.some((f) => f === t.font) ||
+    !testo(t.dir) || (t.origine !== undefined && !testo(t.origine, LUNGHEZZA_LINK)) || !composizioneValida(t.composizione) || !FONT_TITOLO.some((f) => f === t.font) ||
     !Array.isArray(t.immagini) || t.immagini.length !== 5 || !t.immagini.every(immagineValida) ||
     !Array.isArray(t.colori) || t.colori.length !== 5 ||
     !t.colori.every((c: unknown) => oggetto(c) && esadecimale(c.hex) && testo(c.nome, 100) &&
@@ -73,6 +73,8 @@ export function salvaTavola(tavola: Tavola) {
 function daCondividere(t: Tavola): Tavola {
   return {
     ...t,
+    // serve solo qui, a «Crea moodboard»: nel link allunga e basta
+    origine: undefined,
     // chiave diversa: salvando la copia aperta dal proprio link non si sovrascrive quella con le foto
     chiave: haFotoMie(t) ? t.chiave + "/link" : t.chiave,
     immagini: t.immagini.map((m) => (m.tipo === "mia" ? { tipo: "vuota", colore: m.colore, bloccato: m.bloccato } : m)),

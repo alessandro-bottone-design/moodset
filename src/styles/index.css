@@ -2,8 +2,6 @@
 @import "@fontsource/archivo/400.css";
 @import "@fontsource/archivo/700.css";
 @import "@fontsource/oswald/700.css";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* Token del progetto. Una scala neutra (carta, grigi caldi, nero) e un solo accento. */
 @theme {

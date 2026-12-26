@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { CircleAlert, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -8,10 +9,22 @@ import type { Avviso } from "./avvisi"
  * la tavola; più stretto compare sopra il pulsante di download senza spostare nulla.
  */
 export function Esito({ avviso, chiudi }: { avviso: Avviso | null; chiudi: () => void }) {
+  // Esc lo toglie di mezzo senza doverlo raggiungere: su schermi piccoli copre una parte della pagina
+  useEffect(() => {
+    if (!avviso) return
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented || document.querySelector('[role="dialog"]')) return
+      if (document.activeElement?.closest(".esito")) document.getElementById("scarica")?.focus()
+      chiudi()
+    }
+    document.addEventListener("keydown", esc)
+    return () => document.removeEventListener("keydown", esc)
+  }, [avviso, chiudi])
+
   return (
     <div
       role="status"
-      className="fixed inset-x-0 bottom-8 z-30 [@media(max-height:479px)]:bottom-0 lg:[@media(min-height:720px)]:static lg:[@media(min-height:720px)]:h-8 lg:[@media(min-height:720px)]:shrink-0"
+      className="esito fixed inset-x-0 bottom-8 z-30 [@media(max-height:479px)]:bottom-0 lg:[@media(min-height:720px)]:static lg:[@media(min-height:720px)]:min-h-8 lg:[@media(min-height:720px)]:shrink-0"
     >
       {avviso && (
         <div className="flex min-h-8 items-center gap-x-2 bg-nero px-2 py-1 text-carta max-md:flex-wrap">

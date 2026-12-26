@@ -7,17 +7,30 @@ const memoria = new Map<number, Promise<HTMLImageElement>>()
 /** Quante volte ogni indirizzo è fallito: Firefox ricorda le risposte rovinate, e solo un indirizzo diverso le riscarica. */
 const guasti = new Map<string, number>()
 
-/** Scarica un'immagine; fallisce se non arriva. */
+const ATTESA_FOTO = 20_000
+
+/** Scarica un'immagine; fallisce se non arriva, anche quando il server non risponde. */
 export function caricaImmagine(url: string): Promise<HTMLImageElement> {
   return new Promise((ok, ko) => {
     const im = new Image()
     im.crossOrigin = "anonymous"
-    im.onload = () => ok(im)
     const volte = guasti.get(url) ?? 0
-    im.onerror = () => {
+    const fallita = () => {
+      window.clearTimeout(attesa)
       guasti.set(url, volte + 1)
       ko(new Error("immagine non arrivata: " + url))
     }
+    const attesa = window.setTimeout(() => {
+      // si abbandona la richiesta appesa; senza gestori, o svuotare src conterebbe un secondo guasto
+      im.onload = im.onerror = null
+      im.src = ""
+      fallita()
+    }, ATTESA_FOTO)
+    im.onload = () => {
+      window.clearTimeout(attesa)
+      ok(im)
+    }
+    im.onerror = fallita
     im.src = volte ? `${url}#${volte}` : url
   })
 }

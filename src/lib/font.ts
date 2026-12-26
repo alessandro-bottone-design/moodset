@@ -1,10 +1,9 @@
-// Font del titolo della tavola. Archivo è già nell'interfaccia; gli altri tre
-// si scaricano (un solo peso, il 700) solo quando servono.
+// Font del titolo della tavola. Archivo e Oswald sono già nell'interfaccia (styles/index.css);
+// Playfair Display e Space Mono si scaricano (un solo peso, il 700) solo quando servono.
 
 export type FontTitolo = "Archivo" | "Oswald" | "Playfair Display" | "Space Mono"
 
 export const FONT_TITOLO: FontTitolo[] = ["Archivo", "Oswald", "Playfair Display", "Space Mono"]
-export const FONT_SBLOCCABILI = FONT_TITOLO.filter((f) => f !== "Archivo")
 
 const CSS: Record<FontTitolo, () => Promise<unknown>> = {
   Archivo: () => Promise.resolve(),

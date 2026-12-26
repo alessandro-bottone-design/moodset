@@ -60,4 +60,6 @@ export function riconosci(cat: Catalogo, testo: string): Riconoscimento {
 
 /** La parola come la scrive l'utente nel campo: spazi puliti, 40 caratteri, minuscola. */
 export const pulisciParola = (valore: string) =>
-  valore.trim().replace(/\s+/g, " ").slice(0, 40).toLowerCase()
+  valore.trim().replace(/\s+/g, " ").toLowerCase()
+    // si taglia dopo il minuscolo, che può allungare («İ»); mezza emoji in fondo si toglie
+    .slice(0, 40).replace(/[\uD800-\uDBFF]$/, "")

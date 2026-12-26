@@ -141,10 +141,10 @@ export default function Parola() {
       <Manifesto testo={valore.trim() || "moodset"} attesa={!!carico} className="home-scena" />
       <div className="home-piede" data-salvate={conSalvate || undefined}>
         <div className="home-marca gap-2">
-          <h1 id="t1" ref={h1} tabIndex={-1} className="text-[48px] lg:text-[64px]">
+          <h1 id="t1" ref={h1} tabIndex={-1} className="text-[48px] whitespace-nowrap xl:text-[64px]">
             Moodset
           </h1>
-          <p className="max-w-[24em] text-balance lg:text-[24px] lg:leading-[1.33]">{TESTI.introDopo}</p>
+          <p className="max-w-[24em] text-balance xl:text-[24px] xl:leading-[1.33]">{TESTI.introDopo}</p>
         </div>
 
         <form noValidate onSubmit={invia} className="home-form gap-1">

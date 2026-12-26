@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Check, CircleAlert, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -6,14 +6,17 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { avanti, chiudi, conferma, DOMANDE_PER_SERIE, domandeDiOggi, inizia } from "@/lib/quiz"
+import {
+  avanti, chiudi, conferma, DOMANDE_PER_SERIE, domandeDiOggi, giornoLocale, inizia, QUIZ_INIZIALE,
+} from "@/lib/quiz"
 import { useMoodset } from "@/stato/contesto"
 
 /** Sfida del giorno: 3 domande, senza tempo né penalità, in una finestra di dialogo. */
 export function Sfida() {
   const { stato, modifica } = useMoodset()
   const q = stato.quiz
-  const domande = useMemo(() => domandeDiOggi(), [])
+  // le domande seguono il giorno del quiz: non cambiano a metà, a mezzanotte
+  const domande = useMemo(() => domandeDiOggi(new Date(stato.giornoQuiz + "T00:00")), [stato.giornoQuiz])
   const [aperto, setAperto] = useState(false)
   const [scelta, setScelta] = useState("")
   const [avviso, setAvviso] = useState("")
@@ -26,7 +29,15 @@ export function Sfida() {
   const data = q.fase === "risposta"
   const finita = q.fase === "fine"
 
+  /** Scheda rimasta aperta oltre mezzanotte: il quiz di ieri si azzera. */
+  const diOggi = useCallback(() => {
+    const oggi = giornoLocale()
+    modifica((s) => (s.giornoQuiz === oggi ? s : { ...s, quiz: QUIZ_INIZIALE, giornoQuiz: oggi }))
+  }, [modifica])
+  useEffect(diOggi, [diOggi])
+
   function apri() {
+    diOggi()
     imposta(inizia)
     setScelta("")
     setAvviso("")

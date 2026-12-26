@@ -139,7 +139,7 @@ const SCHEMA_RISPOSTA = {
   required: ['direzioni'],
 }
 
-export function costruisciPrompt(r: RichiestaMoodboard): string {
+function costruisciPrompt(r: RichiestaMoodboard): string {
   const regole = `Sei un art director. Crei moodboard visive: ogni direzione è un'interpretazione grafica di una parola.
 Per QUALSIASI parola o emozione (anche astratta, gergale, un nome proprio o una frase) la direzione deve restare coerente con la parola.
 Per ogni direzione:
@@ -176,7 +176,7 @@ Restituisci 3 direzioni (array "direzioni") nettamente diverse tra loro, ma tutt
 
 const HEX = /^#[0-9a-fA-F]{6}$/
 
-export function normalizzaDirezioni(grezzo: unknown, quante: number): DirezioneGrezza[] {
+function normalizzaDirezioni(grezzo: unknown, quante: number): DirezioneGrezza[] {
   const lista = (grezzo as { direzioni?: unknown })?.direzioni
   if (!Array.isArray(lista) || lista.length < quante) throw new ErroreApiHttp(502, { errore: 'errore-a-monte', dettaglio: 'risposta AI incompleta' })
   return lista.slice(0, quante).map((voce: unknown) => {
@@ -202,7 +202,7 @@ export function normalizzaDirezioni(grezzo: unknown, quante: number): DirezioneG
 
 export type GeneraDirezioni = (r: RichiestaMoodboard, ambiente: Ambiente, segnale: AbortSignal) => Promise<unknown>
 
-export const generaConGemini: GeneraDirezioni = async (r, ambiente, segnale) => {
+const generaConGemini: GeneraDirezioni = async (r, ambiente, segnale) => {
   const ai = new GoogleGenAI({ apiKey: ambiente.GEMINI_API_KEY })
   const risp = await ai.models.generateContent({
     model: ambiente.GEMINI_MODEL || MODELLO_PREDEFINITO,
@@ -260,7 +260,7 @@ function conUtm(url: string): string {
   return url + (url.includes('?') ? '&' : '?') + UTM
 }
 
-export function mappaFoto(f: FotoGrezza): FotoUnsplash {
+function mappaFoto(f: FotoGrezza): FotoUnsplash {
   return {
     id: f.id,
     url: f.urls.regular,
@@ -293,7 +293,7 @@ async function cercaFoto(query: string, ambiente: Ambiente, segnale: AbortSignal
 }
 
 /** 5 foto, autori vari e nessuna foto già usata in altre direzioni; il resto va in riserva. */
-export function scegliFoto(trovate: FotoUnsplash[], usate: Set<string>): { foto: FotoUnsplash[]; riserva: FotoUnsplash[] } {
+function scegliFoto(trovate: FotoUnsplash[], usate: Set<string>): { foto: FotoUnsplash[]; riserva: FotoUnsplash[] } {
   const libere = trovate.filter((f) => !usate.has(f.id))
   const base = libere.length >= 5 ? libere : trovate
   const foto: FotoUnsplash[] = []
@@ -314,7 +314,6 @@ export function scegliFoto(trovate: FotoUnsplash[], usate: Set<string>): { foto:
 
 type CacheVoce = { scade: number; valore: RispostaMoodboard }
 const cache = new Map<string, CacheVoce>()
-export const svuotaCache = () => cache.clear()
 
 function chiaveCache(r: RichiestaMoodboard): string {
   const n = (s: string) => s.toLowerCase().normalize('NFC').replace(/\s+/g, ' ').trim()

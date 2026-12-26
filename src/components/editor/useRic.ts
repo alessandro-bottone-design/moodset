@@ -6,10 +6,11 @@ import { useMoodset } from "@/stato/contesto"
 /** I temi della parola della tavola: dopo «Riprendi» l'ultima ricerca può essere di un'altra parola. */
 export function useRic(tavola: Tavola) {
   const { stato, cat } = useMoodset()
-  const stessa = tavola.parola === stato.parola
+  // anche a parola uguale può mancare: dopo «Altre 3» con l'AI la ricerca nel catalogo è azzerata
+  const pronto = tavola.parola === stato.parola ? stato.ric : null
   const suo = useMemo(
-    () => (!stessa && !tavola.unsplash && cat ? riconosci(cat, tavola.parola) : null),
-    [stessa, tavola.unsplash, tavola.parola, cat],
+    () => (!pronto && !tavola.unsplash && cat ? riconosci(cat, tavola.parola) : null),
+    [pronto, tavola.unsplash, tavola.parola, cat],
   )
-  return stessa ? stato.ric : suo
+  return pronto ?? suo
 }

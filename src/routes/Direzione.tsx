@@ -108,7 +108,7 @@ export default function Direzione() {
     }
     const tavola = nuovaTavola(parola, elenco[scelta])
     // stessa chiave: si riprende il lavoro già fatto
-    if (stato.tavola?.chiave !== tavola.chiave) apriTavola(tavola, { aperta: null })
+    if ((stato.tavola?.origine ?? stato.tavola?.chiave) !== tavola.chiave) apriTavola(tavola, { aperta: null })
     vai("/moodboard")
   }
 
@@ -136,10 +136,10 @@ export default function Direzione() {
         >
           Scegli la direzione
         </h1>
-        <p
+        <div
           id="parola2"
           className="@container flex min-w-0 basis-full items-center bg-nero px-2 py-1 text-carta lg:flex-[0_1_var(--larg-parola)] lg:px-4 lg:py-0"
-          style={{ "--larg-parola": `${parola.length * 28 + 64}px` } as CSSProperties}
+          style={{ "--larg-parola": `${parola.length * 34 + 64}px` } as CSSProperties}
         >
           <span className="sr-only">La tua parola: </span>
           <span
@@ -150,7 +150,7 @@ export default function Direzione() {
           >
             {parola}
           </span>
-        </p>
+        </div>
         <div aria-hidden="true" className="hidden w-12 shrink-0 lg:block">
           <Forma tipo="cerchi" sfondo="carta" segno="nero" />
         </div>

@@ -133,7 +133,7 @@ export function CartaDirezione({
               key={i}
               className={cn("flex flex-col text-center text-base @min-[400px]:col-span-1", i < 3 ? "col-span-2" : "col-span-3")}
             >
-              <span className="h-[56px]" style={{ backgroundColor: hex }} />
+              <span className="h-[56px] forced-color-adjust-none" style={{ backgroundColor: hex }} />
               <span className="leading-[2] uppercase">{hex}</span>
             </span>
           ))}

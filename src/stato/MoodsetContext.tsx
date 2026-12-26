@@ -33,7 +33,8 @@ const serveCatalogo = (s: Stato) => !!s.ric || !!s.tavola?.immagini.some((m) => 
 
 /** Toglie dalla sessione ciò che il catalogo non sa mostrare (tutto ciò che lo richiede, se non è arrivato). */
 function conCatalogo(s: Stato, cat: Catalogo | null): Stato {
-  const ricBuono = !s.ric || (!!cat && s.ric.temi.every((n) => n < cat.temi.length))
+  const ricBuono = !s.ric || (!!cat && s.ric.temi.every((n) => n < cat.temi.length) &&
+    (s.ric.principale ?? []).every(([, , foto]) => foto.every((n) => n < cat.ids.length)))
   const tavolaBuona = !s.tavola || (cat ? tavolaNelCatalogo(cat, s.tavola) : s.tavola.immagini.every((m) => m.tipo !== "foto"))
   if (ricBuono && tavolaBuona) return s
   return {

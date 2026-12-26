@@ -95,9 +95,26 @@ export function leggiSessione(): Partial<Sessione> | null {
   return sessione
 }
 
+/** Due schede scrivono la stessa chiave: i PNG contati e la sfida finita oggi non si perdono. */
+function conProgressi(s: Sessione): Sessione {
+  let prima: Partial<Sessione> = {}
+  try {
+    const dati: unknown = JSON.parse(localStorage.getItem(CHIAVE) ?? "null")
+    if (oggetto(dati)) prima = controlla(dati)
+  } catch {
+    // niente da unire
+  }
+  const finita = prima.giornoQuiz === s.giornoQuiz && prima.quiz?.fase === "fine" && s.quiz.fase !== "fine"
+  return {
+    ...s,
+    scaricate: [...new Set([...(prima.scaricate ?? []), ...s.scaricate])],
+    quiz: finita ? prima.quiz! : s.quiz,
+  }
+}
+
 export function salvaSessione(s: Sessione) {
   try {
-    localStorage.setItem(CHIAVE, JSON.stringify(s))
+    localStorage.setItem(CHIAVE, JSON.stringify(conProgressi(s)))
   } catch {
     // spazio pieno o salvataggio vietato: si continua in memoria
   }

@@ -34,7 +34,7 @@ export function Pannello({
             <Tabs.Trigger
               key={s.id}
               value={s.id}
-              className="min-h-6 min-w-0 cursor-pointer border-l-2 border-nero bg-carta font-display text-base font-bold uppercase first:border-l-0 focus-visible:outline-3 focus-visible:-outline-offset-8 data-[state=active]:bg-nero data-[state=active]:text-carta data-[state=active]:focus-visible:outline-carta"
+              className="min-h-6 min-w-0 cursor-pointer border-l-2 border-nero bg-carta font-display text-base font-bold uppercase first:border-l-0 focus-visible:outline-3 focus-visible:-outline-offset-8 data-[state=active]:bg-nero data-[state=active]:text-carta data-[state=active]:focus-visible:outline-carta forced-colors:data-[state=active]:bg-[Highlight] forced-colors:data-[state=active]:text-[HighlightText]"
             >
               {s.nome}
             </Tabs.Trigger>

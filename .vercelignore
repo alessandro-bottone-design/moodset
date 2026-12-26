@@ -2,3 +2,6 @@ archivio
 docs
 strumenti
 .claude
+tests
+test-results
+playwright-report

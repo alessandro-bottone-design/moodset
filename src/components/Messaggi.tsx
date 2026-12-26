@@ -2,10 +2,10 @@ import { CircleAlert, Info } from "lucide-react"
 import { TESTI } from "@/data/testi"
 import { cn } from "@/lib/utils"
 
-/** Errore: regione role="alert" sempre presente, si vede solo con un testo. L'icona si aggiunge al testo. */
+/** Errore: regione role="alert" sempre presente, si vede solo con un testo (`sr-only` e non `hidden`: una regione nascosta non annuncia). L'icona si aggiunge al testo. */
 export function Errore({ id, testo, className }: { id?: string; testo: string; className?: string }) {
   return (
-    <div id={id} role="alert" className={cn("empty:hidden", className)}>
+    <div id={id} role="alert" className={cn("empty:sr-only", className)}>
       {testo ? (
         <p className="flex w-fit items-start gap-1 bg-nero px-2 text-base font-bold text-carta">
           <CircleAlert className="size-3 shrink-0" strokeWidth={1.5} aria-hidden="true" />
@@ -19,7 +19,7 @@ export function Errore({ id, testo, className }: { id?: string; testo: string; c
 /** Stato: regione role="status" per annunci non urgenti. */
 export function Stato({ id, testo, className }: { id?: string; testo: string; className?: string }) {
   return (
-    <div id={id} role="status" className={cn("empty:hidden", className)}>
+    <div id={id} role="status" className={cn("empty:sr-only", className)}>
       {testo ? <p>{testo}</p> : null}
     </div>
   )

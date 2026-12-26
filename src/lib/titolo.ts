@@ -69,7 +69,7 @@ const bilanciate: Dividi = (testo, _w, larga) => {
   return meglio
 }
 
-export const testoTitolo = (parola: string, dir: string, font: FontTitolo) => {
+const testoTitolo = (parola: string, dir: string, font: FontTitolo) => {
   const testo = `${parola}, ${dir}`
   return GEOMETRIE.font[font].maiuscolo ? testo.toLocaleUpperCase("it") : testo
 }

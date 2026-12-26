@@ -21,7 +21,7 @@ export interface Blocco {
   lettera?: { testo: string; g: Glifo; x: number; y: number; w: number; h: number }
 }
 
-export const MASSIMO_CARATTERI = 40
+const MASSIMO_CARATTERI = 40
 
 /* Scritture che legano le lettere: separarle le renderebbe illeggibili, la parola resta intera. */
 const LEGATE = /[\p{sc=Arabic}\p{sc=Hebrew}\p{sc=Devanagari}\p{sc=Bengali}\p{sc=Tamil}\p{sc=Thai}]/u

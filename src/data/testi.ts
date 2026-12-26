@@ -1,6 +1,5 @@
 /** Testi dell'interfaccia che non appartengono a un solo componente. */
 export const TESTI = {
-  intro: "Scrivi una parola o scegli un esempio. Ti propongo 3 direzioni.",
   introDopo: "Scrivi una parola o un'emozione. Ti propongo 3 direzioni.",
   esempi: ["calma", "energia", "nostalgia", "lusso"],
   parolaVuota: "Scrivi una parola o scegli un esempio.",

@@ -1,5 +1,5 @@
-import { useMemo } from "react"
-import { Navigate, useLocation, useSearchParams } from "react-router"
+import { useEffect, useMemo } from "react"
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router"
 import { ApriTavola } from "@/components/ApriTavola"
 import { Editor } from "@/components/editor/Editor"
 import { leggiCronologia, leggiLinkTavola } from "@/lib/condividi"
@@ -17,6 +17,13 @@ export default function Moodboard() {
     if (cronologia) return leggiCronologia().find((t) => t.chiave === cronologia) ?? null
     return null
   }, [codice, cronologia])
+
+  // a tavola aperta la voce della cronologia perde link e riferimento: tornando Indietro non si riapre sopra il lavoro
+  const navigate = useNavigate()
+  const daPulire = riferimento !== null && stato.aperta === riferimento
+  useEffect(() => {
+    if (daPulire) void navigate({ pathname: "/moodboard", search: cerca }, { replace: true })
+  }, [daPulire, cerca, navigate])
 
   if (riferimento && stato.aperta !== riferimento) {
     return <ApriTavola key={riferimento} voce={voce} riferimento={riferimento} />

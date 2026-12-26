@@ -22,6 +22,8 @@ export type ImmagineTavola =
 
 export interface Tavola {
   chiave: string
+  /** Chiave della direzione di partenza, se «Affina» ne ha dato una nuova. */
+  origine?: string
   parola: string
   dir: string
   composizione: IdComposizione
@@ -82,7 +84,7 @@ export function direzioneAttuale(t: Tavola): DirezioneAI {
 /** I colori dei disegni ruotano la palette della tavola. */
 export const tinte = (t: Tavola, giro: number) => t.colori.map((_, i, a) => a[(i + giro) % 5].hex)
 
-export const fotoTavola = (t: Tavola) =>
+const fotoTavola = (t: Tavola) =>
   t.immagini.flatMap((m) => (m.tipo === "foto" ? [m.n] : []))
 
 export function nomeImmagine(cat: Catalogo | null, m: ImmagineTavola) {
@@ -227,15 +229,36 @@ export function rimescola(cat: Catalogo | null, ric: Riconoscimento | null, t: T
   nuova.colori.forEach((c, i) => {
     if (!c.bloccato) nuova = cambiaPezzo(cat, ric, nuova, { tipo: "colore", i }).tavola
   })
-  return { tavola: nuova, esito: nuova === t ? "Non c'è niente da rimescolare: sblocca almeno un pezzo." : "Ho rimescolato i pezzi non bloccati." }
+  if (impronta(nuova) !== impronta(t)) return { tavola: nuova, esito: "Ho rimescolato i pezzi non bloccati." }
+  const liberi = t.colori.some((c) => !c.bloccato) || t.immagini.some((m) => !m.bloccato && m.tipo !== "mia")
+  return { tavola: t, esito: liberi ? "Non ho alternative: la moodboard resta com'è." : "Non c'è niente da rimescolare: sblocca almeno un pezzo." }
 }
 
 /** Dopo «Affina»: la nuova proposta, tenendo composizione, pezzi bloccati e foto personali. */
 export function conAffinata(t: Tavola, dir: Direzione): Tavola {
   const nuova = nuovaTavola(t.parola, dir, t.composizione)
+  const resta = (i: number) => t.immagini[i].bloccato || t.immagini[i].tipo === "mia"
+  // una foto tenuta può tornare anche tra le nuove: al suo doppione va un'altra di quelle avanzate
+  const usate = new Set(fotoUnsplashTavola({ ...t, immagini: t.immagini.filter((_, i) => resta(i)) }).map((f) => f.id))
+  // di riserva: le nuove rimaste fuori per un posto tenuto, poi la riserva
+  const avanzate = [
+    ...nuova.immagini.flatMap((m, i) => (resta(i) && m.tipo === "unsplash" ? [m.foto] : [])),
+    ...(nuova.unsplash?.riserva ?? []),
+  ]
+  const immagini = nuova.immagini.map((m, i): ImmagineTavola => {
+    if (resta(i)) return t.immagini[i]
+    if (m.tipo !== "unsplash" || !usate.has(m.foto.id)) return m
+    const altra = avanzate.find((f) => !usate.has(f.id))
+    if (!altra) return m
+    usate.add(altra.id)
+    return { ...m, foto: altra }
+  })
+  const messe = new Set(fotoUnsplashTavola({ ...nuova, immagini }).map((f) => f.id))
   return {
     ...nuova,
+    origine: t.origine ?? t.chiave,
     colori: nuova.colori.map((c, i) => (t.colori[i].bloccato ? t.colori[i] : c)),
-    immagini: nuova.immagini.map((m, i) => (t.immagini[i].bloccato || t.immagini[i].tipo === "mia" ? t.immagini[i] : m)),
+    immagini,
+    ...(nuova.unsplash && { unsplash: { ...nuova.unsplash, riserva: nuova.unsplash.riserva.filter((f) => !messe.has(f.id)) } }),
   }
 }

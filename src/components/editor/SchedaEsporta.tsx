@@ -105,7 +105,7 @@ export function SchedaEsporta({
               className="flex min-h-6 w-full cursor-pointer items-stretch gap-2 border-b-2 border-nero text-left text-base focus-visible:outline-3 focus-visible:-outline-offset-4 hover:bg-carta-2"
               onClick={() => void copia(c.hex, `${c.hex} copiato.`)}
             >
-              <span aria-hidden="true" className="w-8 shrink-0" style={{ background: c.hex }} />
+              <span aria-hidden="true" className="w-8 shrink-0 forced-color-adjust-none" style={{ background: c.hex }} />
               <span className="min-w-0 flex-1 self-center wrap-anywhere">
                 {c.hex} {c.nome}
               </span>

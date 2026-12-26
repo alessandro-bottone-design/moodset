@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react"
 import { Route, Routes, useLocation, useSearchParams } from "react-router"
+import { ErroreCaricamento } from "@/components/ErroreCaricamento"
 import Impianto from "@/components/Impianto"
 import { useTelefono } from "@/lib/telefono"
 import Parola from "@/routes/Parola"
@@ -21,23 +22,27 @@ function Telefono() {
 export default function App() {
   if (useTelefono()) {
     return (
-      <Suspense>
-        <Telefono />
-      </Suspense>
+      <ErroreCaricamento>
+        <Suspense>
+          <Telefono />
+        </Suspense>
+      </ErroreCaricamento>
     )
   }
   return (
     <MoodsetProvider>
-      <Suspense>
-        <Routes>
-          <Route element={<Impianto />}>
-            <Route path="/" element={<Parola />} />
-            <Route path="/direzione" element={<Direzione />} />
-            <Route path="/moodboard" element={<Moodboard />} />
-            <Route path="*" element={<Parola />} />
-          </Route>
-        </Routes>
-      </Suspense>
+      <ErroreCaricamento>
+        <Suspense>
+          <Routes>
+            <Route element={<Impianto />}>
+              <Route path="/" element={<Parola />} />
+              <Route path="/direzione" element={<Direzione />} />
+              <Route path="/moodboard" element={<Moodboard />} />
+              <Route path="*" element={<Parola />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </ErroreCaricamento>
     </MoodsetProvider>
   )
 }
